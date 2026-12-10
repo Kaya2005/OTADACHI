@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080611">
+
+    <title>Connexion — OTADACHI</title>
+
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background:
+                radial-gradient(ellipse at 50% 35%, rgba(115,55,200,.2), transparent 60%),
+                #080611;
+        }
+
+        .login-header {
+            padding: 25px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(155,92,255,.2);
+        }
+
+        .back-link {
+            color: #b8a6d5;
+            font-weight: 600;
+        }
+
+        .login-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 45px 18px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 440px;
+            padding: 38px 30px;
+            background: rgba(17,12,31,.95);
+            border: 1px solid rgba(155,92,255,.35);
+            border-radius: 12px;
+            box-shadow: 0 0 50px rgba(115,55,200,.12);
+        }
+
+        .login-emblem {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 20px;
+            display: grid;
+            place-items: center;
+            border: 1px solid #9b5cff;
+            border-radius: 50%;
+            color: #ff8a24;
+            font-size: 42px;
+            box-shadow: 0 0 30px rgba(155,92,255,.3);
+        }
+
+        .login-title {
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: #a59bb9;
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #c8b8e4;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 9px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            background: #0b0815;
+            border: 1px solid rgba(155,92,255,.3);
+            border-radius: 5px;
+            color: white;
+            font-family: inherit;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #a45dff;
+            box-shadow: 0 0 15px rgba(155,92,255,.2);
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-right: 65px;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #ba9aff;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .login-submit {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 5px;
+            background: linear-gradient(110deg,#7135d6,#a45dff);
+            color: white;
+            font-family: 'Orbitron',sans-serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(155,92,255,.25);
+            margin-top: 10px;
+        }
+
+        .login-submit:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        .login-message {
+            display: none;
+            margin-top: 18px;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .login-message.error {
+            display: block;
+            color: #ff8585;
+            background: rgba(255,50,50,.1);
+            border: 1px solid rgba(255,50,50,.3);
+        }
+
+        .login-message.success {
+            display: block;
+            color: #71ffb0;
+            background: rgba(50,255,150,.1);
+            border: 1px solid rgba(50,255,150,.3);
+        }
+
+        .register-link {
+            text-align: center;
+            color: #a59bb9;
+            margin-top: 25px;
+        }
+
+        .register-link a {
+            color: #b98aff;
+            font-weight: 700;
+        }
+
+        .system-footer {
+            text-align: center;
+            padding: 20px;
+            color: #756b87;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        @media(max-width:450px) {
+            .login-card {
+                padding: 30px 20px;
+            }
+
+            .login-title {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="login-header">
+    <a href="../index.html" class="logo">⚔ OTADACHI</a>
+    <a href="../index.html" class="back-link">← RETOUR</a>
+</header>
+
+<main class="login-container">
+
+    <section class="login-card">
+
+        <div class="login-emblem">⚔</div>
+
+        <h1 class="login-title">ACCÈS AU SYSTÈME</h1>
+
+        <p class="login-subtitle">
+            Identifie-toi, chasseur.
+        </p>
+
+        <form id="loginForm">
+
+            <div class="form-group">
+                <label for="email">ADRESSE EMAIL</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="exemple@email.com"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">MOT DE PASSE</label>
+
+                <div class="password-box">
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Ton mot de passe"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="show-password"
+                        id="togglePassword"
+                    >
+                        VOIR
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="login-submit" id="loginButton">
+                SE CONNECTER ⚔
+            </button>
+
+            <div id="loginMessage" class="login-message"></div>
+
+        </form>
+
+        <div class="register-link">
+            Pas encore membre ?
+            <a href="register.html">Rejoindre la guilde</a>
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="system-footer">
+    OTADACHI — LE SYSTÈME NE DORT JAMAIS.
+</footer>
+
+<script type="module">
+
+import { supabase, isSupabaseConfigured } from '../supabase.js';
+
+const form = document.getElementById('loginForm');
+const emailInput = document.getElementById('email');
+const passwordInput = document.getElementById('password');
+const loginButton = document.getElementById('loginButton');
+const message = document.getElementById('loginMessage');
+const togglePassword = document.getElementById('togglePassword');
+
+// Afficher / masquer le mot de passe
+
+togglePassword.addEventListener('click', () => {
+
+    const hidden = passwordInput.type === 'password';
+
+    passwordInput.type = hidden ? 'text' : 'password';
+
+    togglePassword.textContent = hidden ? 'CACHER' : 'VOIR';
+
+});
+
+// Afficher un message
+
+function showMessage(text, type) {
+
+    message.textContent = text;
+    message.className = 'login-message ' + type;
+
+}
+
+// Connexion
+
+form.addEventListener('submit', async (event) => {
+
+    event.preventDefault();
+
+    if (!isSupabaseConfigured || !supabase) {
+
+        showMessage(
+            'Le système Supabase n’est pas encore configuré.',
+            'error'
+        );
+
+        return;
+    }
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    if (!email || !password) {
+
+        showMessage('Remplis tous les champs.', 'error');
+        return;
+
+    }
+
+    loginButton.disabled = true;
+    loginButton.textContent = 'AUTHENTIFICATION...';
+
+    try {
+
+        const { data, error } = await supabase.auth.signInWithPassword({
+            email,
+            password
+        });
+
+        if (error) {
+            throw error;
+        }
+
+        if (!data.user) {
+            throw new Error('Utilisateur introuvable.');
+        }
+
+        showMessage(
+            'Authentification réussie. Bienvenue, chasseur !',
+            'success'
+        );
+
+        window.location.href = 'dashboard.html';
+
+    } catch (error) {
+
+        showMessage(
+            error.message || 'Une erreur est survenue.',
+            'error'
+        );
+
+    } finally {
+
+        loginButton.disabled = false;
+        loginButton.textContent = 'SE CONNECTER ⚔';
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

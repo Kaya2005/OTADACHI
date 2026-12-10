@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080611">
+<title>Inscription — OTADACHI</title>
+
+<link rel="stylesheet" href="../style.css">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(ellipse at 50% 10%, #24103e 0%, transparent 55%),
+      #080611;
+    color: #f5efff !important;
+    font-family: Arial, sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+.register-header {
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #302044;
+}
+
+.logo {
+    color: #c18aff !important;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.back-link {
+    color: #c7b4e7 !important;
+    font-size: 13px;
+}
+
+.register-container {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+    padding: 30px 15px 45px;
+}
+
+.register-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.register-emblem {
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    margin: auto auto 14px;
+    border: 1px solid #a45dff;
+    border-radius: 50%;
+    color: #ff963c;
+    font-size: 27px;
+    box-shadow: 0 0 20px #8d42d944;
+}
+
+.register-heading h1 {
+    color: white !important;
+    font-size: 23px;
+    margin: 0 0 9px;
+}
+
+.register-heading h1 span {
+    color: #b879ff !important;
+}
+
+.register-heading p {
+    color: #b9adc9 !important;
+    font-size: 13px;
+    margin: 0;
+}
+
+.register-card {
+    background: rgba(17,12,31,.96);
+    border: 1px solid #39264f;
+    border-radius: 10px;
+    padding: 22px 18px;
+    box-shadow: 0 10px 35px #0005;
+}
+
+.step-title {
+    color: #ff9b48 !important;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin: 8px 0 19px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+    min-width: 0;
+}
+
+.form-group label {
+    display: block;
+    color: #d5c5ec !important;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+}
+
+.form-group input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 43px;
+    padding: 0 12px;
+    background: #090613;
+    border: 1px solid #39294f;
+    border-radius: 5px;
+    color: white !important;
+    font-size: 13px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #a45dff;
+    box-shadow: 0 0 10px #a45dff33;
+}
+
+.form-group input::placeholder {
+    color: #82768f;
+}
+
+.password-box {
+    position: relative;
+    width: 100%;
+}
+
+.password-box input {
+    padding-right: 65px;
+}
+
+.show-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #bd8aff;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.race-instruction {
+    color: #a99cb9 !important;
+    font-size: 12px;
+    margin: -7px 0 15px;
+    line-height: 1.5;
+}
+
+.race-selection {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.race-option {
+    position: relative;
+    min-width: 0;
+    height: 125px;
+    padding: 12px 6px;
+    background: #100b1c;
+    border: 1px solid #30213f;
+    border-top: 3px solid var(--race-color);
+    border-radius: 7px;
+    text-align: center;
+    cursor: pointer;
+    transition: .2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.race-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.race-option:active {
+    transform: scale(.97);
+}
+
+.race-option:has(input:checked) {
+    border: 1px solid #b46bff;
+    border-top: 3px solid var(--race-color);
+    background: #26163c;
+    box-shadow: 0 0 14px #9b5cff40;
+}
+
+.race-option:has(input:checked)::after {
+    content: "✓";
+    position: absolute;
+    top: 7px;
+    right: 10px;
+    color: #63ffb0;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.race-emoji {
+    display: block;
+    font-size: 29px;
+    margin-bottom: 7px;
+}
+
+.race-option strong {
+    display: block;
+    color: white !important;
+    font-size: 10px;
+    letter-spacing: .5px;
+    margin-bottom: 5px;
+}
+
+.race-option small {
+    color: #b8a9ca !important;
+    font-size: 10px;
+}
+
+.human-option { --race-color: #53a7ff; }
+.elf-option { --race-color: #50e9a1; }
+.demon-option { --race-color: #ff4f67; }
+.beast-option { --race-color: #ff9b42; }
+.vampire-option { --race-color: #ba65ff; }
+
+.race-option:last-child {
+    grid-column: 1 / -1;
+    width: calc(50% - 5px);
+    justify-self: center;
+}
+
+.race-description {
+    min-height: 45px;
+    padding: 11px;
+    margin-bottom: 18px;
+    background: #171023;
+    border: 1px solid #38264e;
+    border-radius: 5px;
+    color: #c8b8df !important;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.register-submit {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px;
+    background: linear-gradient(110deg,#7135d6,#a45dff);
+    color: white !important;
+    border: 1px solid #bc91ff;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 0 17px #9b5cff35;
+}
+
+.register-submit:disabled {
+    opacity: .6;
+}
+
+.register-message {
+    display: none;
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.register-message.error {
+    display: block;
+    color: #ff8585;
+    background: #ff32321a;
+    border: 1px solid #ff505044;
+}
+
+.register-message.success {
+    display: block;
+    color: #71ffb0;
+    background: #32ff961a;
+    border: 1px solid #32ff9644;
+}
+
+.login-link {
+    text-align: center;
+    color: #a99cb9 !important;
+    font-size: 12px;
+    margin-top: 18px;
+}
+
+.login-link a {
+    color: #bd8aff !important;
+    font-weight: bold;
+}
+
+.system-footer {
+    text-align: center;
+    padding: 18px;
+    color: #81738f !important;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+@media(max-width:360px) {
+    .register-container {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .register-card {
+        padding: 17px 12px;
+    }
+
+    .race-option {
+        height: 115px;
+    }
+
+    .race-option small {
+        font-size: 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="register-header">
+    <a href="../index.html" class="logo">⚔ OTADACHI</a>
+    <a href="../index.html" class="back-link">← RETOUR</a>
+</header>
+
+<main class="register-container">
+
+    <div class="register-heading">
+        <div class="register-emblem">⚔</div>
+        <h1>REJOINDRE <span>LA GUILDE</span></h1>
+        <p>Crée ton identité et choisis ton peuple.</p>
+    </div>
+
+    <section class="register-card">
+
+        <h2 class="step-title">01 — IDENTITÉ DU CHASSEUR</h2>
+
+        <form id="registerForm">
+
+            <div class="form-group">
+                <label for="username">PSEUDO DU CHASSEUR</label>
+                <input type="text" id="username"
+                    placeholder="Exemple : MOMO"
+                    minlength="3" maxlength="20"
+                    pattern="[A-Za-z0-9_]{3,20}"
+                    autocomplete="username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">ADRESSE EMAIL</label>
+                <input type="email" id="email"
+                    placeholder="exemple@email.com"
+                    autocomplete="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">MOT DE PASSE</label>
+                <div class="password-box">
+                    <input type="password" id="password"
+                        placeholder="Minimum 8 caractères"
+                        minlength="8" autocomplete="new-password" required>
+                    <button type="button" class="show-password"
+                        data-target="password">VOIR</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">CONFIRMER LE MOT DE PASSE</label>
+                <div class="password-box">
+                    <input type="password" id="confirmPassword"
+                        placeholder="Répète ton mot de passe"
+                        minlength="8" autocomplete="new-password" required>
+                    <button type="button" class="show-password"
+                        data-target="confirmPassword">VOIR</button>
+                </div>
+            </div>
+
+            <h2 class="step-title">02 — CHOIX DE TON PEUPLE</h2>
+
+            <p class="race-instruction">
+                Sélectionne une seule race. Ton identité sera liée à son royaume.
+            </p>
+
+            <div class="race-selection">
+
+                <label class="race-option human-option">
+                    <input type="radio" name="race" value="humain" required>
+                    <span class="race-emoji">🧑</span>
+                    <strong>HUMAIN</strong>
+                    <small>Royaume des Humains</small>
+                </label>
+
+                <label class="race-option elf-option">
+                    <input type="radio" name="race" value="elfe">
+                    <span class="race-emoji">🧝</span>
+                    <strong>ELFE</strong>
+                    <small>Royaume des Elfes</small>
+                </label>
+
+                <label class="race-option demon-option">
+                    <input type="radio" name="race" value="demon">
+                    <span class="race-emoji">😈</span>
+                    <strong>DÉMON</strong>
+                    <small>Royaume des Démons</small>
+                </label>
+
+                <label class="race-option beast-option">
+                    <input type="radio" name="race" value="semi-humain">
+                    <span class="race-emoji">🐺</span>
+                    <strong>SEMI-HUMAIN</strong>
+                    <small>Royaume des Semi-humains</small>
+                </label>
+
+                <label class="race-option vampire-option">
+                    <input type="radio" name="race" value="vampire">
+                    <span class="race-emoji">🧛</span>
+                    <strong>VAMPIRE</strong>
+                    <small>Royaume des Vampires</small>
+                </label>
+
+            </div>
+
+            <div class="race-description" id="raceDescription">
+                ◈ Sélectionne une race pour découvrir ton territoire.
+            </div>
+
+            <button type="submit" class="register-submit" id="registerButton">
+                CRÉER MON IDENTITÉ ⚔
+            </button>
+
+            <div id="registerMessage" class="register-message"
+                role="status" aria-live="polite"></div>
+
+        </form>
+
+        <div class="login-link">
+            Déjà membre ?
+            <a href="login.html">Se connecter</a>
+        </div>
+
+    </section>
+</main>
+
+<footer class="system-footer">
+    OTADACHI — LE SYSTÈME NE DORT JAMAIS.
+</footer>
+
+<script type="module">
+
+import {
+    supabase,
+    isSupabaseConfigured
+} from '../supabase.js';
+
+const form = document.getElementById('registerForm');
+const usernameInput = document.getElementById('username');
+const emailInput = document.getElementById('email');
+const passwordInput = document.getElementById('password');
+const confirmPasswordInput = document.getElementById('confirmPassword');
+const registerButton = document.getElementById('registerButton');
+const message = document.getElementById('registerMessage');
+const raceDescription = document.getElementById('raceDescription');
+
+const races = {
+    humain: {
+        name: 'HUMAIN',
+        kingdom: 'Royaume des Humains',
+        description: 'Les humains sont connus pour leur détermination et leur courage.'
+    },
+    elfe: {
+        name: 'ELFE',
+        kingdom: 'Royaume des Elfes',
+        description: 'Les elfes sont les gardiens des traditions ancestrales.'
+    },
+    demon: {
+        name: 'DÉMON',
+        kingdom: 'Royaume des Démons',
+        description: 'Les démons représentent la puissance et la maîtrise des forces obscures.'
+    },
+    'semi-humain': {
+        name: 'SEMI-HUMAIN',
+        kingdom: 'Royaume des Semi-humains',
+        description: 'Les semi-humains possèdent un esprit sauvage et une grande résistance.'
+    },
+    vampire: {
+        name: 'VAMPIRE',
+        kingdom: 'Royaume des Vampires',
+        description: 'Les vampires incarnent l’élégance et le mystère.'
+    }
+};
+
+document.querySelectorAll('input[name="race"]').forEach(input => {
+    input.addEventListener('change', () => {
+        const race = races[input.value];
+        raceDescription.textContent =
+            '◈ ' + race.name + ' — ' +
+            race.kingdom + '. ' + race.description;
+    });
+});
+
+document.querySelectorAll('.show-password').forEach(button => {
+    button.addEventListener('click', () => {
+        const input = document.getElementById(button.dataset.target);
+        const hidden = input.type === 'password';
+        input.type = hidden ? 'text' : 'password';
+        button.textContent = hidden ? 'CACHER' : 'VOIR';
+    });
+});
+
+function showMessage(text, type) {
+    message.textContent = text;
+    message.className = 'register-message ' + type;
+}
+
+form.addEventListener('submit', async event => {
+    event.preventDefault();
+
+    if (!isSupabaseConfigured || !supabase) {
+        showMessage(
+            'Supabase n’est pas encore configuré.',
+            'error'
+        );
+        return;
+    }
+
+    const username = usernameInput.value.trim();
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+    const confirmPassword = confirmPasswordInput.value;
+    const selectedRace = document.querySelector(
+        'input[name="race"]:checked'
+    );
+
+    if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) {
+        showMessage('Pseudo invalide. Utilise 3 à 20 caractères.', 'error');
+        return;
+    }
+
+    if (password.length < 8) {
+        showMessage('Le mot de passe doit contenir 8 caractères minimum.', 'error');
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        showMessage('Les mots de passe ne correspondent pas.', 'error');
+        return;
+    }
+
+    if (!selectedRace) {
+        showMessage('Sélectionne une race.', 'error');
+        return;
+    }
+
+    const race = selectedRace.value;
+    const kingdom = races[race].kingdom;
+
+    registerButton.disabled = true;
+    registerButton.textContent = 'INITIALISATION...';
+
+    try {
+        const { data, error } = await supabase.auth.signUp({
+            email,
+            password,
+            options: {
+                data: {
+                    username,
+                    race,
+                    kingdom
+                }
+            }
+        });
+
+        if (error) throw error;
+
+        if (!data.user) {
+            throw new Error('La création du compte a échoué.');
+        }
+
+        if (!data.session) {
+            showMessage(
+                'Compte créé ! Consulte ton email pour confirmer ton inscription, puis connecte-toi.',
+                'success'
+            );
+            form.reset();
+            raceDescription.textContent =
+                '◈ Sélectionne une race pour découvrir ton territoire.';
+            return;
+        }
+
+        showMessage('Identité créée ! Prépare-toi à ton éveil...', 'success');
+
+        window.location.href = 'dashboard.html';
+
+    } catch (error) {
+        showMessage(error.message || 'Une erreur est survenue.', 'error');
+    } finally {
+        registerButton.disabled = false;
+        registerButton.textContent = 'CRÉER MON IDENTITÉ ⚔';
+    }
+});
+
+</script>
+
+</body>
+</html>

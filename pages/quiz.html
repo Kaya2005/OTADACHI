@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080611">
+
+<title>Quiz — OTADACHI</title>
+
+<link rel="stylesheet" href="../style.css">
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+    radial-gradient(ellipse at top, #25103d, transparent 55%),
+    #080611;
+    color: #f5efff;
+    font-family: Arial, sans-serif;
+}
+
+.quiz-header {
+    padding: 17px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #302044;
+}
+
+.quiz-header a {
+    color: #c18aff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+    padding: 30px 16px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.emblem {
+    width: 65px;
+    height: 65px;
+    border: 1px solid #a45dff;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin: auto auto 15px;
+    font-size: 29px;
+    color: #ff963c;
+    box-shadow: 0 0 25px #9b5cff44;
+}
+
+.heading h1 {
+    font-size: 23px;
+    margin: 10px 0;
+}
+
+.heading h1 span {
+    color: #b879ff;
+}
+
+.heading p {
+    color: #a99dbb;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+.stat {
+    background: #130d21;
+    border: 1px solid #39264f;
+    border-radius: 8px;
+    text-align: center;
+    padding: 13px 5px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 19px;
+    color: #c18aff;
+    margin-bottom: 5px;
+}
+
+.stat small {
+    color: #a99dbb;
+    font-size: 10px;
+}
+
+.quiz-card {
+    background: #110c1f;
+    border: 1px solid #39264f;
+    border-radius: 10px;
+    padding: 20px 16px;
+    box-shadow: 0 10px 35px #0005;
+}
+
+.section-title {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #ff9b48;
+    margin: 0 0 18px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 10px;
+}
+
+.category {
+    background: #0b0815;
+    border: 1px solid #39264f;
+    border-radius: 7px;
+    padding: 14px 9px;
+    color: white;
+    text-align: center;
+    cursor: pointer;
+    min-height: 82px;
+    transition: .2s;
+}
+
+.category .emoji {
+    display: block;
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.category span:last-child {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.category.active {
+    border-color: #a45dff;
+    background: #251339;
+    box-shadow: 0 0 15px #9b5cff33;
+}
+
+.category:active {
+    transform: scale(.97);
+}
+
+.rules {
+    margin-top: 20px;
+    padding: 14px;
+    background: #0b0815;
+    border: 1px solid #302044;
+    border-radius: 7px;
+}
+
+.rules p {
+    color: #b9adc9;
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.start-button {
+    width: 100%;
+    margin-top: 19px;
+    padding: 15px;
+    border: 1px solid #bc91ff;
+    border-radius: 6px;
+    background: linear-gradient(110deg,#7135d6,#a45dff);
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 0 18px #9b5cff35;
+}
+
+.start-button:active {
+    transform: scale(.98);
+}
+
+.notice {
+    text-align: center;
+    color: #82768f;
+    font-size: 10px;
+    margin-top: 18px;
+}
+
+@media(max-width:360px) {
+    .container {
+        padding: 22px 10px;
+    }
+
+    .quiz-card {
+        padding: 16px 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="quiz-header">
+    <a href="dashboard.html">⚔ OTADACHI</a>
+    <a href="dashboard.html">← RETOUR</a>
+</header>
+
+<main class="container">
+
+    <section class="heading">
+
+        <div class="emblem">♜</div>
+
+        <h1>ÉPREUVE DES <span>CHASSEURS</span></h1>
+
+        <p>
+            Teste tes connaissances.
+            Gagne de l'expérience.
+            Deviens une légende.
+        </p>
+
+    </section>
+
+    <section class="stats">
+
+        <div class="stat">
+            <strong>10</strong>
+            <small>QUESTIONS</small>
+        </div>
+
+        <div class="stat">
+            <strong>15s</strong>
+            <small>PAR QUESTION</small>
+        </div>
+
+        <div class="stat">
+            <strong>100</strong>
+            <small>XP MAXIMUM</small>
+        </div>
+
+    </section>
+
+    <section class="quiz-card">
+
+        <h2 class="section-title">
+            01 — CHOISIS TON ÉPREUVE
+        </h2>
+
+        <div class="categories">
+
+            <button class="category active" data-category="all">
+                <span class="emoji">🌌</span>
+                <span>TOUS LES ANIMES</span>
+            </button>
+
+            <button class="category" data-category="naruto">
+                <span class="emoji">🍥</span>
+                <span>NARUTO</span>
+            </button>
+
+            <button class="category" data-category="onepiece">
+                <span class="emoji">🏴‍☠️</span>
+                <span>ONE PIECE</span>
+            </button>
+
+            <button class="category" data-category="dragonball">
+                <span class="emoji">🐉</span>
+                <span>DRAGON BALL</span>
+            </button>
+
+            <button class="category" data-category="sololeveling">
+                <span class="emoji">⚔️</span>
+                <span>SOLO LEVELING</span>
+            </button>
+
+            <button class="category" data-category="hunter">
+                <span class="emoji">🎯</span>
+                <span>HUNTER X HUNTER</span>
+            </button>
+
+            <button class="category" data-category="bleach">
+                <span class="emoji">👻</span>
+                <span>BLEACH</span>
+            </button>
+
+            <button class="category" data-category="jujutsu">
+                <span class="emoji">👹</span>
+                <span>JUJUTSU KAISEN</span>
+            </button>
+
+            <button class="category" data-category="demon">
+                <span class="emoji">🔥</span>
+                <span>DEMON SLAYER</span>
+            </button>
+
+            <button class="category" data-category="blue">
+                <span class="emoji">⚽</span>
+                <span>BLUE LOCK</span>
+            </button>
+
+        </div>
+
+        <div class="rules">
+
+            <h2 class="section-title">
+                02 — RÈGLES DU SYSTÈME
+            </h2>
+
+            <p>
+                ◈ 10 questions aléatoires.<br>
+                ◈ 4 propositions par question.<br>
+                ◈ 15 secondes pour répondre.<br>
+                ◈ +10 XP par bonne réponse.<br>
+                ◈ 0 XP en cas de mauvaise réponse.<br>
+                ◈ Maximum : 100 XP par partie.
+            </p>
+
+        </div>
+
+        <button class="start-button" id="startQuiz">
+            COMMENCER L'ÉPREUVE ⚔
+        </button>
+
+        <p class="notice">
+            OTADACHI SYSTEM — LE SYSTÈME NE DORT JAMAIS.
+        </p>
+
+    </section>
+
+</main>
+
+<script type="module" src="../js/quiz.js"></script>
+
+</body>
+</html>

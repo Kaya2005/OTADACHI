@@ -1,0 +1,576 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080611">
+<title>Tableau de bord — OTADACHI</title>
+<link rel="stylesheet" href="../style.css">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#080611;
+ color:#f5efff;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:16px 5%;
+ border-bottom:1px solid #352249;
+ background:#100a1c;
+ position:sticky;
+ top:0;
+ z-index:5;
+}
+
+.logo{
+ color:#bd83ff;
+ font-weight:bold;
+ font-size:19px;
+ text-decoration:none;
+}
+
+.logout{
+ background:#26152f;
+ color:#ff8b8b;
+ border:1px solid #64354e;
+ padding:9px 13px;
+ border-radius:5px;
+ font-size:11px;
+ cursor:pointer;
+}
+
+main{
+ max-width:900px;
+ margin:auto;
+ padding:22px 15px;
+}
+
+.welcome{margin-bottom:22px}
+
+.welcome small{
+ color:#ff9c4b;
+ letter-spacing:2px;
+ font-size:10px;
+}
+
+h1{
+ font-size:24px;
+ margin:9px 0;
+}
+
+.muted{
+ color:#a99db9;
+ font-size:13px;
+}
+
+.card{
+ background:#120d20;
+ border:1px solid #392750;
+ border-radius:12px;
+ padding:20px;
+ margin-bottom:18px;
+ box-shadow:0 8px 25px #0004;
+}
+
+.profile{
+ display:flex;
+ align-items:center;
+ gap:16px;
+}
+
+.avatar{
+ width:65px;
+ height:65px;
+ flex-shrink:0;
+ border-radius:50%;
+ background:#25143c;
+ border:2px solid #a45dff;
+ display:grid;
+ place-items:center;
+ font-size:30px;
+ overflow:hidden;
+}
+
+.avatar img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ border-radius:50%;
+}
+
+.username{
+ font-size:19px;
+ font-weight:bold;
+ overflow-wrap:anywhere;
+}
+
+.rank{
+ display:inline-block;
+ padding:5px 12px;
+ margin-top:8px;
+ background:#38204e;
+ color:#d3a5ff;
+ border-radius:4px;
+ font-size:11px;
+ font-weight:bold;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+ margin-top:20px;
+}
+
+.stat{
+ background:#0b0814;
+ border:1px solid #30203f;
+ border-radius:8px;
+ padding:14px;
+}
+
+.stat small{
+ color:#a99bb9;
+ font-size:10px;
+}
+
+.stat strong{
+ display:block;
+ font-size:21px;
+ margin-top:7px;
+}
+
+.purple{color:#c18aff}
+.orange{color:#ff9b49}
+
+.progress{
+ height:8px;
+ background:#30213f;
+ border-radius:20px;
+ overflow:hidden;
+ margin-top:12px;
+}
+
+.progress div{
+ height:100%;
+ width:0%;
+ background:linear-gradient(90deg,#7438d5,#c18aff);
+ transition:width .5s ease;
+}
+
+.section-title{
+ color:#ff9c4b;
+ font-size:12px;
+ letter-spacing:2px;
+ margin-bottom:15px;
+}
+
+.menu{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+
+.menu a{
+ text-decoration:none;
+ color:white;
+ background:#171025;
+ border:1px solid #392750;
+ padding:17px 12px;
+ border-radius:9px;
+ transition:.2s;
+}
+
+.menu a:active{
+ transform:scale(.97);
+}
+
+.menu span{
+ display:block;
+ font-size:23px;
+ margin-bottom:9px;
+}
+
+.menu strong{
+ font-size:12px;
+}
+
+.menu small{
+ display:block;
+ color:#a99bb9;
+ margin-top:5px;
+ font-size:10px;
+}
+
+/* DISCUSSION */
+
+.chat-link{
+ grid-column:1/-1;
+ display:flex;
+ align-items:center;
+ gap:13px;
+ background:linear-gradient(110deg,#25143d,#171025)!important;
+ border:1px solid #8950bd!important;
+ box-shadow:0 0 18px #8c42ff16;
+}
+
+.chat-icon{
+ width:45px;
+ height:45px;
+ flex-shrink:0;
+ display:grid!important;
+ place-items:center;
+ border-radius:10px;
+ background:#392052;
+ font-size:23px!important;
+ margin:0!important;
+}
+
+.chat-info{
+ flex:1;
+ min-width:0;
+}
+
+.chat-info strong{
+ color:#d9baff;
+}
+
+.chat-info small{
+ line-height:1.5;
+}
+
+.chat-arrow{
+ color:#bd83ff;
+ font-size:22px!important;
+ margin:0!important;
+}
+
+.notice{
+ text-align:center;
+ color:#a99bb9;
+ font-size:12px;
+ padding:20px;
+ overflow-wrap:anywhere;
+}
+
+footer{
+ text-align:center;
+ color:#72657f;
+ padding:25px;
+ font-size:10px;
+}
+
+@media(min-width:650px){
+ .menu{grid-template-columns:repeat(3,1fr)}
+ .stats{grid-template-columns:repeat(4,1fr)}
+ .chat-link{grid-column:span 2}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="../index.html" class="logo">⚔ OTADACHI</a>
+<button class="logout" id="logout">DÉCONNEXION</button>
+</header>
+
+<main>
+
+<section class="welcome">
+<small>⚔ SYSTÈME OTADACHI ACTIVÉ</small>
+<h1>BIENVENUE, <span id="welcomeName">CHASSEUR</span></h1>
+<p class="muted">
+Ton aventure continue. Le système ne dort jamais.
+</p>
+</section>
+
+<!-- PROFIL -->
+
+<section class="card">
+
+<div class="profile">
+
+<div class="avatar" id="avatar">⚔</div>
+
+<div>
+<div class="username" id="username">
+Chargement...
+</div>
+
+<div class="rank" id="rank">RANG F</div>
+</div>
+
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<small>⚡ NIVEAU</small>
+<strong class="purple" id="level">1</strong>
+</div>
+
+<div class="stat">
+<small>✨ EXPÉRIENCE</small>
+<strong id="xp">0 XP</strong>
+</div>
+
+<div class="stat">
+<small>🔮 MANA</small>
+<strong class="purple" id="mana">0</strong>
+</div>
+
+<div class="stat">
+<small>🏆 POINTS</small>
+<strong class="orange" id="points">0</strong>
+</div>
+
+</div>
+
+<p class="muted">PROGRESSION DU NIVEAU</p>
+
+<div class="progress">
+<div id="levelProgress"></div>
+</div>
+
+<p class="muted" id="progressText">0 XP</p>
+
+</section>
+
+<!-- IDENTITÉ -->
+
+<section class="card">
+
+<h2 class="section-title">
+IDENTITÉ DU CHASSEUR
+</h2>
+
+<p>Race : <strong id="race">—</strong></p>
+<p>Royaume : <strong id="kingdom">—</strong></p>
+<p>Identifiant : <strong id="hunterId">—</strong></p>
+
+</section>
+
+<!-- ACTIVITÉS -->
+
+<section class="card">
+
+<h2 class="section-title">
+PORTAIL DES ACTIVITÉS
+</h2>
+
+<div class="menu">
+
+<a href="quiz.html">
+<span>🧠</span>
+<strong>QUIZ</strong>
+<small>Teste tes connaissances</small>
+</a>
+
+<a href="classement.html">
+<span>🏆</span>
+<strong>CLASSEMENT</strong>
+<small>Les meilleurs chasseurs</small>
+</a>
+
+<a href="animes.html">
+<span>🎬</span>
+<strong>ANIMES</strong>
+<small>Catalogue anime</small>
+</a>
+
+<a href="royaumes.html">
+<span>🏯</span>
+<strong>ROYAUMES</strong>
+<small>Les cinq peuples</small>
+</a>
+
+<a href="profil.html">
+<span>👤</span>
+<strong>MON PROFIL</strong>
+<small>Mon identité</small>
+</a>
+
+<a href="kingdom.html">
+<span>⚔️</span>
+<strong>MON TERRITOIRE</strong>
+<small>Mon royaume</small>
+</a>
+
+<!-- NOUVEAU : DISCUSSION -->
+
+<a href="discussion.html" class="chat-link">
+
+<span class="chat-icon">💬</span>
+
+<div class="chat-info">
+<strong>DISCUSSION DES CHASSEURS</strong>
+<small>
+Rejoins la guilde, échange avec les membres et partage ta passion.
+</small>
+</div>
+
+<span class="chat-arrow">›</span>
+
+</a>
+
+</div>
+
+</section>
+
+<div class="notice" id="status">
+INITIALISATION DU SYSTÈME...
+</div>
+
+</main>
+
+<footer>
+OTADACHI — CINQ RACES, CINQ ROYAUMES, UNE SEULE GUILDE.
+</footer>
+
+<script type="module">
+
+import {
+ supabase,
+ isSupabaseConfigured
+} from '../supabase.js';
+
+const $ = id => document.getElementById(id);
+
+const status = $('status');
+
+async function loadDashboard(){
+
+ if(!isSupabaseConfigured || !supabase){
+  status.textContent='Supabase n’est pas configuré.';
+  return;
+ }
+
+ try{
+
+  const {
+   data:{user},
+   error:authError
+  } = await supabase.auth.getUser();
+
+  if(authError || !user){
+   window.location.href='login.html';
+   return;
+  }
+
+  const {
+   data:profile,
+   error
+  } = await supabase
+   .from('profiles')
+   .select('*')
+   .eq('id',user.id)
+   .single();
+
+  if(error) throw error;
+
+  if(!profile){
+   status.textContent='Profil de chasseur introuvable.';
+   return;
+  }
+
+  const name=profile.username || 'Chasseur';
+
+  $('welcomeName').textContent=name.toUpperCase();
+  $('username').textContent=name;
+
+  $('rank').textContent='RANG '+(profile.rank || 'F');
+
+  $('level').textContent=profile.level ?? 1;
+  $('xp').textContent=(profile.xp ?? 0)+' XP';
+  $('mana').textContent=profile.mana ?? 0;
+  $('points').textContent=profile.kingdom_points ?? 0;
+
+  $('race').textContent=profile.race || 'Non définie';
+  $('kingdom').textContent=profile.kingdom || 'Non défini';
+
+  $('hunterId').textContent=
+   user.id.slice(0,8).toUpperCase();
+
+  // PHOTO DE PROFIL
+
+  const avatar=$('avatar');
+
+  if(profile.avatar_url){
+
+   const img=document.createElement('img');
+
+   img.src=profile.avatar_url;
+   img.alt='Photo de profil';
+
+   img.onerror=()=>{
+    avatar.textContent='⚔';
+   };
+
+   avatar.replaceChildren(img);
+
+  }else{
+   avatar.textContent='⚔';
+  }
+
+  // PROGRESSION
+
+  const level=Math.max(1,Number(profile.level || 1));
+  const xp=Math.max(0,Number(profile.xp || 0));
+
+  const levelStart=(level-1)*100;
+  const levelXP=xp-levelStart;
+
+  const percentage=Math.max(
+   0,
+   Math.min(100,levelXP)
+  );
+
+  $('levelProgress').style.width=percentage+'%';
+
+  $('progressText').textContent=
+   levelXP+' / 100 XP';
+
+  status.textContent=
+   'SYSTÈME ACTIVÉ — BIENVENUE DANS LA GUILDE.';
+
+ }catch(error){
+
+  console.error(error);
+
+  status.textContent='Erreur : '+error.message;
+
+ }
+
+}
+
+$('logout').addEventListener('click',async()=>{
+
+ if(!supabase)return;
+
+ const {error}=await supabase.auth.signOut();
+
+ if(error){
+  status.textContent=error.message;
+  return;
+ }
+
+ window.location.href='login.html';
+
+});
+
+loadDashboard();
+
+</script>
+
+</body>
+</html>
