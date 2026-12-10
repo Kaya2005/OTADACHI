@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080611">
+    <meta name="description" content="OTADACHI - Guilde des Chasseurs Otaku RDC. Le système ne dort jamais.">
+    <title>OTADACHI — Le système ne dort jamais</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        system: '#090713',
+                        violet: '#9B5CFF',
+                        orange: '#FF8A24'
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+
+<body>
+
+    <div class="system-grid"></div>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            ⚔ OTADACHI
+        </a>
+
+        <nav>
+            <a href="#univers">Univers</a>
+            <a href="#races">Races</a>
+            <a href="#rangs">Rangs</a>
+            <a href="#anime">Animes</a>
+        </nav>
+
+        <div class="nav-buttons">
+            <a href="pages/login.html" class="login-btn">CONNEXION</a>
+            <a href="pages/register.html" class="join-btn">REJOINDRE</a>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="system-label">
+                    <span class="online-dot"></span>
+                    SYSTÈME OTADACHI ACTIVÉ
+                </div>
+
+                <p class="hero-small">
+                    GUILDE DES CHASSEURS OTAKU — RDC
+                </p>
+
+                <h1>
+                    LE SYSTÈME<br>
+                    <span>S'ÉVEILLE.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Bienvenue dans OTADACHI, la guilde où les
+                    passionnés d'animes deviennent des chasseurs
+                    légendaires.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="pages/register.html" class="primary-btn">
+                        ⚔ REJOINDRE LA GUILDE
+                    </a>
+
+                    <a href="pages/login.html" class="secondary-btn">
+                        CONNEXION
+                    </a>
+                </div>
+
+                <div class="hero-status">
+                    <div>
+                        <span class="status-number" id="hunterCount">---</span>
+                        <span class="status-label">CHASSEURS</span>
+                    </div>
+
+                    <div>
+                        <span class="status-number">05</span>
+                        <span class="status-label">ROYAUMES</span>
+                    </div>
+
+                    <div>
+                        <span class="status-number">09</span>
+                        <span class="status-label">RANGS</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+                <div class="magic-circle">
+                    <div class="circle-inner">
+                        <span>⚔</span>
+                        <strong>OTADACHI</strong>
+                        <small>HUNTER SYSTEM</small>
+                    </div>
+                </div>
+
+                <div class="floating-card">
+                    <span>◈ NOTIFICATION DU SYSTÈME</span>
+                    <p>Un nouveau monde vous attend...</p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="section" id="univers">
+
+            <div class="section-heading">
+                <span class="section-tag">01 — LE MONDE</span>
+                <h2>ENTRE DANS <span>LE SYSTÈME</span></h2>
+                <p>
+                    Un univers. Cinq peuples. Une seule guilde.
+                    Ton aventure commence ici.
+                </p>
+            </div>
+
+            <div class="feature-grid">
+
+                <article class="feature-card">
+                    <div class="feature-icon">⚔️</div>
+                    <h3>DEVENEZ CHASSEUR</h3>
+                    <p>
+                        Crée ton identité, passe ton éveil et
+                        découvre ton potentiel.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">🔮</div>
+                    <h3>GAGNE DE L'XP</h3>
+                    <p>
+                        Participe aux quiz et aux missions
+                        pour devenir plus puissant.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3>DOMINE LE CLASSEMENT</h3>
+                    <p>
+                        Affronte les autres chasseurs et
+                        deviens une légende.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="section" id="races">
+
+            <div class="section-heading">
+                <span class="section-tag">02 — LES PEUPLES</span>
+                <h2>LES CINQ <span>RACES</span></h2>
+                <p>Choisis ton peuple. Écris ton histoire.</p>
+            </div>
+
+            <div class="race-grid">
+
+                <article class="race-card human">
+                    <div class="race-symbol">🧑</div>
+                    <h3>HUMAIN</h3>
+                    <p>Royaume des Humains</p>
+                    <span>FORCE DE VOLONTÉ</span>
+                </article>
+
+                <article class="race-card elf">
+                    <div class="race-symbol">🧝</div>
+                    <h3>ELFE</h3>
+                    <p>Royaume des Elfes</p>
+                    <span>ESPRIT ANCESTRAL</span>
+                </article>
+
+                <article class="race-card demon">
+                    <div class="race-symbol">😈</div>
+                    <h3>DÉMON</h3>
+                    <p>Royaume des Démons</p>
+                    <span>PUISSANCE OBSCURE</span>
+                </article>
+
+                <article class="race-card beast">
+                    <div class="race-symbol">🐺</div>
+                    <h3>SEMI-HUMAIN</h3>
+                    <p>Royaume des Semi-humains</p>
+                    <span>INSTINCT SAUVAGE</span>
+                </article>
+
+                <article class="race-card vampire">
+                    <div class="race-symbol">🧛</div>
+                    <h3>VAMPIRE</h3>
+                    <p>Royaume des Vampires</p>
+                    <span>SANG ANCESTRAL</span>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="section" id="rangs">
+
+            <div class="section-heading">
+                <span class="section-tag">03 — HIÉRARCHIE</span>
+                <h2>LES RANGS DES <span>CHASSEURS</span></h2>
+                <p>Chaque expérience te rapproche de la légende.</p>
+            </div>
+
+            <div class="rank-grid">
+                <div class="rank-item">F</div>
+                <div class="rank-item">E</div>
+                <div class="rank-item">D</div>
+                <div class="rank-item">C</div>
+                <div class="rank-item">B</div>
+                <div class="rank-item">A</div>
+                <div class="rank-item special">S</div>
+                <div class="rank-item special">SS</div>
+                <div class="rank-item legendary">SSS</div>
+            </div>
+
+        </section>
+
+        <section class="section" id="anime">
+
+            <div class="section-heading">
+                <span class="section-tag">04 — BIBLIOTHÈQUE</span>
+                <h2>UNIVERS <span>ANIME</span></h2>
+                <p>
+                    Découvre les univers qui inspirent
+                    les chasseurs.
+                </p>
+            </div>
+
+            <div class="anime-preview">
+                <div>🍥 NARUTO</div>
+                <div>🏴‍☠️ ONE PIECE</div>
+                <div>🐉 DRAGON BALL</div>
+                <div>⚔️ SOLO LEVELING</div>
+                <div>👁 JUJUTSU KAISEN</div>
+            </div>
+
+            <a href="pages/anime.html" class="primary-btn">
+                EXPLORER LE CATALOGUE
+            </a>
+
+        </section>
+
+        <section class="final-cta">
+            <span class="section-tag">LE MOMENT EST VENU</span>
+            <h2>TON ÉVEIL <span>COMMENCE MAINTENANT.</span></h2>
+            <p>La guilde attend son prochain chasseur légendaire.</p>
+            <a href="register.html" class="primary-btn">
+                CRÉER MON IDENTITÉ DE CHASSEUR ⚔
+            </a>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-logo">⚔ OTADACHI</div>
+        <p>GUILDE DES CHASSEURS OTAKU — RDC</p>
+        <p>LE SYSTÈME NE DORT JAMAIS.</p>
+        <small>© 2026 OTADACHI. Tous droits réservés.</small>
+    </footer>
+
+</body>
+</html>
