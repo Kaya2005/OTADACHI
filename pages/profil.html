@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080611">
+<title>Mon profil — OTADACHI</title>
+<link rel="stylesheet" href="../style.css">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#080611;
+ color:#f5efff;
+ font-family:Arial,sans-serif;
+}
+
+a{text-decoration:none}
+
+header{
+ padding:16px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:#110b1d;
+ border-bottom:1px solid #39264f;
+}
+
+.logo{
+ color:#bd83ff;
+ font-weight:bold;
+ font-size:18px;
+}
+
+.back{
+ color:#c6b5dc;
+ font-size:12px;
+}
+
+main{
+ max-width:650px;
+ margin:auto;
+ padding:22px 15px;
+}
+
+.heading{
+ text-align:center;
+ margin-bottom:22px;
+}
+
+.heading small{
+ color:#ff9b49;
+ letter-spacing:2px;
+ font-size:10px;
+}
+
+.heading h1{
+ font-size:23px;
+ margin:10px 0;
+}
+
+.heading p{
+ color:#a99bb9;
+ font-size:12px;
+}
+
+.profile-card{
+ background:linear-gradient(145deg,#1a1030,#100b1b);
+ border:1px solid #633d8a;
+ border-radius:12px;
+ overflow:hidden;
+ box-shadow:0 0 30px #8c42ff16;
+}
+
+.cover{
+ height:145px;
+ background:
+ radial-gradient(ellipse at 50% 0%,#7135d655,transparent 70%),
+ linear-gradient(120deg,#1b1030,#10091c);
+ border-bottom:1px solid #633d8a;
+}
+
+.profile-content{
+ padding:0 18px 22px;
+ text-align:center;
+}
+
+.avatar-wrapper{
+ width:100px;
+ height:100px;
+ margin:-50px auto 12px;
+ position:relative;
+ z-index:2;
+}
+
+.avatar{
+ width:100%;
+ height:100%;
+ display:grid;
+ place-items:center;
+ border:3px solid #a45dff;
+ border-radius:50%;
+ background:#29163d;
+ font-size:40px;
+ box-shadow:0 0 25px #9b5cff55;
+ overflow:hidden;
+}
+
+.avatar img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.avatar-actions{
+ display:flex;
+ flex-direction:column;
+ gap:8px;
+ max-width:230px;
+ margin:0 auto 17px;
+}
+
+.avatar-actions button{
+ padding:11px;
+ border:1px solid #69458b;
+ border-radius:5px;
+ background:#211333;
+ color:#d4b3ff;
+ font-size:10px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.avatar-actions button:disabled,
+.button:disabled{
+ opacity:.5;
+ cursor:not-allowed;
+}
+
+.name{
+ font-size:22px;
+ font-weight:bold;
+ overflow-wrap:anywhere;
+}
+
+.id{
+ color:#93849f;
+ font-size:10px;
+ margin-top:7px;
+ overflow-wrap:anywhere;
+}
+
+.rank{
+ display:inline-block;
+ margin-top:13px;
+ padding:7px 20px;
+ border-radius:5px;
+ background:#44236a;
+ color:#d6b3ff;
+ font-weight:bold;
+ font-size:13px;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+ margin-top:20px;
+}
+
+.stat{
+ background:#0b0814;
+ border:1px solid #38264c;
+ padding:15px;
+ border-radius:8px;
+ text-align:left;
+}
+
+.stat small{
+ color:#a99bb9;
+ font-size:10px;
+}
+
+.stat strong{
+ display:block;
+ font-size:20px;
+ margin-top:8px;
+ overflow-wrap:anywhere;
+}
+
+.purple{color:#c18aff}
+.orange{color:#ff9b49}
+
+.section{
+ margin-top:18px;
+ background:#120d20;
+ border:1px solid #392750;
+ border-radius:10px;
+ padding:19px;
+}
+
+.section h2{
+ color:#ff9b49;
+ font-size:12px;
+ letter-spacing:2px;
+ margin:0 0 18px;
+}
+
+.info{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ padding:13px 0;
+ border-bottom:1px solid #30203e;
+ font-size:12px;
+}
+
+.info:last-child{border:0}
+
+.info span{color:#a99bb9}
+
+.info strong{
+ text-align:right;
+ overflow-wrap:anywhere;
+ max-width:65%;
+}
+
+.progress{
+ height:8px;
+ background:#30213f;
+ border-radius:20px;
+ overflow:hidden;
+ margin-top:12px;
+}
+
+.progress div{
+ height:100%;
+ width:0%;
+ background:linear-gradient(90deg,#7135d6,#c18aff);
+ transition:width .5s ease;
+}
+
+.button{
+ display:block;
+ width:100%;
+ padding:13px;
+ margin-top:12px;
+ text-align:center;
+ border-radius:5px;
+ font-size:11px;
+ font-weight:bold;
+ border:0;
+ cursor:pointer;
+}
+
+.primary{
+ background:linear-gradient(110deg,#7135d6,#a45dff);
+ color:white;
+}
+
+.secondary{
+ border:1px solid #69458b;
+ color:#d4b3ff;
+ background:transparent;
+}
+
+.edit-input{
+ width:100%;
+ padding:13px;
+ background:#090613;
+ color:white;
+ border:1px solid #69458b;
+ border-radius:5px;
+ outline:none;
+ font-size:13px;
+}
+
+.edit-input:focus{
+ border-color:#bd83ff;
+ box-shadow:0 0 10px #8c42ff33;
+}
+
+.hint{
+ color:#93849f;
+ font-size:10px;
+ line-height:1.5;
+ margin-top:9px;
+}
+
+.status{
+ text-align:center;
+ color:#aaa;
+ font-size:12px;
+ margin:20px 0;
+ overflow-wrap:anywhere;
+}
+
+.hidden-input{
+ display:none;
+}
+
+footer{
+ text-align:center;
+ color:#756b87;
+ padding:25px;
+ font-size:10px;
+}
+
+@media(max-width:380px){
+ main{padding:18px 11px}
+ .heading h1{font-size:21px}
+ .section{padding:15px}
+ .stat{padding:12px}
+ .cover{height:125px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="../index.html" class="logo">⚔ OTADACHI</a>
+<a href="dashboard.html" class="back">← TABLEAU DE BORD</a>
+</header>
+
+<main>
+
+<div class="heading">
+<small>GUILDE DES CHASSEURS OTAKU — RDC</small>
+<h1>IDENTITÉ DU CHASSEUR</h1>
+<p>Personnalise ton identité dans le système.</p>
+</div>
+
+<!-- CARTE DU PROFIL -->
+
+<section class="profile-card">
+
+<div class="cover"></div>
+
+<div class="profile-content">
+
+<!-- PHOTO DE PROFIL -->
+
+<div class="avatar-wrapper">
+<div class="avatar" id="avatar">⚔</div>
+</div>
+
+<input
+ type="file"
+ id="avatarInput"
+ class="hidden-input"
+ accept="image/jpeg,image/png,image/webp"
+>
+
+<div class="avatar-actions">
+
+<button type="button" id="chooseAvatar">
+📷 CHOISIR UNE PHOTO
+</button>
+
+<button type="button" id="saveAvatar">
+ENREGISTRER LA PHOTO
+</button>
+
+</div>
+
+<!-- IDENTITÉ -->
+
+<div class="name" id="username">Chargement...</div>
+
+<div class="id" id="hunterId">
+IDENTIFIANT : ---
+</div>
+
+<div class="rank" id="rank">RANG F</div>
+
+<!-- STATISTIQUES -->
+
+<div class="stats">
+
+<div class="stat">
+<small>⚡ NIVEAU</small>
+<strong class="purple" id="level">1</strong>
+</div>
+
+<div class="stat">
+<small>✨ XP TOTALE</small>
+<strong id="xp">0</strong>
+</div>
+
+<div class="stat">
+<small>🔮 MANA</small>
+<strong class="purple" id="mana">0</strong>
+</div>
+
+<div class="stat">
+<small>🏆 POINTS</small>
+<strong class="orange" id="points">0</strong>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- PROGRESSION -->
+
+<section class="section">
+<h2>⚔ PROGRESSION</h2>
+
+<div class="info">
+<span>Rang actuel</span>
+<strong id="rankInfo">F</strong>
+</div>
+
+<div class="info">
+<span>XP totale</span>
+<strong id="xpInfo">0 XP</strong>
+</div>
+
+<div class="info">
+<span>Niveau</span>
+<strong id="levelInfo">1</strong>
+</div>
+
+<div class="progress">
+<div id="progressBar"></div>
+</div>
+
+<p id="progressText" class="status">0 / 100 XP</p>
+</section>
+
+<!-- ROYAUME -->
+
+<section class="section">
+<h2>🏯 IDENTITÉ TERRITORIALE</h2>
+
+<div class="info">
+<span>Race</span>
+<strong id="race">---</strong>
+</div>
+
+<div class="info">
+<span>Royaume</span>
+<strong id="kingdom">---</strong>
+</div>
+
+<div class="info">
+<span>Points du royaume</span>
+<strong id="kingdomPoints">0</strong>
+</div>
+
+<div class="info">
+<span>Date d'inscription</span>
+<strong id="createdAt">---</strong>
+</div>
+</section>
+
+<!-- MODIFICATION DU PSEUDO -->
+
+<section class="section">
+
+<h2>✏️ MODIFIER MON PSEUDO</h2>
+
+<form id="editProfileForm">
+
+<input
+ type="text"
+ id="editUsername"
+ class="edit-input"
+ minlength="3"
+ maxlength="20"
+ pattern="[A-Za-z0-9_]{3,20}"
+ placeholder="Nouveau pseudo"
+ autocomplete="off"
+ required
+>
+
+<p class="hint">
+Ton pseudo doit contenir entre 3 et 20 caractères.
+Lettres, chiffres et tiret bas (_) uniquement.
+</p>
+
+<button
+ type="submit"
+ id="saveUsername"
+ class="button primary"
+>
+ENREGISTRER LE PSEUDO
+</button>
+
+</form>
+</section>
+
+<!-- INFORMATIONS DU COMPTE -->
+
+<section class="section">
+<h2>📜 INFORMATIONS DU COMPTE</h2>
+
+<div class="info">
+<span>Adresse email</span>
+<strong id="email">---</strong>
+</div>
+
+<div class="info">
+<span>Identifiant</span>
+<strong id="fullId">---</strong>
+</div>
+</section>
+
+<!-- NAVIGATION -->
+
+<a href="dashboard.html" class="button primary">
+RETOURNER AU TABLEAU DE BORD
+</a>
+
+<a href="classement.html" class="button secondary">
+CONSULTER LE CLASSEMENT
+</a>
+
+<div class="status" id="status">
+INITIALISATION DU SYSTÈME...
+</div>
+
+</main>
+
+<footer>
+OTADACHI — LE SYSTÈME NE DORT JAMAIS.
+</footer>
+
+<script type="module" src="../js/profil.js"></script>
+
+</body>
+</html>

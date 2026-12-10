@@ -1,0 +1,601 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080611">
+<title>Mon territoire — OTADACHI</title>
+<link rel="stylesheet" href="../style.css">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#080611;
+ color:#f5efff;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:15px 5%;
+ background:#100a1c;
+ border-bottom:1px solid #352249;
+ position:sticky;
+ top:0;
+ z-index:5;
+}
+
+.logo{
+ color:#bd83ff;
+ font-weight:bold;
+ font-size:19px;
+ text-decoration:none;
+}
+
+.back{
+ color:#d9baff;
+ background:#26152f;
+ border:1px solid #643d7d;
+ padding:9px 13px;
+ border-radius:6px;
+ text-decoration:none;
+ font-size:11px;
+}
+
+main{
+ max-width:850px;
+ margin:auto;
+ padding:20px 14px;
+}
+
+.hero{
+ position:relative;
+ overflow:hidden;
+ text-align:center;
+ padding:30px 18px;
+ border:1px solid #59377b;
+ border-radius:14px;
+ background:
+ radial-gradient(circle at top,#51267b66,transparent 65%),
+ linear-gradient(145deg,#1b102c,#0d0917);
+ margin-bottom:18px;
+}
+
+.hero-icon{
+ font-size:48px;
+ margin-bottom:10px;
+}
+
+.hero small{
+ color:#ff9b49;
+ font-size:10px;
+ letter-spacing:3px;
+}
+
+.hero h1{
+ font-size:25px;
+ margin:10px 0;
+ color:#e4c7ff;
+ overflow-wrap:anywhere;
+}
+
+.hero p{
+ color:#b7a8c8;
+ font-size:12px;
+ line-height:1.6;
+}
+
+.card{
+ background:#120d20;
+ border:1px solid #392750;
+ border-radius:12px;
+ padding:17px;
+ margin-bottom:16px;
+ box-shadow:0 8px 25px #0003;
+}
+
+.section-title{
+ color:#ff9c4b;
+ font-size:12px;
+ letter-spacing:2px;
+ margin:0 0 16px;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+}
+
+.stat{
+ background:#0b0814;
+ border:1px solid #30203f;
+ border-radius:8px;
+ padding:13px;
+}
+
+.stat small{
+ color:#a99bb9;
+ font-size:10px;
+}
+
+.stat strong{
+ display:block;
+ margin-top:8px;
+ font-size:21px;
+ color:#c18aff;
+ overflow-wrap:anywhere;
+}
+
+.stat.orange strong{color:#ff9b49}
+
+.identity{
+ display:flex;
+ align-items:center;
+ gap:13px;
+}
+
+.emblem{
+ width:55px;
+ height:55px;
+ flex-shrink:0;
+ display:grid;
+ place-items:center;
+ border-radius:12px;
+ background:#28163b;
+ border:1px solid #8950bd;
+ font-size:28px;
+}
+
+.identity strong{
+ display:block;
+ font-size:16px;
+ color:#e2caff;
+}
+
+.identity small{
+ display:block;
+ color:#a99bb9;
+ font-size:11px;
+ margin-top:6px;
+}
+
+.member{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:12px 0;
+ border-bottom:1px solid #30203f;
+}
+
+.member:last-child{border-bottom:0}
+
+.member-avatar{
+ width:39px;
+ height:39px;
+ border-radius:50%;
+ background:#28163b;
+ border:1px solid #68418a;
+ display:grid;
+ place-items:center;
+ overflow:hidden;
+ flex-shrink:0;
+}
+
+.member-avatar img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.member-info{
+ flex:1;
+ min-width:0;
+}
+
+.member-info strong{
+ display:block;
+ font-size:13px;
+ overflow-wrap:anywhere;
+}
+
+.member-info small{
+ display:block;
+ color:#a99bb9;
+ font-size:10px;
+ margin-top:5px;
+}
+
+.member-xp{
+ color:#c18aff;
+ font-size:11px;
+ font-weight:bold;
+ white-space:nowrap;
+}
+
+.empty{
+ color:#a99bb9;
+ font-size:12px;
+ text-align:center;
+ padding:20px 5px;
+}
+
+.notice{
+ text-align:center;
+ color:#a99bb9;
+ font-size:11px;
+ padding:15px;
+ overflow-wrap:anywhere;
+}
+
+.action{
+ display:block;
+ text-decoration:none;
+ text-align:center;
+ padding:13px;
+ margin-top:12px;
+ border:1px solid #7545a0;
+ border-radius:8px;
+ background:#241437;
+ color:#e3c7ff;
+ font-size:12px;
+ font-weight:bold;
+}
+
+footer{
+ text-align:center;
+ color:#72657f;
+ padding:25px;
+ font-size:10px;
+}
+
+@media(min-width:600px){
+ .stats{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="../index.html" class="logo">⚔ OTADACHI</a>
+<a href="dashboard.html" class="back">← RETOUR</a>
+</header>
+
+<main>
+
+<section class="hero">
+<div class="hero-icon" id="kingdomIcon">🏯</div>
+<small>⚔ TERRITOIRE DU CHASSEUR</small>
+<h1 id="kingdomName">CHARGEMENT...</h1>
+<p id="kingdomDescription">
+Bienvenue dans ton territoire.
+</p>
+</section>
+
+<section class="card">
+<h2 class="section-title">IDENTITÉ DU ROYAUME</h2>
+
+<div class="identity">
+<div class="emblem" id="raceIcon">⚔</div>
+<div>
+<strong id="raceName">Chargement...</strong>
+<small id="kingdomSubtitle">Ton peuple et ton territoire</small>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2 class="section-title">PUISSANCE DU ROYAUME</h2>
+
+<div class="stats">
+
+<div class="stat">
+<small>⚔ CHASSEURS</small>
+<strong id="memberCount">0</strong>
+</div>
+
+<div class="stat">
+<small>✨ EXPÉRIENCE</small>
+<strong id="totalXP">0</strong>
+</div>
+
+<div class="stat orange">
+<small>🏆 POINTS</small>
+<strong id="totalPoints">0</strong>
+</div>
+
+<div class="stat">
+<small>👑 POSITION</small>
+<strong id="position">—</strong>
+</div>
+
+</div>
+</section>
+
+<section class="card">
+<h2 class="section-title">MON CONTRIBUTION</h2>
+
+<div class="stats">
+
+<div class="stat">
+<small>⚡ MON EXPÉRIENCE</small>
+<strong id="myXP">0 XP</strong>
+</div>
+
+<div class="stat orange">
+<small>🏆 MES POINTS</small>
+<strong id="myPoints">0</strong>
+</div>
+
+</div>
+
+<p class="notice">
+Chaque chasseur contribue à la puissance de son royaume.
+</p>
+</section>
+
+<section class="card">
+<h2 class="section-title">⚔ CHASSEURS DU ROYAUME</h2>
+
+<div id="members">
+<div class="empty">Chargement des chasseurs...</div>
+</div>
+
+<a href="classement.html" class="action">
+CONSULTER LE CLASSEMENT GLOBAL
+</a>
+</section>
+
+<div class="notice" id="status">
+INITIALISATION DU SYSTÈME...
+</div>
+
+</main>
+
+<footer>
+OTADACHI — CINQ RACES, CINQ ROYAUMES, UNE SEULE GUILDE.
+</footer>
+
+<script type="module">
+import {
+ supabase,
+ isSupabaseConfigured
+} from '../supabase.js';
+
+const $ = id => document.getElementById(id);
+
+const raceData = {
+ 'HUMAIN':{
+  icon:'🛡️',
+  description:'Le peuple humain : courage, stratégie et détermination.'
+ },
+ 'ELFE':{
+  icon:'🏹',
+  description:'Le peuple elfe : sagesse, précision et maîtrise.'
+ },
+ 'DÉMON':{
+  icon:'👹',
+  description:'Le peuple démon : puissance, ambition et domination.'
+ },
+ 'SEMI-HUMAIN':{
+  icon:'🐺',
+  description:'Le peuple semi-humain : instinct, force et liberté.'
+ },
+ 'VAMPIRE':{
+  icon:'🧛',
+  description:'Le peuple vampire : élégance, puissance et immortalité.'
+ }
+};
+
+function formatNumber(value){
+ return Number(value || 0).toLocaleString('fr-FR');
+}
+
+function escapeHTML(value){
+ return String(value ?? '').replace(/[&<>"']/g,char=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#039;'
+ })[char]);
+}
+
+function displayError(message){
+ $('status').textContent=message;
+}
+
+async function loadKingdom(){
+
+ if(!isSupabaseConfigured || !supabase){
+  displayError('Supabase n’est pas configuré.');
+  return;
+ }
+
+ try{
+
+  const {
+   data:{user},
+   error:authError
+  }=await supabase.auth.getUser();
+
+  if(authError || !user){
+   window.location.href='login.html';
+   return;
+  }
+
+  // PROFIL DU CHASSEUR
+
+  const {data:profile,error:profileError}=await supabase
+   .from('profiles')
+   .select('*')
+   .eq('id',user.id)
+   .single();
+
+  if(profileError) throw profileError;
+
+  if(!profile){
+   displayError('Profil introuvable.');
+   return;
+  }
+
+  const race=String(profile.race || '').trim();
+  const kingdom=String(profile.kingdom || race || '').trim();
+  const normalizedRace=race.toUpperCase();
+
+  const info=raceData[normalizedRace] || {
+   icon:'🏯',
+   description:'Découvre la puissance de ton peuple.'
+  };
+
+  $('kingdomName').textContent=
+   kingdom ? kingdom.toUpperCase() : 'ROYAUME NON DÉFINI';
+
+  $('kingdomDescription').textContent=info.description;
+  $('raceIcon').textContent=info.icon;
+  $('kingdomIcon').textContent=info.icon;
+  $('raceName').textContent=race || 'Race non définie';
+  $('kingdomSubtitle').textContent=
+   kingdom ? 'Territoire : '+kingdom : 'Aucun territoire attribué';
+
+  const myXP=Number(profile.xp || 0);
+  const myPoints=Number(profile.kingdom_points || 0);
+
+  $('myXP').textContent=formatNumber(myXP)+' XP';
+  $('myPoints').textContent=formatNumber(myPoints);
+
+  if(!kingdom){
+   $('members').innerHTML=
+    '<div class="empty">Aucun royaume ne t’a encore été attribué.</div>';
+   displayError('Ton profil ne possède pas encore de royaume.');
+   return;
+  }
+
+  // MEMBRES DU MÊME ROYAUME
+
+  let result=await supabase
+   .from('profiles')
+   .select('id, username, xp, rank, race, kingdom, kingdom_points, avatar_url')
+   .eq('kingdom',kingdom);
+
+  // Compatibilité si avatar_url ou kingdom_points n'existe pas
+  if(result.error){
+   result=await supabase
+    .from('profiles')
+    .select('id, username, xp, rank, race, kingdom')
+    .eq('kingdom',kingdom);
+  }
+
+  if(result.error) throw result.error;
+
+  const members=result.data || [];
+
+  members.sort((a,b)=>
+   Number(b.kingdom_points || 0)-Number(a.kingdom_points || 0)
+  );
+
+  const totalXP=members.reduce(
+   (sum,member)=>sum+Number(member.xp || 0),0
+  );
+
+  const totalPoints=members.reduce(
+   (sum,member)=>sum+Number(member.kingdom_points || 0),0
+  );
+
+  $('memberCount').textContent=formatNumber(members.length);
+  $('totalXP').textContent=formatNumber(totalXP);
+  $('totalPoints').textContent=formatNumber(totalPoints);
+
+  // POSITION DU ROYAUME PARMI LES CINQ PEUPLES
+
+  const {data:allProfiles,error:rankingError}=await supabase
+   .from('profiles')
+   .select('kingdom, kingdom_points');
+
+  if(!rankingError && allProfiles){
+
+   const totals={};
+
+   allProfiles.forEach(member=>{
+    const name=String(member.kingdom || '').trim();
+    if(!name)return;
+
+    totals[name]=(totals[name] || 0)+
+     Number(member.kingdom_points || 0);
+   });
+
+   const ranking=Object.entries(totals)
+    .sort((a,b)=>b[1]-a[1]);
+
+   const index=ranking.findIndex(
+    item=>item[0].toLowerCase()===kingdom.toLowerCase()
+   );
+
+   $('position').textContent=index>=0
+    ? '#'+(index+1)
+    : '—';
+
+  }else{
+   $('position').textContent='—';
+  }
+
+  // AFFICHAGE DES MEMBRES
+
+  const container=$('members');
+
+  if(!members.length){
+
+   container.innerHTML=
+    '<div class="empty">Aucun autre chasseur dans ce royaume pour le moment.</div>';
+
+  }else{
+
+   container.innerHTML=members.map(member=>{
+
+    const isMe=member.id===user.id;
+    const name=escapeHTML(member.username || 'Chasseur');
+    const rank=escapeHTML(member.rank || 'F');
+    const xp=formatNumber(member.xp);
+    const points=formatNumber(member.kingdom_points);
+
+    const avatar=member.avatar_url
+     ? '<img src="'+escapeHTML(member.avatar_url)+'" alt="">'
+     : '⚔';
+
+    return `
+     <div class="member">
+      <div class="member-avatar">${avatar}</div>
+      <div class="member-info">
+       <strong>${name}${isMe?' (Moi)':''}</strong>
+       <small>RANG ${rank} · ${xp} XP</small>
+      </div>
+      <div class="member-xp">${points} pts</div>
+     </div>
+    `;
+   }).join('');
+
+  }
+
+  displayError('TERRITOIRE CHARGÉ — LE SYSTÈME EST ACTIF.');
+
+ }catch(error){
+
+  console.error(error);
+  displayError('Erreur : '+error.message);
+
+ }
+
+}
+
+loadKingdom();
+</script>
+
+</body>
+</html>
