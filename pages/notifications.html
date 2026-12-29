@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080611">
+<title>Notifications — OTAWORLD</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="manifest" href="../manifest.json">
+<link rel="prefetch" href="dashboard.html">
+<link rel="prefetch" href="fil.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080611;color:#f5efff;font-family:Arial,sans-serif;min-height:100vh;padding-bottom:70px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 4%;border-bottom:1px solid #352249;background:#100a1c;position:sticky;top:0;z-index:5}
+.logo{color:#bd83ff;font-weight:bold;font-size:19px;text-decoration:none}
+.retour{background:#26152f;color:#d3a5ff;border:1px solid #64354e;padding:9px 13px;border-radius:5px;font-size:11px;text-decoration:none}
+main{max-width:600px;margin:auto;padding:18px 16px}
+h1{font-size:21px;margin:0 0 4px}
+.intro{color:#a99db9;font-size:13px;margin:0 0 16px}
+.boutons{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+#toutLire,#activerNotif{background:#26152f;color:#d3a5ff;border:1px solid #64354e;padding:10px 14px;border-radius:8px;font-size:12px;font-weight:bold;cursor:pointer}
+#activerNotif{background:linear-gradient(110deg,#7135d6,#a45dff);color:#fff;border:0}
+.notif{display:flex;gap:12px;align-items:flex-start;background:#120d20;border:1px solid #2a1c3d;border-radius:12px;padding:14px;margin-bottom:10px;cursor:pointer;text-align:left;width:100%;color:#f5efff;font-family:Arial,sans-serif}
+.notif.non-lue{border-color:#a45dff;background:#1a1030}
+.notif.duel{border-color:#ff5252;background:#1c0a10}
+.avatar{width:44px;height:44px;flex-shrink:0;border-radius:50%;background:#25143c;border:2px solid #a45dff;display:grid;place-items:center;font-size:20px;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.texte{flex:1;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.date{color:#a99db9;font-size:11px;margin-top:4px}
+.point{width:10px;height:10px;border-radius:50%;background:#ff4444;flex-shrink:0;margin-top:6px}
+.badge{display:inline-block;vertical-align:-2px;margin-left:2px}
+.badge svg{width:13px;height:13px;display:block}
+.vide{text-align:center;color:#a99db9;padding:40px 15px;font-size:14px;line-height:1.7}
+#status{text-align:center;color:#a99db9;font-size:12px;padding:14px}
+#toast{position:fixed;top:-120px;left:10px;right:10px;max-width:580px;margin:auto;background:#1f2c34;color:#e9edef;border-radius:14px;padding:13px 15px;box-shadow:0 6px 24px #000a;z-index:99;transition:top .35s ease;cursor:pointer}
+#toast.visible{top:10px}
+#toast b{color:#c18aff;font-size:13px;display:block;margin-bottom:3px}
+#toast span{font-size:14px;line-height:1.45}
+.nav-bas{position:fixed;bottom:0;left:0;right:0;background:#100a1c;border-top:1px solid #352249;display:flex;z-index:10}
+.nav-bas a{flex:1;text-align:center;padding:9px 0 7px;color:#a99db9;text-decoration:none;font-size:10px}
+.nav-bas a span{display:block;font-size:21px;margin-bottom:2px}
+.nav-bas a.actif{color:#bd83ff}
+.nav-bas a.plus span{background:linear-gradient(110deg,#7135d6,#a45dff);color:#fff;width:42px;height:42px;line-height:42px;border-radius:50%;margin:-18px auto 2px;font-size:24px;box-shadow:0 4px 14px #7135d688}
+</style>
+<link rel="stylesheet" href="../pro.css">
+</head>
+<body>
+<header>
+<a href="../index.html" class="logo">⚔ OTAWORLD</a>
+<a href="dashboard.html" class="retour">← RETOUR</a>
+</header>
+<main>
+<h1>🔔 Notifications</h1>
+<p class="intro">Défis de duel, publications de tes abonnés, likes, commentaires, nouveaux abonnés...</p>
+<div class="boutons">
+<button id="toutLire">✔️ Tout marquer comme lu</button>
+<button id="activerNotif">🔔 Activer le son et les alertes</button>
+</div>
+<div id="liste"></div>
+<div id="status"></div>
+</main>
+
+<div id="toast"><b>⚔ OTAWORLD</b><span id="toastTexte"></span></div>
+
+<nav class="nav-bas">
+<a href="dashboard.html"><span>🏠</span>Accueil</a>
+<a href="fil.html"><span>📱</span>Fil</a>
+<a href="fil.html#publier" class="plus"><span>＋</span>Publier</a>
+<a href="messages.html"><span>💬</span>Messages</a>
+<a href="profil-social.html"><span>👤</span>Profil</a>
+</nav>
+
+<script type="module">
+import { supabase, isSupabaseConfigured } from '../supabase.js';
+const $ = id => document.getElementById(id);
+let moi = null, notifs = [];
+
+function echapper(t){
+  return String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function sceau(couleur){
+  return ' <span class="badge"><svg viewBox="0 0 24 24">' +
+    '<path fill="' + couleur + '" d="M12 1.7l2.5 2 3.2-.3 1.1 3 3 1.1-.3 3.2 2 2.5-2 2.5.3 3.2-3 1.1-1.1 3-3.2-.3-2.5 2-2.5-2-3.2.3-1.1-3-3-1.1.3-3.2-2-2.5 2-2.5-.3-3.2 3-1.1 1.1-3 3.2.3z"/>' +
+    '<path fill="#fff" d="M10.6 15.6l-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>';
+}
+function badge(p){
+  if(!p) return '';
+  if(p.badge === 'fondateur') return sceau('#f5b301');
+  if(p.badge === 'equipe') return sceau('#a45dff');
+  if(p.badge === 'pro' || p.verified) return sceau('#0095f6');
+  return '';
+}
+function ilYA(date){
+  const s = Math.floor((Date.now() - new Date(date)) / 1000);
+  if(s < 60) return "à l'instant";
+  if(s < 3600) return 'il y a ' + Math.floor(s/60) + ' min';
+  if(s < 86400) return 'il y a ' + Math.floor(s/3600) + ' h';
+  return 'il y a ' + Math.floor(s/86400) + ' j';
+}
+
+/* 🔊 Son + vibration + bandeau quand le site est ouvert */
+function alerter(texte, lien){
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [880, 1174].forEach((freq, i) => {
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.15, ctx.currentTime + i * 0.15);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.15 + 0.3);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(ctx.currentTime + i * 0.15);
+      osc.stop(ctx.currentTime + i * 0.15 + 0.3);
+    });
+  } catch(e){}
+  if(navigator.vibrate) navigator.vibrate([120, 60, 120]);
+  $('toastTexte').textContent = texte;
+  const toast = $('toast');
+  toast.classList.add('visible');
+  toast.onclick = () => { if(lien) window.location.href = lien; };
+  setTimeout(() => toast.classList.remove('visible'), 5000);
+}
+
+function afficher(){
+  $('status').textContent = '';
+  if(!notifs.length){
+    $('liste').innerHTML =
+      '<div class="vide">🔔 Aucune notification pour le moment.<br>' +
+      'Abonne-toi à des chasseurs, tu seras prévenu quand ils publient !</div>';
+    return;
+  }
+  $('liste').innerHTML = notifs.map(n => {
+    const p = n.profiles || {};
+    const avatar = n.type === 'support' ? '👑'
+      : n.type === 'duel' ? '⚔️'
+      : p.avatar_url ? '<img src="' + echapper(p.avatar_url) + '" alt="" loading="lazy">' : '⚔';
+    return '<button class="notif' + (n.lu ? '' : ' non-lue') + (n.type === 'duel' ? ' duel' : '') +
+      '" onclick="ouvrirNotif(\'' + n.id + '\',\'' + echapper(n.lien || '') + '\')">' +
+      '<div class="avatar">' + avatar + '</div>' +
+      '<div class="texte">' + echapper(n.texte) + badge(p) +
+      '<div class="date">' + ilYA(n.created_at) + '</div></div>' +
+      (n.lu ? '' : '<div class="point"></div>') +
+      '</button>';
+  }).join('');
+}
+function sauver(){
+  try {
+    const legeres = notifs.map(n => ({
+      ...n,
+      profiles: n.profiles ? { ...n.profiles, avatar_url:null } : n.profiles
+    }));
+    localStorage.setItem('otaworld_notifs', JSON.stringify(legeres));
+  } catch(e){}
+}
+
+async function charger(){
+  const { data, error } = await supabase.from('notifications')
+    .select('id,type,texte,lien,lu,created_at, profiles!notifications_acteur_id_fkey(username, avatar_url, verified, badge)')
+    .eq('user_id', moi.id)
+    .order('created_at', { ascending:false })
+    .limit(40);
+  if(error){ if(!notifs.length) $('status').textContent = 'Erreur : ' + error.message; return; }
+  notifs = data || [];
+  afficher();
+  sauver();
+}
+
+window.ouvrirNotif = async (id, lien) => {
+  const n = notifs.find(x => String(x.id) === String(id));
+  if(n) n.lu = true;
+  afficher();
+  sauver();
+  supabase.from('notifications').update({ lu:true }).eq('id', id).then(() => {});
+  if(lien) window.location.href = lien;
+};
+
+$('toutLire').addEventListener('click', async () => {
+  notifs.forEach(n => n.lu = true);
+  afficher();
+  sauver();
+  await supabase.from('notifications').update({ lu:true })
+    .eq('user_id', moi.id).eq('lu', false);
+});
+
+/* 🔔 PUSH : abonnement aux alertes même site fermé */
+const CLE_VAPID = 'BKmgRTc0-JwGb650gK9pIP0MhUcly4nHEkhw2qdZeCG9IYIOcOAMOj_EpPyQXUMNc3a-uremIR7o1XHKrn-MsbU';
+function cleVersOctets(base64){
+  const pad = '='.repeat((4 - base64.length % 4) % 4);
+  const b64 = (base64 + pad).replace(/-/g, '+').replace(/_/g, '/');
+  const brut = atob(b64);
+  return Uint8Array.from([...brut].map(c => c.charCodeAt(0)));
+}
+function majBoutonAlerte(){
+  const btn = $('activerNotif');
+  if(!('Notification' in window) || !('serviceWorker' in navigator)){
+    btn.textContent = '📱 Ajoute OTAWORLD à ton écran d\'accueil pour les alertes';
+  } else if(Notification.permission === 'granted' && localStorage.getItem('otaworld_cle') === CLE_VAPID){
+    btn.textContent = '✅ Son et alertes activés';
+  } else if(Notification.permission === 'denied'){
+    btn.textContent = '🚫 Alertes bloquées dans les réglages du navigateur';
+  } else {
+    btn.textContent = '🔔 Activer le son et les alertes';
+  }
+}
+$('activerNotif').addEventListener('click', async () => {
+  alerter('🔔 Test OTAWORLD : les alertes fonctionnent, My Lord !', '');
+  try {
+    if(!('serviceWorker' in navigator) || !('PushManager' in window)){
+      alert('📱 Sur iPhone : ajoute OTAWORLD à ton écran d\'accueil, puis rouvre-le depuis l\'icône.');
+      return;
+    }
+    const perm = await Notification.requestPermission();
+    if(perm !== 'granted'){ majBoutonAlerte(); return; }
+    const reg = await navigator.serviceWorker.register('../sw.js', { scope: '../' });
+    await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if(sub && localStorage.getItem('otaworld_cle') !== CLE_VAPID){
+      await sub.unsubscribe();
+      sub = null;
+    }
+    if(!sub){
+      sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: cleVersOctets(CLE_VAPID)
+      });
+    }
+    const { error } = await supabase.from('push_subscriptions').upsert(
+      { user_id: moi.id, endpoint: sub.endpoint, subscription: sub.toJSON() },
+      { onConflict: 'endpoint' }
+    );
+    if(error) throw error;
+    localStorage.setItem('otaworld_alertes', '1');
+    localStorage.setItem('otaworld_cle', CLE_VAPID);
+    alert('✅ Alertes activées ! Tu recevras les notifications même site fermé.');
+  } catch(e){
+    alert('Erreur activation : ' + e.message);
+  }
+  majBoutonAlerte();
+});
+
+async function demarrer(){
+  if(!isSupabaseConfigured || !supabase){
+    $('status').textContent = 'Supabase n’est pas configuré.'; return;
+  }
+  majBoutonAlerte();
+  /* 1. BOUM : mémoire du téléphone */
+  try {
+    const cacheProfil = JSON.parse(localStorage.getItem('otaworld_profile') || 'null');
+    if(cacheProfil) moi = { id:cacheProfil.id };
+    const cache = JSON.parse(localStorage.getItem('otaworld_notifs') || '[]');
+    if(cache.length){ notifs = cache; afficher(); }
+  } catch(e){}
+
+  /* 2. Session locale + mise à jour */
+  const { data:{ session } } = await supabase.auth.getSession();
+  if(!session?.user){ window.location.href = 'login.html'; return; }
+  moi = session.user;
+  charger();
+
+  /* 3. Temps réel : nouvelle notif = bandeau + son + vibration */
+  supabase.channel('otaworld-notifs-' + moi.id)
+    .on('postgres_changes',
+      { event:'INSERT', schema:'public', table:'notifications',
+        filter:'user_id=eq.' + moi.id },
+      payload => {
+        const n = payload.new;
+        if(notifs.find(x => x.id === n.id)) return;
+        notifs.unshift(n);
+        afficher();
+        sauver();
+        alerter(n.texte || 'Nouvelle notification', n.lien || '');
+        charger();
+      })
+    .subscribe();
+}
+demarrer();
+</script>
+</body>
+</html>

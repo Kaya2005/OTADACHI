@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080611">
+<title>Fil des Chasseurs — OTAWORLD</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="prefetch" href="dashboard.html">
+<link rel="prefetch" href="profil-social.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080611;color:#f5efff;font-family:Arial,sans-serif;min-height:100vh;padding-bottom:70px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 4%;border-bottom:1px solid #352249;background:#100a1c;position:sticky;top:0;z-index:5}
+.logo{color:#bd83ff;font-weight:bold;font-size:19px;text-decoration:none}
+.retour{background:#26152f;color:#d3a5ff;border:1px solid #64354e;padding:9px 13px;border-radius:5px;font-size:11px;text-decoration:none}
+main{max-width:600px;margin:auto}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:16px 14px 12px;background:#120d20;border-bottom:1px solid #2a1c3d;scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.story{text-align:center;flex-shrink:0;width:66px;cursor:pointer;background:none;border:0;color:#f5efff;padding:0}
+.story .anneau{width:62px;height:62px;margin:auto;border-radius:50%;padding:3px;background:linear-gradient(45deg,#ff9b49,#a45dff,#7135d6)}
+.story.vue .anneau{background:#392750}
+.story .anneau .avatar{width:100%;height:100%;border:3px solid #120d20}
+.story small{display:block;margin-top:6px;font-size:10px;color:#d8cdea;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.story .plus{position:relative}
+.story .plus::after{content:'＋';position:absolute;bottom:0;right:0;background:#1da1f2;color:#fff;width:20px;height:20px;line-height:20px;border-radius:50%;font-size:14px;border:2px solid #120d20}
+.avatar{width:44px;height:44px;flex-shrink:0;border-radius:50%;background:#25143c;border:2px solid #a45dff;display:grid;place-items:center;font-size:20px;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+/* 🔍 Recherche + onglets TikTok */
+.recherche{padding:12px 14px 4px;background:#120d20}
+.recherche .boite{display:flex;align-items:center;gap:8px;background:#1d1430;border:1px solid #392750;border-radius:24px;padding:0 14px}
+.recherche input{flex:1;background:none;border:0;outline:none;color:#f5efff;padding:13px 0;font-size:15px;font-family:Arial,sans-serif}
+.recherche input::placeholder{color:#a99db9}
+.recherche button{background:none;border:0;color:#a99db9;font-size:16px;cursor:pointer;padding:0;display:none}
+.onglets{display:flex;justify-content:center;gap:28px;padding:12px 14px 0;background:#120d20}
+.onglet{background:none;border:0;color:#a99db9;font-size:16px;font-weight:bold;cursor:pointer;padding:0 2px 9px;border-bottom:3px solid transparent}
+.onglet.actif{color:#fff;border-bottom-color:#ff9b49}
+.hashtags-pop{display:none;gap:8px;overflow-x:auto;padding:12px 14px;background:#120d20;border-bottom:1px solid #2a1c3d;scrollbar-width:none}
+.hashtags-pop::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;background:#1d1430;border:1px solid #392750;color:#d3a5ff;padding:7px 13px;border-radius:18px;font-size:13px;font-weight:bold;cursor:pointer}
+.chip:active{background:#7135d6;color:#fff}
+.resultat-recherche{display:none;padding:12px 14px;background:#120d20;border-bottom:1px solid #2a1c3d;color:#d8cdea;font-size:13px}
+.resultat-recherche b{color:#ff9b49}
+.hashtag{color:#1da1f2;font-weight:bold;cursor:pointer;text-decoration:none}
+.mention{color:#ff9b49;font-weight:bold;cursor:pointer;text-decoration:none}
+#visionneuse{display:none;position:fixed;inset:0;background:#000;z-index:50}
+#visionneuse img,#visionneuse video{width:100%;height:100%;object-fit:contain}
+#barres{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:5px;z-index:2}
+.barre{flex:1;height:3px;background:#ffffff44;border-radius:3px;overflow:hidden}
+.barre div{height:100%;width:0;background:#fff}
+#storyHead{position:absolute;top:26px;left:14px;right:14px;display:flex;align-items:center;gap:10px;z-index:2;text-shadow:0 1px 5px #000}
+#fermerStory{margin-left:auto;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
+.zone-tap{position:absolute;top:0;bottom:0;width:35%;z-index:1}
+#tapGauche{left:0}
+#tapDroite{right:0}
+#creation{display:none;position:fixed;inset:0;background:#080611;z-index:60;overflow-y:auto}
+.crea-head{display:flex;align-items:center;gap:14px;padding:16px;border-bottom:1px solid #352249;position:sticky;top:0;background:#100a1c;z-index:2}
+.crea-head button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;padding:0}
+.crea-head h2{font-size:17px;margin:0;flex:1}
+#btnSuivant{color:#1da1f2;font-size:15px;font-weight:bold}
+#btnSuivant:disabled{color:#392750}
+.crea-types{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px 16px}
+.crea-type{background:#171025;border:1px solid #392750;color:#fff;border-radius:14px;padding:26px 10px;font-size:15px;font-weight:bold;cursor:pointer;text-align:center}
+.crea-type span{display:block;font-size:36px;margin-bottom:10px}
+.crea-type small{display:block;color:#a99db9;font-weight:normal;font-size:11px;margin-top:6px}
+#apercuZone{display:none}
+#apercu,#apercuImg{width:100%;max-height:68vh;object-fit:contain;background:#000;display:none}
+.changer-media{display:block;width:100%;background:#171025;border:0;border-bottom:1px solid #2a1c3d;color:#d3a5ff;padding:14px;font-weight:bold;font-size:14px;cursor:pointer}
+#etapeDescription{display:none;padding:16px}
+.mini-apercu{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.mini-apercu img,.mini-apercu video{width:64px;height:64px;object-fit:cover;border-radius:8px;background:#000}
+.mini-apercu .debat-mini{width:64px;height:64px;border-radius:8px;background:#171025;display:grid;place-items:center;font-size:26px}
+#etapeDescription input,#etapeDescription textarea{width:100%;background:#0b0814;border:1px solid #392750;color:#f5efff;border-radius:8px;padding:13px;font-size:15px;margin-bottom:12px;font-family:Arial,sans-serif}
+#etapeDescription textarea{resize:vertical;min-height:90px}
+.aide-tags{color:#a99db9;font-size:12px;line-height:1.7;margin:-4px 0 14px}
+.aide-tags b{color:#1da1f2}
+.aide-tags .arobase{color:#ff9b49}
+.debat-champs{display:none;gap:10px}
+.debat-champs input{flex:1}
+.btn-partager{width:100%;background:linear-gradient(110deg,#7135d6,#a45dff);color:#fff;border:0;padding:15px;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
+.btn-partager:disabled{opacity:.5}
+.pub{background:#120d20;border-bottom:8px solid #0d0918}
+.pub-head{display:flex;align-items:center;gap:11px;padding:13px 14px 10px}
+.pseudo{font-weight:bold;font-size:15px}
+.badge{display:inline-block;vertical-align:-2px;margin-left:2px}
+.badge svg{width:16px;height:16px;display:block}
+.legende .badge svg,.commentaire .badge svg{width:13px;height:13px}
+.sous{color:#a99db9;font-size:11px;margin-top:2px}
+.lien-profil{color:inherit;text-decoration:none}
+.suivre{margin-left:auto;background:none;border:0;color:#1da1f2;font-weight:bold;font-size:14px;cursor:pointer;flex-shrink:0;padding:6px}
+.suivre.abonne{color:#a99db9}
+.pub-media{width:100%;display:block;max-height:78vh;object-fit:contain;background:#000;min-height:200px}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px}
+.choix{background:#171025;border:1px solid #392750;color:#fff;padding:22px 10px;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer;text-align:center}
+.choix small{display:block;color:#ff9b49;margin-top:8px;font-size:13px}
+.choix.vote{border-color:#ff9b49;background:#2a1a10}
+.compteurs{display:flex;gap:16px;padding:11px 14px 4px;color:#a99db9;font-size:13px}
+.actions{display:flex;border-top:1px solid #2a1c3d;margin:8px 14px 0;padding:4px 0}
+.action{flex:1;background:none;border:0;color:#a99db9;font-size:14px;font-weight:bold;cursor:pointer;padding:10px 0;border-radius:8px}
+.action:active{background:#1d1430}
+.action.like-actif{color:#ff4d6d}
+.legende{padding:6px 14px 14px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.legende b{margin-right:6px}
+.legende .titre-pub{font-weight:bold;display:block;margin-bottom:3px}
+.supprimer{color:#ff8b8b;font-size:12px;background:none;border:0;cursor:pointer;padding:0 14px 12px}
+.commentaires{display:none;padding:0 14px 14px;border-top:1px solid #2a1c3d;margin:0 14px;padding-top:12px}
+.commentaire{font-size:13px;line-height:1.5;margin:0 0 9px;overflow-wrap:anywhere}
+.commentaire b{color:#d3a5ff}
+.com-form{display:flex;gap:8px;margin-top:10px}
+.com-form input{margin:0;flex:1;background:#0b0814;border:1px solid #392750;color:#f5efff;border-radius:8px;padding:12px;font-size:14px;font-family:Arial,sans-serif}
+.com-form button{background:#7135d6;color:#fff;border:0;padding:0 16px;border-radius:8px;font-weight:bold;cursor:pointer}
+.vide{text-align:center;color:#a99db9;padding:40px 15px;font-size:14px;line-height:1.7}
+#status{text-align:center;color:#a99db9;font-size:12px;padding:16px}
+.nav-bas{position:fixed;bottom:0;left:0;right:0;background:#100a1c;border-top:1px solid #352249;display:flex;z-index:10}
+.nav-bas a{flex:1;text-align:center;padding:9px 0 7px;color:#a99db9;text-decoration:none;font-size:10px}
+.nav-bas a span{display:block;font-size:21px;margin-bottom:2px}
+.nav-bas a.actif{color:#bd83ff}
+.nav-bas a.plus span{background:linear-gradient(110deg,#7135d6,#a45dff);color:#fff;width:42px;height:42px;line-height:42px;border-radius:50%;margin:-18px auto 2px;font-size:24px;box-shadow:0 4px 14px #7135d688}
+</style>
+<link rel="stylesheet" href="../pro.css">
+</head>
+<body>
+<header>
+<a href="../index.html" class="logo">⚔ OTAWORLD</a>
+<a href="dashboard.html" class="retour">← RETOUR</a>
+</header>
+<main>
+
+<div class="stories" id="stories"></div>
+<input type="file" id="fichierStory" accept="video/*,image/*" hidden>
+
+<!-- 🔍 RECHERCHE + ONGLETS -->
+<div class="recherche">
+  <div class="boite">
+    <span>🔍</span>
+    <input id="recherche" placeholder="Chercher un chasseur, un #hashtag...">
+    <button id="effacerRecherche" onclick="effacerRecherche()">✕</button>
+  </div>
+</div>
+<div class="onglets">
+  <button class="onglet" id="ongletSuivis" onclick="changerOnglet('suivis')">Suivis</button>
+  <button class="onglet actif" id="ongletPourToi" onclick="changerOnglet('pourtoi')">Pour toi</button>
+</div>
+<div class="hashtags-pop" id="hashtagsPop"></div>
+<div class="resultat-recherche" id="resultatRecherche"></div>
+
+<div id="fil"></div>
+<div id="status"></div>
+</main>
+
+<div id="creation">
+  <div class="crea-head">
+    <button id="creaRetour" onclick="creaRetour()">✕</button>
+    <h2 id="creaTitre">Nouvelle publication</h2>
+    <button id="btnSuivant" onclick="creaSuivant()" disabled>Suivant</button>
+  </div>
+  <div id="etapeChoix">
+    <div class="crea-types">
+      <button class="crea-type" onclick="choisirMedia()">
+        <span>🎬</span>Edit ou Photo
+        <small>Depuis ta galerie<br>Vidéo : 30 secondes max</small>
+      </button>
+      <button class="crea-type" onclick="choisirDebat()">
+        <span>⚔️</span>Débat VS
+        <small>Goku ou Saitama ?<br>Les chasseurs votent</small>
+      </button>
+    </div>
+    <div id="apercuZone">
+      <video id="apercu" controls playsinline></video>
+      <img id="apercuImg" alt="">
+      <button class="changer-media" onclick="choisirMedia()">🔄 Changer de vidéo / photo</button>
+    </div>
+  </div>
+  <div id="etapeDescription">
+    <div class="mini-apercu" id="miniApercu"></div>
+    <div class="debat-champs" id="debatChamps">
+      <input id="choixA" placeholder="Choix A (ex: Goku)">
+      <input id="choixB" placeholder="Choix B (ex: Saitama)">
+    </div>
+    <input id="titre" placeholder="Titre de ta publication">
+    <textarea id="contenu" placeholder="Écris une description... #edit #otaworld @Pseudo"></textarea>
+    <p class="aide-tags">💡 Mets des <b>#hashtags</b> pour qu'on te retrouve facilement,
+    et <b class="arobase">@Pseudo</b> pour taguer un chasseur.</p>
+    <button class="btn-partager" id="btnPartager" onclick="partagerPub()">⚔️ Partager</button>
+  </div>
+</div>
+<input type="file" id="fichier" accept="video/*,image/*" hidden>
+
+<div id="visionneuse">
+  <div id="barres"></div>
+  <div id="storyHead"></div>
+  <div id="storyMedia"></div>
+  <div class="zone-tap" id="tapGauche"></div>
+  <div class="zone-tap" id="tapDroite"></div>
+</div>
+
+<nav class="nav-bas">
+<a href="dashboard.html"><span>🏠</span>Accueil</a>
+<a href="fil.html" class="actif"><span>📱</span>Fil</a>
+<a href="#" class="plus" onclick="ouvrirCreation(event)"><span>＋</span>Publier</a>
+<a href="messages.html"><span>💬</span>Messages</a>
+<a href="profil-social.html"><span>👤</span>Profil</a>
+</nav>
+
+<script type="module">
+import { supabase, isSupabaseConfigured } from '../supabase.js';
+const $ = id => document.getElementById(id);
+let moi = null, monProfil = {};
+let mesAbonnements = new Set();
+let storiesParChasseur = {};
+let storyActuelle = { liste:[], index:0, timer:null };
+let creaType = null;
+let fichierChoisi = null;
+let creaEtape = 1;
+let pubsData = [], likesData = [], comsData = [], votesData = [];
+/* 🎲 TikTok : onglet, recherche, posts déjà vus */
+let onglet = 'pourtoi';
+let rechercheTexte = '';
+let pubsAffichees = [];
+
+function echapper(t){
+  return String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+/* #️⃣ @ Rendre les hashtags et mentions cliquables */
+function texteRiche(t){
+  return echapper(t)
+    .replace(/#([A-Za-z0-9_À-ÿ]+)/g,
+      '<a class="hashtag" href="#" onclick="chercherHashtag(\'$1\');return false">#$1</a>')
+    .replace(/@([A-Za-z0-9_À-ÿ]+)/g,
+      '<a class="mention" href="#" onclick="chercherPseudo(\'$1\');return false">@$1</a>');
+}
+function hashtagsDe(pub){
+  const texte = ((pub.titre || '') + ' ' + (pub.contenu || '')).toLowerCase();
+  return [...texte.matchAll(/#([a-z0-9_à-ÿ]+)/g)].map(m => m[1]);
+}
+function sceau(couleur, titre){
+  return ' <span class="badge" title="' + titre + '">' +
+    '<svg viewBox="0 0 24 24" aria-label="' + titre + '">' +
+    '<path fill="' + couleur + '" d="M12 1.7l2.5 2 3.2-.3 1.1 3 3 1.1-.3 3.2 2 2.5-2 2.5.3 3.2-3 1.1-1.1 3-3.2-.3-2.5 2-2.5-2-3.2.3-1.1-3-3-1.1.3-3.2-2-2.5 2-2.5-.3-3.2 3-1.1 1.1-3 3.2.3z"/>' +
+    '<path fill="#fff" d="M10.6 15.6l-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/>' +
+    '</svg></span>';
+}
+function badge(p){
+  if(!p) return '';
+  if(p.badge === 'fondateur') return sceau('#f5b301', '👑 Créateur d\'OTAWORLD');
+  if(p.badge === 'equipe') return sceau('#a45dff', '⚔️ Équipe OTAWORLD');
+  if(p.badge === 'pro' || p.verified) return sceau('#0095f6', 'Compte professionnel vérifié');
+  return '';
+}
+function rang(xp){
+  if(xp>=1000) return 'S'; if(xp>=500) return 'A'; if(xp>=200) return 'B';
+  if(xp>=100) return 'C'; if(xp>=50) return 'D'; return 'F';
+}
+function ilYA(date){
+  const s = Math.floor((Date.now() - new Date(date)) / 1000);
+  if(s < 60) return "à l'instant";
+  if(s < 3600) return 'il y a ' + Math.floor(s/60) + ' min';
+  if(s < 86400) return 'il y a ' + Math.floor(s/3600) + ' h';
+  return 'il y a ' + Math.floor(s/86400) + ' j';
+}
+function mediaHTML(pub){
+  const url = pub.media_url || '';
+  if(!url) return '';
+  if(pub.type === 'edit')
+    return '<video class="pub-media" src="' + echapper(url) + '" controls playsinline preload="none"></video>';
+  return '<img class="pub-media" src="' + echapper(url) + '" alt="" loading="lazy" decoding="async">';
+}
+function avatarHTML(p){
+  return p && p.avatar_url ? '<img src="' + echapper(p.avatar_url) + '" alt="" loading="lazy">' : '⚔';
+}
+
+/* 🎲 ALGORITHME POUR TOI : nouveau + populaire d'abord, déjà vu en dernier */
+function postsVus(){
+  try { return new Set(JSON.parse(localStorage.getItem('otaworld_pubs_vues') || '[]')); }
+  catch(e){ return new Set(); }
+}
+function marquerVu(id){
+  const vus = postsVus();
+  if(vus.has(id)) return;
+  vus.add(id);
+  localStorage.setItem('otaworld_pubs_vues', JSON.stringify([...vus].slice(-300)));
+}
+function trierPourToi(pubs){
+  const vus = postsVus();
+  const score = pub => {
+    const likes = likesData.filter(l => l.publication_id === pub.id).length;
+    const coms = comsData.filter(c => c.publication_id === pub.id).length;
+    const heures = (Date.now() - new Date(pub.created_at)) / 3600000;
+    let s = likes * 3 + coms * 5 + Math.max(0, 48 - heures);
+    if(mesAbonnements.has(pub.user_id)) s += 15;
+    if(moi && pub.user_id === moi.id) s -= 20;
+    s += Math.random() * 25; /* le hasard TikTok : jamais le même ordre */
+    if(vus.has(pub.id)) s -= 1000; /* déjà vu = tout en bas */
+    return s;
+  };
+  return [...pubs].sort((a, b) => score(b) - score(a));
+}
+function pubsFiltrees(){
+  let pubs = pubsData;
+  if(onglet === 'suivis' && !rechercheTexte)
+    pubs = pubs.filter(p => mesAbonnements.has(p.user_id) || (moi && p.user_id === moi.id));
+  if(rechercheTexte){
+    const q = rechercheTexte.toLowerCase().replace(/^[@#]/, '');
+    pubs = pubs.filter(pub => {
+      const p = pub.profiles || {};
+      const texte = ((pub.titre || '') + ' ' + (pub.contenu || '') + ' ' +
+        (p.username || '') + ' ' + (pub.choix_a || '') + ' ' + (pub.choix_b || '')).toLowerCase();
+      return texte.includes(q) || hashtagsDe(pub).some(h => h.includes(q));
+    });
+    return pubs; /* recherche = du plus récent au plus ancien */
+  }
+  return onglet === 'pourtoi' ? trierPourToi(pubs) : pubs;
+}
+window.changerOnglet = (nom) => {
+  onglet = nom;
+  $('ongletPourToi').classList.toggle('actif', nom === 'pourtoi');
+  $('ongletSuivis').classList.toggle('actif', nom === 'suivis');
+  afficherFil();
+  window.scrollTo({ top:0, behavior:'smooth' });
+};
+window.chercherHashtag = (tag) => {
+  $('recherche').value = '#' + tag;
+  lancerRecherche('#' + tag);
+};
+window.chercherPseudo = (pseudo) => {
+  $('recherche').value = '@' + pseudo;
+  lancerRecherche('@' + pseudo);
+};
+window.effacerRecherche = () => {
+  $('recherche').value = '';
+  lancerRecherche('');
+};
+function lancerRecherche(texte){
+  rechercheTexte = texte.trim();
+  $('effacerRecherche').style.display = rechercheTexte ? 'block' : 'none';
+  afficherFil();
+}
+let timerRecherche;
+$('recherche').addEventListener('input', e => {
+  clearTimeout(timerRecherche);
+  timerRecherche = setTimeout(() => lancerRecherche(e.target.value), 250);
+});
+function afficherHashtagsPop(){
+  const compte = {};
+  pubsData.forEach(pub => hashtagsDe(pub).forEach(h => compte[h] = (compte[h] || 0) + 1));
+  const top = Object.entries(compte).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  $('hashtagsPop').style.display = top.length ? 'flex' : 'none';
+  $('hashtagsPop').innerHTML = top.map(([h, n]) =>
+    '<button class="chip" onclick="chercherHashtag(\'' + h + '\')">#' + echapper(h) +
+    ' <span style="opacity:.6">' + n + '</span></button>').join('');
+}
+/* 👀 Marque les posts vus quand ils passent à l'écran */
+const observateur = new IntersectionObserver(entrees => {
+  entrees.forEach(e => {
+    if(e.isIntersecting) marquerVu(e.target.id.replace('pub-', ''));
+  });
+}, { threshold:0.6 });
+
+/* ---------- Création ---------- */
+window.ouvrirCreation = (e) => {
+  if(e) e.preventDefault();
+  creaType = null; fichierChoisi = null; creaEtape = 1;
+  $('fichier').value = '';
+  $('titre').value = ''; $('contenu').value = '';
+  $('choixA').value = ''; $('choixB').value = '';
+  $('apercuZone').style.display = 'none';
+  $('apercu').style.display = 'none';
+  $('apercuImg').style.display = 'none';
+  $('etapeChoix').style.display = 'block';
+  $('etapeDescription').style.display = 'none';
+  $('creaTitre').textContent = 'Nouvelle publication';
+  $('creaRetour').textContent = '✕';
+  $('btnSuivant').style.display = 'block';
+  $('btnSuivant').disabled = true;
+  $('creation').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+};
+function fermerCreation(){
+  $('creation').style.display = 'none';
+  document.body.style.overflow = '';
+  const v = $('apercu');
+  if(v) v.pause();
+}
+window.creaRetour = () => {
+  if(creaEtape === 2){
+    creaEtape = 1;
+    $('etapeChoix').style.display = 'block';
+    $('etapeDescription').style.display = 'none';
+    $('creaTitre').textContent = 'Nouvelle publication';
+    $('creaRetour').textContent = '✕';
+    $('btnSuivant').style.display = 'block';
+  } else fermerCreation();
+};
+window.choisirMedia = () => $('fichier').click();
+window.choisirDebat = () => {
+  creaType = 'debat';
+  fichierChoisi = null;
+  $('apercuZone').style.display = 'none';
+  creaSuivant();
+};
+$('fichier').addEventListener('change', () => {
+  const f = $('fichier').files[0];
+  if(!f) return;
+  const url = URL.createObjectURL(f);
+  if(f.type.startsWith('video/')){
+    const v = document.createElement('video');
+    v.preload = 'metadata';
+    v.onloadedmetadata = () => {
+      if(v.duration > 30){
+        alert('⏱️ Vidéo trop longue, chasseur ! ' + Math.round(v.duration) +
+              ' secondes. Maximum : 30 secondes.');
+        $('fichier').value = '';
+        return;
+      }
+      creaType = 'edit';
+      fichierChoisi = f;
+      $('apercuImg').style.display = 'none';
+      $('apercu').src = url;
+      $('apercu').style.display = 'block';
+      $('apercuZone').style.display = 'block';
+      $('btnSuivant').disabled = false;
+    };
+    v.src = url;
+  } else if(f.type.startsWith('image/')){
+    creaType = 'photo';
+    fichierChoisi = f;
+    $('apercu').style.display = 'none';
+    $('apercuImg').src = url;
+    $('apercuImg').style.display = 'block';
+    $('apercuZone').style.display = 'block';
+    $('btnSuivant').disabled = false;
+  } else alert('⚠️ Choisis une vidéo ou une photo, chasseur.');
+});
+window.creaSuivant = () => {
+  if(!creaType) return;
+  creaEtape = 2;
+  $('etapeChoix').style.display = 'none';
+  $('etapeDescription').style.display = 'block';
+  $('creaTitre').textContent = creaType === 'debat' ? 'Nouveau débat' : 'Nouvelle publication';
+  $('creaRetour').textContent = '←';
+  $('btnSuivant').style.display = 'none';
+  $('debatChamps').style.display = creaType === 'debat' ? 'flex' : 'none';
+  if(creaType === 'debat'){
+    $('miniApercu').innerHTML = '<div class="debat-mini">⚔️</div>' +
+      '<div><b>Débat VS</b><div class="sous">Les chasseurs vont voter</div></div>';
+  } else {
+    const url = URL.createObjectURL(fichierChoisi);
+    $('miniApercu').innerHTML =
+      (creaType === 'edit'
+        ? '<video src="' + url + '" muted preload="metadata"></video>'
+        : '<img src="' + url + '" alt="">') +
+      '<div><b>' + (creaType === 'edit' ? '🎬 Edit vidéo' : '🖼️ Photo') + '</b>' +
+      '<div class="sous">' + echapper(fichierChoisi.name) + '</div></div>';
+  }
+};
+window.partagerPub = async () => {
+  if(creaType === 'debat' && (!$('choixA').value.trim() || !$('choixB').value.trim())){
+    alert('⚔️ Remplis les deux choix du débat, chasseur.'); return;
+  }
+  const bouton = $('btnPartager');
+  bouton.disabled = true;
+  bouton.textContent = '⏳ Envoi en cours...';
+  try {
+    let mediaUrl = null;
+    if(fichierChoisi && creaType !== 'debat'){
+      const ext = fichierChoisi.name.split('.').pop().toLowerCase();
+      const chemin = moi.id + '/' + Date.now() + '.' + ext;
+      const { error: errUp } = await supabase.storage
+        .from('publications').upload(chemin, fichierChoisi);
+      if(errUp) throw errUp;
+      mediaUrl = supabase.storage.from('publications')
+        .getPublicUrl(chemin).data.publicUrl;
+    }
+    const { error } = await supabase.from('publications').insert({
+      user_id: moi.id,
+      type: creaType,
+      titre: $('titre').value.trim() || null,
+      contenu: $('contenu').value.trim() || null,
+      media_url: mediaUrl,
+      choix_a: creaType === 'debat' ? $('choixA').value.trim() : null,
+      choix_b: creaType === 'debat' ? $('choixB').value.trim() : null
+    });
+    if(error) throw error;
+    fermerCreation();
+    window.scrollTo({ top:0, behavior:'smooth' });
+    chargerFil();
+  } catch(e){ alert('Erreur : ' + e.message); }
+  bouton.disabled = false;
+  bouton.textContent = '⚔️ Partager';
+};
+
+/* ---------- Stories ---------- */
+async function chargerStories(){
+  const [{ data: stories }, { data: vues }] = await Promise.all([
+    supabase.from('stories')
+      .select('id,user_id,media_url,type,created_at, profiles!stories_user_id_fkey(username, avatar_url, verified, badge)')
+      .gt('expires_at', new Date().toISOString())
+      .order('created_at', { ascending:true }),
+    supabase.from('story_vues').select('story_id').eq('user_id', moi.id)
+  ]);
+  const vuesSet = new Set((vues || []).map(v => v.story_id));
+  storiesParChasseur = {};
+  (stories || []).forEach(s => {
+    if(!storiesParChasseur[s.user_id]) storiesParChasseur[s.user_id] = [];
+    storiesParChasseur[s.user_id].push(s);
+  });
+  let html = '<button class="story" onclick="ajouterStory()">' +
+    '<div class="anneau plus"><div class="avatar">' + avatarHTML(monProfil) + '</div></div>' +
+    '<small>Ta story</small></button>';
+  Object.entries(storiesParChasseur).forEach(([userId, liste]) => {
+    const p = liste[0].profiles || {};
+    const toutVu = liste.every(s => vuesSet.has(s.id));
+    html += '<button class="story' + (toutVu ? ' vue' : '') +
+      '" onclick="ouvrirStories(\'' + userId + '\')">' +
+      '<div class="anneau"><div class="avatar">' + avatarHTML(p) + '</div></div>' +
+      '<small>' + echapper(userId === moi.id ? 'Toi' : (p.username || 'Chasseur')) + '</small></button>';
+  });
+  $('stories').innerHTML = html;
+}
+window.ajouterStory = () => $('fichierStory').click();
+$('fichierStory').addEventListener('change', async () => {
+  const f = $('fichierStory').files[0];
+  if(!f) return;
+  const estVideo = f.type.startsWith('video/');
+  if(!estVideo && !f.type.startsWith('image/')){
+    alert('⚠️ Choisis une vidéo ou une photo, chasseur.'); return;
+  }
+  if(estVideo){
+    const duree = await new Promise(res => {
+      const v = document.createElement('video');
+      v.preload = 'metadata';
+      v.onloadedmetadata = () => res(v.duration);
+      v.src = URL.createObjectURL(f);
+    });
+    if(duree > 30){
+      alert('⏱️ Story trop longue ! ' + Math.round(duree) + ' secondes. Maximum : 30.');
+      $('fichierStory').value = ''; return;
+    }
+  }
+  try {
+    const ext = f.name.split('.').pop().toLowerCase();
+    const chemin = moi.id + '/story-' + Date.now() + '.' + ext;
+    const { error: errUp } = await supabase.storage.from('publications').upload(chemin, f);
+    if(errUp) throw errUp;
+    const url = supabase.storage.from('publications').getPublicUrl(chemin).data.publicUrl;
+    const { error } = await supabase.from('stories').insert({
+      user_id: moi.id, media_url: url, type: estVideo ? 'video' : 'photo' });
+    if(error) throw error;
+    $('fichierStory').value = '';
+    chargerStories();
+  } catch(e){ alert('Erreur : ' + e.message); }
+});
+window.ouvrirStories = (userId) => {
+  storyActuelle.liste = storiesParChasseur[userId] || [];
+  storyActuelle.index = 0;
+  $('visionneuse').style.display = 'block';
+  afficherStory();
+};
+function afficherStory(){
+  clearTimeout(storyActuelle.timer);
+  const s = storyActuelle.liste[storyActuelle.index];
+  if(!s){ fermerVisionneuse(); return; }
+  const p = s.profiles || {};
+  $('barres').innerHTML = storyActuelle.liste.map((_, i) =>
+    '<div class="barre"><div style="width:' + (i < storyActuelle.index ? 100 : 0) +
+    '%" id="barre-' + i + '"></div></div>').join('');
+  $('storyHead').innerHTML =
+    '<div class="avatar" style="width:36px;height:36px;font-size:16px">' + avatarHTML(p) + '</div>' +
+    '<b>' + echapper(p.username || 'Chasseur') + badge(p) + '</b>' +
+    '<span style="color:#ccc;font-size:12px">' + ilYA(s.created_at) + '</span>' +
+    '<button id="fermerStory" onclick="fermerVisionneuse()">✕</button>';
+  const barre = $('barre-' + storyActuelle.index);
+  if(s.type === 'video'){
+    $('storyMedia').innerHTML = '<video src="' + echapper(s.media_url) +
+      '" autoplay playsinline onended="storySuivante()"></video>';
+    const v = $('storyMedia').querySelector('video');
+    v.ontimeupdate = () => {
+      if(v.duration) barre.style.width = (v.currentTime / v.duration * 100) + '%';
+    };
+  } else {
+    $('storyMedia').innerHTML = '<img src="' + echapper(s.media_url) + '" alt="">';
+    barre.style.transition = 'width 5s linear';
+    requestAnimationFrame(() => barre.style.width = '100%');
+    storyActuelle.timer = setTimeout(storySuivante, 5000);
+  }
+  supabase.from('story_vues').upsert({ story_id:s.id, user_id:moi.id }).then(() => {});
+}
+window.storySuivante = () => {
+  storyActuelle.index++;
+  if(storyActuelle.index >= storyActuelle.liste.length) fermerVisionneuse();
+  else afficherStory();
+};
+window.fermerVisionneuse = () => {
+  clearTimeout(storyActuelle.timer);
+  $('visionneuse').style.display = 'none';
+  $('storyMedia').innerHTML = '';
+  chargerStories();
+};
+$('tapDroite').addEventListener('click', storySuivante);
+$('tapGauche').addEventListener('click', () => {
+  if(storyActuelle.index > 0){ storyActuelle.index--; afficherStory(); }
+});
+
+/* ---------- Fil ---------- */
+function afficherFil(){
+  const y = window.scrollY;
+  pubsAffichees = pubsFiltrees();
+  afficherHashtagsPop();
+  if(rechercheTexte){
+    $('resultatRecherche').style.display = 'block';
+    $('resultatRecherche').innerHTML = '🔍 <b>' + pubsAffichees.length + '</b> résultat' +
+      (pubsAffichees.length > 1 ? 's' : '') + ' pour <b>' + echapper(rechercheTexte) + '</b>';
+  } else $('resultatRecherche').style.display = 'none';
+
+  if(!pubsAffichees.length){
+    $('fil').innerHTML = '<div class="vide">' + (rechercheTexte
+      ? '🔍 Rien trouvé pour <b>' + echapper(rechercheTexte) + '</b>.<br>Essaie un autre mot ou un #hashtag.'
+      : onglet === 'suivis'
+        ? '👥 Tu suis encore personne, chasseur.<br>Va dans <b>Pour toi</b> et appuie sur Suivre !'
+        : '📱 Le Fil est vide, chasseur.<br>Appuie sur ＋ pour publier !') + '</div>';
+    $('status').textContent = '';
+    return;
+  }
+  $('fil').innerHTML = pubsAffichees.map(pub => {
+    const p = pub.profiles || {};
+    const lienProfil = 'profil-social.html?id=' + pub.user_id;
+    const likesPub = likesData.filter(l => l.publication_id === pub.id);
+    const jeLike = likesPub.some(l => l.user_id === (moi && moi.id));
+    const nbComs = comsData.filter(c => c.publication_id === pub.id).length;
+    const votesPub = votesData.filter(v => v.publication_id === pub.id);
+    const vA = votesPub.filter(v => v.choix === 'a').length;
+    const vB = votesPub.filter(v => v.choix === 'b').length;
+    const total = vA + vB;
+    const monVote = (votesPub.find(v => v.user_id === (moi && moi.id)) || {}).choix;
+    const pct = n => total ? Math.round(n / total * 100) : 0;
+    const boutonSuivre = !moi || pub.user_id === moi.id ? '' :
+      '<button class="suivre' + (mesAbonnements.has(pub.user_id) ? ' abonne' : '') +
+      '" onclick="suivre(\'' + pub.user_id + '\')">' +
+      (mesAbonnements.has(pub.user_id) ? 'Abonné' : 'Suivre') + '</button>';
+    const versus = pub.type !== 'debat' ? '' :
+      '<div class="versus">' +
+      '<button class="choix' + (monVote === 'a' ? ' vote' : '') + '" onclick="voter(\'' + pub.id + '\',\'a\')">' +
+        echapper(pub.choix_a || 'A') + '<small>' + pct(vA) + '% • ' + vA + ' votes</small></button>' +
+      '<button class="choix' + (monVote === 'b' ? ' vote' : '') + '" onclick="voter(\'' + pub.id + '\',\'b\')">' +
+        echapper(pub.choix_b || 'B') + '<small>' + pct(vB) + '% • ' + vB + ' votes</small></button></div>';
+    const legende = (!pub.titre && !pub.contenu) ? '' :
+      '<div class="legende">' +
+      (pub.titre ? '<span class="titre-pub">' + texteRiche(pub.titre) + '</span>' : '') +
+      '<a class="lien-profil" href="' + lienProfil + '"><b>' +
+      echapper(p.username || 'Chasseur') + badge(p) + '</b></a>' +
+      texteRiche(pub.contenu || '') + '</div>';
+    return '<article class="pub" id="pub-' + pub.id + '"><div class="pub-head">' +
+      '<a class="lien-profil" href="' + lienProfil + '"><div class="avatar">' + avatarHTML(p) + '</div></a>' +
+      '<div><div class="pseudo"><a class="lien-profil" href="' + lienProfil + '">' +
+      echapper(p.username || 'Chasseur') + badge(p) + '</a></div>' +
+      '<div class="sous">' + ilYA(pub.created_at) + ' • ' + echapper(p.race || '???') +
+      ' • Rang ' + rang(p.xp || 0) + '</div></div>' + boutonSuivre + '</div>' +
+      mediaHTML(pub) + versus +
+      '<div class="compteurs"><span>❤️ ' + likesPub.length + '</span>' +
+      '<span>💬 ' + nbComs + ' commentaires</span></div>' +
+      '<div class="actions">' +
+      '<button class="action' + (jeLike ? ' like-actif' : '') + '" onclick="liker(\'' + pub.id + '\')">' +
+        (jeLike ? '❤️ J\'aime' : '🤍 J\'aime') + '</button>' +
+      '<button class="action" onclick="ouvrirCommentaires(\'' + pub.id + '\')">💬 Commenter</button>' +
+      '<button class="action" onclick="partager(\'' + pub.id + '\')">↗️ Partager</button></div>' +
+      legende +
+      (moi && pub.user_id === moi.id
+        ? '<button class="supprimer" onclick="supprimerPub(\'' + pub.id + '\')">🗑️ Supprimer ma publication</button>' : '') +
+      '<div class="commentaires" id="coms-' + pub.id + '"></div></article>';
+  }).join('');
+  $('status').textContent = '';
+  document.querySelectorAll('.pub').forEach(el => observateur.observe(el));
+  window.scrollTo(0, y);
+}
+
+async function chargerFil(){
+  const { data: pubs, error } = await supabase.from('publications')
+    .select('id,user_id,type,titre,contenu,media_url,choix_a,choix_b,created_at, profiles!publications_user_id_fkey(username, avatar_url, race, verified, badge, xp)')
+    .order('created_at', { ascending:false }).limit(50);
+  if(error){ if(!pubsData.length) $('status').textContent = 'Erreur : ' + error.message; return; }
+  pubsData = pubs || [];
+  const ids = pubsData.map(p => p.id);
+  if(ids.length){
+    const [{ data: likes }, { data: coms }, { data: votes }] = await Promise.all([
+      supabase.from('publication_likes').select('publication_id,user_id').in('publication_id', ids),
+      supabase.from('publication_commentaires').select('id, publication_id').in('publication_id', ids),
+      supabase.from('debat_votes').select('publication_id,user_id,choix').in('publication_id', ids)
+    ]);
+    likesData = likes || [];
+    comsData = coms || [];
+    votesData = votes || [];
+  }
+  afficherFil();
+  try {
+    const leger = pubsData.map(pub => ({
+      ...pub,
+      profiles: pub.profiles ? { ...pub.profiles, avatar_url:null } : pub.profiles
+    }));
+    localStorage.setItem('otaworld_fil', JSON.stringify(
+      { pubs:leger, likes:likesData, coms:comsData, votes:votesData }));
+  } catch(e){}
+}
+
+/* ---------- Actions ---------- */
+window.liker = async (id) => {
+  const jeLike = likesData.some(l => l.publication_id === id && l.user_id === moi.id);
+  if(jeLike) likesData = likesData.filter(l => !(l.publication_id === id && l.user_id === moi.id));
+  else likesData.push({ publication_id:id, user_id:moi.id });
+  afficherFil();
+  const { error } = jeLike
+    ? await supabase.from('publication_likes').delete().eq('publication_id', id).eq('user_id', moi.id)
+    : await supabase.from('publication_likes').insert({ publication_id:id, user_id:moi.id });
+  if(error) chargerFil();
+};
+window.partager = async (id) => {
+  const lien = window.location.origin + window.location.pathname + '#pub-' + id;
+  if(navigator.share){
+    try { await navigator.share({ title:'OTAWORLD', text:'⚔️ Regarde cette publication sur OTAWORLD !', url:lien }); } catch(e){}
+  } else {
+    await navigator.clipboard.writeText(lien);
+    alert('🔗 Lien copié ! Colle-le sur WhatsApp.');
+  }
+};
+window.voter = async (id, choix) => {
+  const existant = votesData.find(v => v.publication_id === id && v.user_id === moi.id);
+  if(existant) existant.choix = choix;
+  else votesData.push({ publication_id:id, user_id:moi.id, choix });
+  afficherFil();
+  const { error } = await supabase.from('debat_votes')
+    .upsert({ publication_id:id, user_id:moi.id, choix });
+  if(error) chargerFil();
+};
+window.suivre = async (userId) => {
+  const deja = mesAbonnements.has(userId);
+  if(deja) mesAbonnements.delete(userId); else mesAbonnements.add(userId);
+  afficherFil();
+  const { error } = deja
+    ? await supabase.from('abonnements').delete().eq('abonne_id', moi.id).eq('suivi_id', userId)
+    : await supabase.from('abonnements').insert({ abonne_id:moi.id, suivi_id:userId });
+  if(error) chargerFil();
+};
+window.supprimerPub = async (id) => {
+  if(!confirm('Supprimer cette publication ?')) return;
+  pubsData = pubsData.filter(p => p.id !== id);
+  afficherFil();
+  const { error } = await supabase.from('publications').delete().eq('id', id);
+  if(error) chargerFil();
+};
+window.ouvrirCommentaires = async (id) => {
+  const zone = $('coms-' + id);
+  if(!zone) return;
+  if(zone.style.display === 'block'){ zone.style.display = 'none'; return; }
+  zone.style.display = 'block';
+  zone.innerHTML = '<p style="color:#a99db9;font-size:13px">Chargement...</p>';
+  const { data: coms } = await supabase.from('publication_commentaires')
+    .select('id,user_id,contenu, profiles!publication_commentaires_user_id_fkey(username, verified, badge)')
+    .eq('publication_id', id).order('created_at', { ascending:true });
+  zone.innerHTML = (coms || []).map(c =>
+    '<p class="commentaire"><a class="lien-profil" href="profil-social.html?id=' + c.user_id + '"><b>' +
+    echapper((c.profiles || {}).username || 'Chasseur') + badge(c.profiles) +
+    '</b></a> ' + texteRiche(c.contenu) + '</p>').join('') +
+    '<div class="com-form"><input id="input-' + id + '" placeholder="Écris un commentaire...">' +
+    '<button onclick="commenter(\'' + id + '\')">➤</button></div>';
+};
+window.commenter = async (id) => {
+  const input = $('input-' + id);
+  const texte = input.value.trim();
+  if(!texte) return;
+  input.value = '';
+  const { data, error } = await supabase.from('publication_commentaires')
+    .insert({ publication_id:id, user_id:moi.id, contenu:texte })
+    .select('id, publication_id').single();
+  if(error){ alert('Erreur : ' + error.message); return; }
+  comsData.push(data);
+  afficherFil();
+  ouvrirCommentaires(id);
+};
+
+/* ---------- Démarrage ---------- */
+async function demarrer(){
+  if(!isSupabaseConfigured || !supabase){
+    $('status').textContent = 'Supabase n’est pas configuré.'; return;
+  }
+  try {
+    const cacheProfil = JSON.parse(localStorage.getItem('otaworld_profile') || 'null');
+    if(cacheProfil){ moi = { id:cacheProfil.id }; monProfil = cacheProfil; }
+    const cache = JSON.parse(localStorage.getItem('otaworld_fil') || 'null');
+    if(cache && cache.pubs && cache.pubs.length){
+      pubsData = cache.pubs; likesData = cache.likes || [];
+      comsData = cache.coms || []; votesData = cache.votes || [];
+      afficherFil();
+    }
+  } catch(e){}
+  const { data:{ session } } = await supabase.auth.getSession();
+  if(!session?.user){ window.location.href = 'login.html'; return; }
+  moi = session.user;
+  const [profilRes, abosRes] = await Promise.all([
+    supabase.from('profiles').select('id,username,avatar_url,verified,badge').eq('id', moi.id).single(),
+    supabase.from('abonnements').select('suivi_id').eq('abonne_id', moi.id),
+    chargerStories(),
+    chargerFil()
+  ]);
+  if(profilRes.data) monProfil = profilRes.data;
+  mesAbonnements = new Set((abosRes.data || []).map(a => a.suivi_id));
+  afficherFil();
+  chargerStories();
+  if(window.location.hash === '#publier') ouvrirCreation();
+}
+demarrer();
+</script>
+</body>
+</html>

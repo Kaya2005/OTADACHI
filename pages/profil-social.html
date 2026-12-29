@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080611">
+<title>Profil — OTAWORLD</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="prefetch" href="fil.html">
+<link rel="prefetch" href="dashboard.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080611;color:#f5efff;font-family:Arial,sans-serif;min-height:100vh;padding-bottom:70px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 4%;border-bottom:1px solid #352249;background:#100a1c;position:sticky;top:0;z-index:5}
+.logo{color:#bd83ff;font-weight:bold;font-size:19px;text-decoration:none}
+.retour{background:#26152f;color:#d3a5ff;border:1px solid #64354e;padding:9px 13px;border-radius:5px;font-size:11px;text-decoration:none}
+main{max-width:600px;margin:auto}
+.entete{text-align:center;padding:28px 16px 20px;border-bottom:8px solid #0d0918}
+.avatar{width:96px;height:96px;margin:auto;border-radius:50%;background:#25143c;border:3px solid #a45dff;display:grid;place-items:center;font-size:42px;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.pseudo{font-size:21px;font-weight:bold;margin-top:14px}
+.badge{display:inline-block;vertical-align:-3px;margin-left:2px}
+.badge svg{width:20px;height:20px;display:block}
+.legende .badge svg,.commentaire .badge svg{width:14px;height:14px}
+.titre-badge{font-size:12px;font-weight:bold;margin-top:6px}
+.titre-fondateur{color:#f5b301}
+.titre-equipe{color:#bd83ff}
+.titre-pro{color:#0095f6}
+.infos{color:#a99db9;font-size:13px;margin-top:5px}
+.stats{display:flex;justify-content:center;gap:38px;margin:20px 0}
+.stat{text-align:center}
+.stat strong{display:block;font-size:19px}
+.stat small{color:#a99db9;font-size:11px}
+.btn-suivre{background:#ff9b49;color:#000;border:0;padding:12px 44px;border-radius:8px;font-weight:bold;font-size:15px;cursor:pointer}
+.btn-suivre.abonne{background:#26152f;color:#a99db9;border:1px solid #392750}
+.btn-message{display:inline-block;background:#26152f;color:#d3a5ff;border:1px solid #64354e;padding:12px 22px;border-radius:8px;font-weight:bold;font-size:15px;text-decoration:none;margin-left:8px}
+.btn-admin{display:inline-block;background:linear-gradient(110deg,#b8860b,#f5b301);color:#000;padding:12px 26px;border-radius:8px;font-weight:bold;font-size:15px;text-decoration:none}
+.btn-jeu{display:inline-block;margin-top:14px;color:#bd83ff;font-size:13px;text-decoration:none}
+.demande-zone{margin:18px 16px 4px;background:#120d20;border:1px solid #2a1c3d;border-radius:12px;padding:16px;text-align:left}
+.demande-zone h3{margin:0 0 8px;font-size:15px}
+.demande-zone p{color:#a99db9;font-size:13px;line-height:1.6;margin:0 0 12px}
+.demande-zone textarea{width:100%;background:#0b0814;border:1px solid #392750;color:#f5efff;border-radius:8px;padding:12px;font-size:14px;font-family:Arial,sans-serif;resize:vertical}
+.demande-zone button{width:100%;margin-top:10px;background:#0095f6;color:#fff;border:0;padding:13px;border-radius:8px;font-weight:bold;font-size:14px;cursor:pointer}
+.section-title{color:#ff9c4b;font-size:12px;letter-spacing:2px;padding:16px 14px 10px;margin:0}
+.grille{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.case{position:relative;aspect-ratio:3/4;background:#171025;overflow:hidden;cursor:pointer;border:0;padding:0;color:#fff}
+.case img,.case video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.case .debat-case{display:grid;place-items:center;height:100%;text-align:center;padding:8px;font-size:13px;font-weight:bold;color:#ff9b49;pointer-events:none}
+.case .likes{position:absolute;bottom:6px;left:8px;font-size:12px;font-weight:bold;text-shadow:0 1px 4px #000}
+#status{text-align:center;color:#a99db9;font-size:12px;padding:16px}
+#visionneuse{display:none;position:fixed;inset:0;background:#080611;z-index:50;overflow-y:auto;padding-bottom:30px}
+#fermerPub{position:sticky;top:0;display:block;width:100%;text-align:left;background:#100a1c;border:0;border-bottom:1px solid #352249;color:#fff;font-size:16px;font-weight:bold;padding:16px;cursor:pointer;z-index:2}
+.pub-media{width:100%;display:block;max-height:72vh;object-fit:contain;background:#000}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px}
+.choix{background:#171025;border:1px solid #392750;color:#fff;padding:22px 10px;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer;text-align:center}
+.choix small{display:block;color:#ff9b49;margin-top:8px;font-size:13px}
+.choix.vote{border-color:#ff9b49;background:#2a1a10}
+.compteurs{display:flex;gap:16px;padding:11px 14px 4px;color:#a99db9;font-size:13px}
+.actions{display:flex;border-top:1px solid #2a1c3d;margin:8px 14px 0;padding:4px 0}
+.action{flex:1;background:none;border:0;color:#a99db9;font-size:14px;font-weight:bold;cursor:pointer;padding:10px 0;border-radius:8px}
+.action.like-actif{color:#ff4d6d}
+.legende{padding:6px 14px 14px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.legende .titre-pub{font-weight:bold;display:block;margin-bottom:3px}
+.supprimer{color:#ff8b8b;font-size:12px;background:none;border:0;cursor:pointer;padding:0 14px 12px}
+.commentaires{padding:12px 14px;border-top:1px solid #2a1c3d;margin:0 14px}
+.commentaire{font-size:13px;line-height:1.5;margin:0 0 9px;overflow-wrap:anywhere}
+.commentaire b{color:#d3a5ff}
+.com-form{display:flex;gap:8px;margin-top:10px}
+.com-form input{margin:0;flex:1;background:#0b0814;border:1px solid #392750;color:#f5efff;border-radius:8px;padding:12px;font-size:14px;font-family:Arial,sans-serif}
+.com-form button{background:#7135d6;color:#fff;border:0;padding:0 16px;border-radius:8px;font-weight:bold;cursor:pointer}
+.nav-bas{position:fixed;bottom:0;left:0;right:0;background:#100a1c;border-top:1px solid #352249;display:flex;z-index:10}
+.nav-bas a{flex:1;text-align:center;padding:9px 0 7px;color:#a99db9;text-decoration:none;font-size:10px}
+.nav-bas a span{display:block;font-size:21px;margin-bottom:2px}
+.nav-bas a.actif{color:#bd83ff}
+.nav-bas a.plus span{background:linear-gradient(110deg,#7135d6,#a45dff);color:#fff;width:42px;height:42px;line-height:42px;border-radius:50%;margin:-18px auto 2px;font-size:24px;box-shadow:0 4px 14px #7135d688}
+</style>
+<link rel="stylesheet" href="../pro.css">
+</head>
+<body>
+<header>
+<a href="../index.html" class="logo">⚔ OTAWORLD</a>
+<a href="fil.html" class="retour">← FIL</a>
+</header>
+<main>
+<section class="entete">
+  <div class="avatar" id="avatar">⚔</div>
+  <div class="pseudo" id="pseudo">Chasseur</div>
+  <div id="titreBadge"></div>
+  <div class="infos" id="infos"></div>
+  <div class="stats">
+    <div class="stat"><strong id="nbAbonnements">0</strong><small>Abonnements</small></div>
+    <div class="stat"><strong id="nbAbonnes">0</strong><small>Abonnés</small></div>
+    <div class="stat"><strong id="nbLikes">0</strong><small>Likes</small></div>
+  </div>
+  <div id="zoneBouton"></div>
+  <div id="zoneDemande"></div>
+  <a class="btn-jeu" id="lienChasseur" href="profil.html">⚔️ Voir le profil de chasseur (jeu)</a>
+</section>
+<h2 class="section-title">📱 PUBLICATIONS</h2>
+<div class="grille" id="grille"></div>
+<div id="status"></div>
+</main>
+
+<div id="visionneuse">
+  <button id="fermerPub" onclick="fermerVisionneuse()">← Retour au profil</button>
+  <div id="contenuPub"></div>
+</div>
+
+<nav class="nav-bas">
+<a href="dashboard.html"><span>🏠</span>Accueil</a>
+<a href="fil.html"><span>📱</span>Fil</a>
+<a href="fil.html" class="plus"><span>＋</span>Publier</a>
+<a href="messages.html"><span>💬</span>Messages</a>
+<a href="profil-social.html" class="actif"><span>👤</span>Profil</a>
+</nav>
+
+<script type="module">
+import { supabase, isSupabaseConfigured } from '../supabase.js';
+const $ = id => document.getElementById(id);
+let moi = null, cibleId = null, jeSuis = false;
+let profilCible = {}, mesPubs = [], pubOuverte = null;
+let likesParPub = {}, nbAbonnesCache = 0;
+let pubLikes = [], pubComs = [], pubVotes = [];
+
+function echapper(t){
+  return String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function sceau(couleur, titre){
+  return ' <span class="badge" title="' + titre + '">' +
+    '<svg viewBox="0 0 24 24" aria-label="' + titre + '">' +
+    '<path fill="' + couleur + '" d="M12 1.7l2.5 2 3.2-.3 1.1 3 3 1.1-.3 3.2 2 2.5-2 2.5.3 3.2-3 1.1-1.1 3-3.2-.3-2.5 2-2.5-2-3.2.3-1.1-3-3-1.1.3-3.2-2-2.5 2-2.5-.3-3.2 3-1.1 1.1-3 3.2.3z"/>' +
+    '<path fill="#fff" d="M10.6 15.6l-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/>' +
+    '</svg></span>';
+}
+function badge(p){
+  if(!p) return '';
+  if(p.badge === 'fondateur') return sceau('#f5b301', '👑 Créateur d\'OTAWORLD');
+  if(p.badge === 'equipe') return sceau('#a45dff', '⚔️ Équipe OTAWORLD');
+  if(p.badge === 'pro' || p.verified) return sceau('#0095f6', 'Compte professionnel vérifié');
+  return '';
+}
+function titreBadge(p){
+  if(p.badge === 'fondateur')
+    return '<div class="titre-badge titre-fondateur">👑 CRÉATEUR D\'OTAWORLD</div>';
+  if(p.badge === 'equipe')
+    return '<div class="titre-badge titre-equipe">⚔️ ÉQUIPE OTAWORLD</div>';
+  if(p.badge === 'pro')
+    return '<div class="titre-badge titre-pro">COMPTE PROFESSIONNEL</div>';
+  return '';
+}
+function rang(xp){
+  if(xp>=1000) return 'S'; if(xp>=500) return 'A'; if(xp>=200) return 'B';
+  if(xp>=100) return 'C'; if(xp>=50) return 'D'; return 'F';
+}
+
+function afficherEntete(){
+  const profil = profilCible;
+  $('pseudo').innerHTML = echapper(profil.username || 'Chasseur') + badge(profil);
+  $('lienChasseur').href = 'profil.html?id=' + cibleId;
+  $('lienChasseur').textContent = moi && cibleId === moi.id
+    ? '⚔️ Voir mon profil de chasseur (jeu)'
+    : '⚔️ Voir le profil de chasseur de ' + (profil.username || 'ce chasseur') + ' (jeu)';
+  $('titreBadge').innerHTML = titreBadge(profil);
+  $('infos').textContent = (profil.race || '??? — NON ÉVEILLÉ') +
+    ' • Rang ' + rang(profil.xp || 0) + ' • Niveau ' + (Math.floor((profil.xp||0)/100)+1);
+  if(profil.avatar_url)
+    $('avatar').innerHTML = '<img src="' + echapper(profil.avatar_url) + '" alt="">';
+}
+function afficherBouton(){
+  if(!moi) return;
+  if(cibleId !== moi.id){
+    $('zoneBouton').innerHTML =
+      '<button class="btn-suivre' + (jeSuis ? ' abonne' : '') + '" onclick="suivre()">' +
+      (jeSuis ? 'Abonné' : "S'abonner") + '</button>' +
+      '<a class="btn-message" href="messages.html?id=' + cibleId + '">💬 Message</a>';
+    $('zoneDemande').innerHTML = '';
+  } else {
+    $('zoneBouton').innerHTML = profilCible.badge === 'fondateur'
+      ? '<a class="btn-admin" href="admin-badges.html">👑 Admin des Badges</a>' : '';
+  }
+}
+function afficherGrille(){
+  $('nbLikes').textContent = Object.values(likesParPub).reduce((a,b) => a+b, 0);
+  if(!mesPubs.length){
+    $('grille').innerHTML = '';
+    $('status').textContent = '📱 Aucune publication pour le moment.';
+    return;
+  }
+  $('grille').innerHTML = mesPubs.map(pub => {
+    let contenu;
+    if(pub.type === 'edit')
+      contenu = '<video src="' + echapper(pub.media_url) + '" preload="none" muted></video>';
+    else if(pub.type === 'photo')
+      contenu = '<img src="' + echapper(pub.media_url) + '" alt="" loading="lazy" decoding="async">';
+    else
+      contenu = '<div class="debat-case">⚔️<br>' + echapper(pub.choix_a || '') +
+                '<br>VS<br>' + echapper(pub.choix_b || '') + '</div>';
+    return '<button class="case" onclick="ouvrirPub(\'' + pub.id + '\')">' + contenu +
+      '<span class="likes">❤️ ' + (likesParPub[pub.id] || 0) + '</span></button>';
+  }).join('');
+  $('status').textContent = '';
+}
+
+async function charger(){
+  /* Tout en parallèle, colonnes légères seulement */
+  const [profilRes, abonnesRes, abonnementsRes, pubsRes, lienRes] = await Promise.all([
+    supabase.from('profiles')
+      .select('id,username,avatar_url,race,xp,verified,badge').eq('id', cibleId).single(),
+    supabase.from('abonnements').select('suivi_id', { count:'exact', head:true }).eq('suivi_id', cibleId),
+    supabase.from('abonnements').select('abonne_id', { count:'exact', head:true }).eq('abonne_id', cibleId),
+    supabase.from('publications')
+      .select('id,user_id,type,titre,contenu,media_url,choix_a,choix_b,created_at')
+      .eq('user_id', cibleId).order('created_at', { ascending:false }).limit(30),
+    cibleId !== moi.id
+      ? supabase.from('abonnements').select('suivi_id')
+          .eq('abonne_id', moi.id).eq('suivi_id', cibleId).maybeSingle()
+      : Promise.resolve({ data:null })
+  ]);
+  if(profilRes.error || !profilRes.data){
+    if(!profilCible.username) $('status').textContent = 'Chasseur introuvable.';
+    return;
+  }
+  profilCible = profilRes.data;
+  nbAbonnesCache = abonnesRes.count || 0;
+  $('nbAbonnes').textContent = nbAbonnesCache;
+  $('nbAbonnements').textContent = abonnementsRes.count || 0;
+  mesPubs = pubsRes.data || [];
+  jeSuis = !!lienRes.data;
+  afficherEntete();
+  afficherBouton();
+
+  likesParPub = {};
+  if(mesPubs.length){
+    const { data: likes } = await supabase.from('publication_likes')
+      .select('publication_id').in('publication_id', mesPubs.map(p => p.id));
+    (likes || []).forEach(l => likesParPub[l.publication_id] =
+      (likesParPub[l.publication_id] || 0) + 1);
+  }
+  afficherGrille();
+
+  try {
+    localStorage.setItem('otaworld_psocial_' + cibleId, JSON.stringify({
+      profil:{ ...profilCible, avatar_url:null },
+      pubs:mesPubs, likesParPub,
+      nbAbonnes:nbAbonnesCache, nbAbonnements:abonnementsRes.count || 0
+    }));
+  } catch(e){}
+
+  if(cibleId === moi.id) afficherDemandeBadge(nbAbonnesCache);
+}
+
+/* 📩 DEMANDE DE BADGE (100+ ABONNÉS) */
+async function afficherDemandeBadge(nbAbonnes){
+  if(profilCible.badge){ $('zoneDemande').innerHTML = ''; return; }
+  const { data: demande } = await supabase.from('demandes_badge')
+    .select('id,statut').eq('user_id', moi.id)
+    .order('created_at', { ascending:false }).limit(1).maybeSingle();
+
+  if(demande && demande.statut === 'en_attente'){
+    $('zoneDemande').innerHTML = '<div class="demande-zone">' +
+      '<h3>📩 Demande de badge envoyée</h3>' +
+      '<p>Le Créateur examine ta demande. Tu verras le badge apparaître sur ton profil si elle est acceptée.</p></div>';
+    return;
+  }
+  if(nbAbonnes >= 100){
+    $('zoneDemande').innerHTML = '<div class="demande-zone">' +
+      '<h3>🏅 Demander le badge professionnel</h3>' +
+      '<p>Tu as ' + nbAbonnes + ' abonnés. Écris un message au Créateur pour expliquer pourquoi tu mérites le badge.</p>' +
+      '<textarea id="messageDemande" rows="3" placeholder="Bonjour My Lord, je suis créateur de..."></textarea>' +
+      '<button onclick="demanderBadge()">📩 Envoyer ma demande</button></div>';
+  } else {
+    $('zoneDemande').innerHTML = '<div class="demande-zone">' +
+      '<h3>🏅 Badge professionnel</h3>' +
+      '<p>Atteins <b>100 abonnés</b> pour pouvoir demander le badge. ' +
+      'Tu en as ' + nbAbonnes + ', encore ' + (100 - nbAbonnes) + ' à conquérir, chasseur. ⚔️</p></div>';
+  }
+}
+window.demanderBadge = async () => {
+  const message = $('messageDemande').value.trim();
+  if(!message){ alert('Écris un message pour le Créateur.'); return; }
+  const { error } = await supabase.from('demandes_badge')
+    .insert({ user_id:moi.id, message });
+  if(error){ alert('Erreur : ' + error.message); return; }
+  alert('📩 Demande envoyée au Créateur !');
+  afficherDemandeBadge(nbAbonnesCache);
+};
+
+/* ---------- Publication ouverte ---------- */
+window.ouvrirPub = async (id) => {
+  pubOuverte = mesPubs.find(p => p.id === id);
+  if(!pubOuverte) return;
+  $('visionneuse').style.display = 'block';
+  $('visionneuse').scrollTop = 0;
+  $('contenuPub').innerHTML = '<p style="text-align:center;color:#a99db9;padding:30px">Chargement...</p>';
+  const [{ data: likes }, { data: coms }, { data: votes }] = await Promise.all([
+    supabase.from('publication_likes').select('user_id').eq('publication_id', id),
+    supabase.from('publication_commentaires')
+      .select('id,user_id,contenu, profiles!publication_commentaires_user_id_fkey(username, verified, badge)')
+      .eq('publication_id', id).order('created_at', { ascending:true }),
+    supabase.from('debat_votes').select('user_id,choix').eq('publication_id', id)
+  ]);
+  pubLikes = likes || [];
+  pubComs = coms || [];
+  pubVotes = votes || [];
+  afficherPub();
+};
+window.fermerVisionneuse = () => {
+  $('visionneuse').style.display = 'none';
+  $('contenuPub').innerHTML = '';
+  pubOuverte = null;
+  afficherGrille();
+};
+
+function afficherPub(){
+  const pub = pubOuverte;
+  if(!pub) return;
+  const jeLike = pubLikes.some(l => l.user_id === moi.id);
+  const vA = pubVotes.filter(v => v.choix === 'a').length;
+  const vB = pubVotes.filter(v => v.choix === 'b').length;
+  const total = vA + vB;
+  const monVote = (pubVotes.find(v => v.user_id === moi.id) || {}).choix;
+  const pct = n => total ? Math.round(n / total * 100) : 0;
+
+  let media = '';
+  if(pub.type === 'edit' && pub.media_url)
+    media = '<video class="pub-media" src="' + echapper(pub.media_url) + '" controls playsinline autoplay></video>';
+  else if(pub.type === 'photo' && pub.media_url)
+    media = '<img class="pub-media" src="' + echapper(pub.media_url) + '" alt="">';
+  else if(pub.type === 'debat')
+    media = '<div class="versus">' +
+      '<button class="choix' + (monVote === 'a' ? ' vote' : '') + '" onclick="voter(\'a\')">' +
+        echapper(pub.choix_a || 'A') + '<small>' + pct(vA) + '% • ' + vA + ' votes</small></button>' +
+      '<button class="choix' + (monVote === 'b' ? ' vote' : '') + '" onclick="voter(\'b\')">' +
+        echapper(pub.choix_b || 'B') + '<small>' + pct(vB) + '% • ' + vB + ' votes</small></button></div>';
+
+  $('contenuPub').innerHTML = media +
+    '<div class="compteurs"><span>❤️ ' + pubLikes.length + '</span>' +
+    '<span>💬 ' + pubComs.length + ' commentaires</span></div>' +
+    '<div class="actions">' +
+    '<button class="action' + (jeLike ? ' like-actif' : '') + '" onclick="liker()">' +
+      (jeLike ? '❤️ J\'aime' : '🤍 J\'aime') + '</button>' +
+    '<button class="action" onclick="document.getElementById(\'inputCom\').focus()">💬 Commenter</button>' +
+    '<button class="action" onclick="partager()">↗️ Partager</button></div>' +
+    ((!pub.titre && !pub.contenu) ? '' :
+      '<div class="legende">' +
+      (pub.titre ? '<span class="titre-pub">' + echapper(pub.titre) + '</span>' : '') +
+      '<b>' + echapper(profilCible.username || 'Chasseur') + badge(profilCible) + '</b> ' +
+      echapper(pub.contenu || '') + '</div>') +
+    (pub.user_id === moi.id
+      ? '<button class="supprimer" onclick="supprimerPub()">🗑️ Supprimer ma publication</button>' : '') +
+    '<div class="commentaires">' +
+    pubComs.map(c =>
+      '<p class="commentaire"><b>' + echapper((c.profiles || {}).username || 'Chasseur') +
+      badge(c.profiles) + '</b> ' + echapper(c.contenu) + '</p>').join('') +
+    '<div class="com-form"><input id="inputCom" placeholder="Écris un commentaire...">' +
+    '<button onclick="commenter()">➤</button></div></div>';
+}
+
+/* Actions instantanées, sans recharger */
+window.liker = async () => {
+  const jeLike = pubLikes.some(l => l.user_id === moi.id);
+  if(jeLike){
+    pubLikes = pubLikes.filter(l => l.user_id !== moi.id);
+    likesParPub[pubOuverte.id] = Math.max(0, (likesParPub[pubOuverte.id] || 1) - 1);
+  } else {
+    pubLikes.push({ user_id:moi.id });
+    likesParPub[pubOuverte.id] = (likesParPub[pubOuverte.id] || 0) + 1;
+  }
+  afficherPub();
+  const { error } = jeLike
+    ? await supabase.from('publication_likes').delete()
+        .eq('publication_id', pubOuverte.id).eq('user_id', moi.id)
+    : await supabase.from('publication_likes')
+        .insert({ publication_id:pubOuverte.id, user_id:moi.id });
+  if(error) ouvrirPub(pubOuverte.id);
+};
+window.voter = async (choix) => {
+  const existant = pubVotes.find(v => v.user_id === moi.id);
+  if(existant) existant.choix = choix;
+  else pubVotes.push({ user_id:moi.id, choix });
+  afficherPub();
+  const { error } = await supabase.from('debat_votes').upsert({
+    publication_id:pubOuverte.id, user_id:moi.id, choix });
+  if(error) ouvrirPub(pubOuverte.id);
+};
+window.commenter = async () => {
+  const texte = $('inputCom').value.trim();
+  if(!texte) return;
+  $('inputCom').value = '';
+  const { data, error } = await supabase.from('publication_commentaires').insert({
+    publication_id:pubOuverte.id, user_id:moi.id, contenu:texte })
+    .select('id,user_id,contenu').single();
+  if(error){ alert('Erreur : ' + error.message); return; }
+  let monNom = 'Chasseur', monBadge = {};
+  try {
+    const cache = JSON.parse(localStorage.getItem('otaworld_profile') || 'null');
+    if(cache){ monNom = cache.username || monNom; monBadge = cache; }
+  } catch(e){}
+  pubComs.push({ ...data, profiles:{ username:monNom, badge:monBadge.badge, verified:monBadge.verified } });
+  afficherPub();
+};
+window.partager = async () => {
+  const lien = window.location.origin +
+    window.location.pathname.replace('profil-social.html', 'fil.html') +
+    '#pub-' + pubOuverte.id;
+  if(navigator.share){
+    try { await navigator.share({ title:'OTAWORLD', text:'⚔️ Regarde cette publication sur OTAWORLD !', url:lien }); } catch(e){}
+  } else {
+    await navigator.clipboard.writeText(lien);
+    alert('🔗 Lien copié ! Colle-le sur WhatsApp.');
+  }
+};
+window.supprimerPub = async () => {
+  if(!confirm('Supprimer cette publication ?')) return;
+  const id = pubOuverte.id;
+  mesPubs = mesPubs.filter(p => p.id !== id);
+  delete likesParPub[id];
+  fermerVisionneuse();
+  const { error } = await supabase.from('publications').delete().eq('id', id);
+  if(error) charger();
+};
+window.suivre = async () => {
+  jeSuis = !jeSuis;
+  nbAbonnesCache += jeSuis ? 1 : -1;
+  $('nbAbonnes').textContent = nbAbonnesCache;
+  afficherBouton();
+  const { error } = jeSuis
+    ? await supabase.from('abonnements').insert({ abonne_id:moi.id, suivi_id:cibleId })
+    : await supabase.from('abonnements').delete().eq('abonne_id', moi.id).eq('suivi_id', cibleId);
+  if(error) charger();
+};
+
+/* ---------- Démarrage ---------- */
+async function demarrer(){
+  if(!isSupabaseConfigured || !supabase){
+    $('status').textContent = 'Supabase n’est pas configuré.'; return;
+  }
+  const idUrl = new URLSearchParams(window.location.search).get('id');
+
+  /* 1. BOUM : mémoire du téléphone */
+  try {
+    const cacheProfil = JSON.parse(localStorage.getItem('otaworld_profile') || 'null');
+    if(cacheProfil){
+      moi = { id:cacheProfil.id };
+      cibleId = idUrl || moi.id;
+      if(cibleId === moi.id){
+        profilCible = cacheProfil;
+        afficherEntete();
+        afficherBouton();
+      }
+    }
+    if(cibleId){
+      const cache = JSON.parse(localStorage.getItem('otaworld_psocial_' + cibleId) || 'null');
+      if(cache){
+        if(!profilCible.username) profilCible = cache.profil || {};
+        mesPubs = cache.pubs || [];
+        likesParPub = cache.likesParPub || {};
+        nbAbonnesCache = cache.nbAbonnes || 0;
+        $('nbAbonnes').textContent = nbAbonnesCache;
+        $('nbAbonnements').textContent = cache.nbAbonnements || 0;
+        afficherEntete();
+        afficherGrille();
+      }
+    }
+  } catch(e){}
+
+  /* 2. Session locale + mise à jour en arrière-plan */
+  const { data:{ session } } = await supabase.auth.getSession();
+  if(!session?.user){ window.location.href = 'login.html'; return; }
+  moi = session.user;
+  cibleId = idUrl || moi.id;
+  $('lienChasseur').href = 'profil.html?id=' + cibleId;
+  charger();
+}
+demarrer();
+</script>
+</body>
+</html>

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080611">
+<title>Duel — OTAWORLD</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080611;color:#f5efff;font-family:Arial,sans-serif;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 4%;border-bottom:1px solid #4a1f2b;background:#160a12;position:sticky;top:0;z-index:5}
+.logo{color:#ff8a8a;font-weight:bold;font-size:19px;text-decoration:none}
+.back{background:#2b0f14;color:#ffb3b3;border:1px solid #7a2b2b;padding:9px 13px;border-radius:5px;font-size:11px;text-decoration:none}
+main{max-width:700px;margin:auto;padding:18px 13px 40px}
+h1{font-size:22px;margin-bottom:4px}
+.intro{color:#a99db9;font-size:13px;margin-bottom:16px;line-height:1.6}
+h2{color:#ff9c4b;font-size:12px;letter-spacing:2px;margin:20px 0 12px}
+.chasseur{display:flex;align-items:center;gap:12px;background:#120d20;border:1px solid #392750;border-radius:12px;padding:12px;margin-bottom:9px}
+.ava{width:46px;height:46px;border-radius:50%;background:#25143c;display:grid;place-items:center;font-weight:bold;overflow:hidden;flex-shrink:0}
+.ava img{width:100%;height:100%;object-fit:cover}
+.chasseur .infos{flex:1;min-width:0}
+.chasseur .nom{font-weight:bold;overflow-wrap:anywhere}
+.chasseur .sous{color:#a99db9;font-size:12px;margin-top:2px}
+.btn{background:linear-gradient(110deg,#b71c1c,#ff5252);color:#fff;border:0;padding:11px 14px;border-radius:9px;font-weight:bold;font-size:12px;cursor:pointer;flex-shrink:0}
+.btn.vert{background:linear-gradient(110deg,#1b7a43,#25d366)}
+.btn.gris{background:#26152f;color:#a99db9;border:1px solid #392750}
+.vide{text-align:center;color:#a99db9;background:#120d20;border:1px solid #392750;border-radius:12px;padding:22px;font-size:13px;line-height:1.7}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:99;align-items:flex-end}
+.boite{background:#160a12;width:100%;max-width:600px;margin:auto;border-radius:18px 18px 0 0;padding:18px;max-height:88dvh;overflow-y:auto}
+.boite h3{margin-bottom:4px}.boite p{color:#a99db9;font-size:13px;margin-bottom:14px}
+.animes{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.animes button{background:#25143c;border:1px solid #4a2b6b;color:#fff;padding:15px 8px;border-radius:11px;font-weight:bold;font-size:14px;cursor:pointer}
+.animes button.cat{grid-column:1/-1;font-size:16px;padding:17px 8px}
+.fermer{width:100%;margin-top:12px;background:#26152f;border:1px solid #392750;color:#a99db9;padding:13px;border-radius:10px;font-weight:bold;cursor:pointer}
+#arene{display:none}
+.versus{display:flex;align-items:center;gap:10px;background:#160a12;border:1px solid #7a2b2b;border-radius:14px;padding:14px;margin-bottom:14px}
+.joueur{flex:1;text-align:center;min-width:0}
+.joueur .ava{margin:0 auto 7px;width:56px;height:56px;font-size:20px}
+.joueur .nom{font-weight:bold;font-size:14px;overflow-wrap:anywhere}
+.joueur .score{font-size:34px;font-weight:900;color:#f5b301;line-height:1.1}
+.vs{font-size:22px;font-weight:900;color:#ff5252}
+#compte{text-align:center;font-size:64px;font-weight:900;color:#ff5252;padding:34px 0}
+#questionBoite{display:none;background:#120d20;border:1px solid #392750;border-radius:14px;padding:18px}
+#qNum{color:#ff9c4b;font-size:12px;font-weight:bold;letter-spacing:1px}
+#chrono{height:8px;background:#30213f;border-radius:20px;overflow:hidden;margin:11px 0 16px}
+#chrono div{height:100%;background:linear-gradient(90deg,#ff5252,#f5b301);width:100%}
+#qTexte{font-size:19px;font-weight:bold;line-height:1.45;margin-bottom:16px}
+.reponse{display:block;width:100%;text-align:left;background:#25143c;border:1px solid #4a2b6b;color:#fff;padding:15px;border-radius:11px;font-size:15px;font-weight:bold;margin-bottom:9px;cursor:pointer}
+.reponse:disabled{opacity:.45}
+.reponse.bonne{background:#14532d;border-color:#25d366;opacity:1}
+.reponse.mauvaise{background:#5b1414;border-color:#ff5252;opacity:1}
+#qMessage{text-align:center;font-weight:bold;font-size:15px;min-height:22px;margin-top:8px;line-height:1.5}
+#resultat{display:none;text-align:center;background:#160a12;border:1px solid #7a2b2b;border-radius:14px;padding:28px 18px}
+#resultat .trophee{font-size:58px}#resultat h3{font-size:23px;margin:10px 0}
+#resultat p{color:#a99db9;line-height:1.7;margin-bottom:18px}
+#resultat a{display:inline-block;background:linear-gradient(110deg,#b71c1c,#ff5252);color:#fff;text-decoration:none;font-weight:bold;padding:14px 24px;border-radius:10px}
+</style>
+<link rel="stylesheet" href="../pro.css">
+</head>
+<body>
+<header><a href="../index.html" class="logo">⚔️ DUEL</a><a href="dashboard.html" class="back">← RETOUR</a></header>
+<main>
+<div id="salon">
+<h1>⚔️ Arène des Duels</h1>
+<p class="intro">Provoque un chasseur, choisis une catégorie et un anime : 10 questions en même temps, le plus rapide gagne.<br>🏅 Tu ne peux provoquer qu'un chasseur du <b>même rang que toi</b>.<br>✅ Bonne réponse <b>+10 XP</b> • ❌ Mauvaise <b>-5 XP</b> et bloqué 5 secondes, même sur la question suivante.<br>💀 Perdu = revanche dans <b>2 heures</b>. Pas d'égalité : 5-5 = <b>mort subite</b>.<br>💀 XP à 0 = récupération <b>5 heures</b>.</p>
+<h2>📩 DÉFIS REÇUS</h2><div id="recus"><div class="vide">⏳ Chargement...</div></div>
+<h2>⚔️ MES DUELS EN COURS</h2><div id="encours"><div class="vide">⏳ Chargement...</div></div>
+<h2>👥 PROVOQUER UN CHASSEUR</h2><div id="chasseurs"><div class="vide">⏳ Chargement...</div></div>
+<h2>💰 MON BILAN XP EN DUEL</h2><div id="bilan"><div class="vide">⏳ Chargement...</div></div>
+</div>
+<div id="arene">
+<div class="versus">
+<div class="joueur"><div class="ava" id="avaMoi">⚔</div><div class="nom" id="nomMoi">Moi</div><div class="score" id="scoreMoi">0</div></div>
+<div class="vs">VS</div>
+<div class="joueur"><div class="ava" id="avaLui">⚔</div><div class="nom" id="nomLui">Adversaire</div><div class="score" id="scoreLui">0</div></div>
+</div>
+<p class="intro" id="areneAnime" style="text-align:center"></p>
+<div id="compte">⏳</div>
+<div id="questionBoite"><div id="qNum"></div><div id="chrono"><div></div></div><div id="qTexte"></div><div id="qReponses"></div><div id="qMessage"></div></div>
+<div id="resultat"><div class="trophee" id="rTrophee">🏆</div><h3 id="rTitre"></h3><p id="rTexte"></p><a href="duel.html">⚔️ RETOUR À L'ARÈNE</a></div>
+</div>
+</main>
+<div class="modal" id="modal"><div class="boite">
+<h3 id="modalTitre">⚔️ Choisir la catégorie</h3><p id="modalTexte"></p>
+<div class="animes" id="animes"></div>
+<button class="fermer" id="modalFermer">Annuler</button>
+</div></div>
+
+<script type="module">
+import { supabase } from '../supabase.js';
+const $=id=>document.getElementById(id);
+const echapper=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* 🏅 RANGS — même échelle que config.js */
+function getRankFromXP(xp){
+xp=Number(xp||0);
+if(xp>=12000)return 'Légendaire';
+if(xp>=8000)return 'Nation';
+if(xp>=5000)return 'SSS';
+if(xp>=3500)return 'SS';
+if(xp>=2000)return 'S';
+if(xp>=1000)return 'A';
+if(xp>=600)return 'B';
+if(xp>=300)return 'C';
+if(xp>=100)return 'D';
+return 'E';
+}
+const RANK_COLORS={E:'#9ca3af',D:'#22c55e',C:'#3b82f6',B:'#a855f7',A:'#f59e0b',S:'#facc15',SS:'#f97316',SSS:'#ef4444',Nation:'#00ffff','Légendaire':'#ff00ff'};
+
+/* 🧠 QUESTIONS — [question,[A,B,C,D],bonne réponse 0-3] */
+const BANQUE={
+'🌍 Isekai':{
+'Re:Zero':[["Vrai nom du pouvoir de Subaru ?",["Retour par la Mort","Main Invisible","Autorité de la Paresse","Boucle Éternelle"],0],["Sorcière de l'Envie ?",["Echidna","Satella","Minerva","Sekhmet"],1],["Esprit qui accompagne Emilia ?",["Beatrice","Puck","Julius","Reinhard"],1],["Tueuse qui vise les entrailles ?",["Elsa Granhiert","Meili","Capella","Sirius"],0],["Race de Rem et Ram ?",["Elfes","Onis","Bêtes humaines","Vampires"],1],["Gardienne de la bibliothèque interdite ?",["Ram","Frederica","Beatrice","Petra"],2],["Péché de Petelgeuse ?",["Colère","Paresse","Gourmandise","Orgueil"],1],["Épouse décédée de Wilhelm ?",["Theresia van Astrea","Louanna","Heinkel","Crusch"],0],["Titre de Reinhard ?",["Épéiste Saint","Chevalier des Chevaliers","Épée du Dragon","Garde Royal"],0],["Candidate soutenue par Subaru ?",["Crusch","Priscilla","Anastasia","Emilia"],3]],
+'Sword Art Online':[["Étages d'Aincrad ?",["75","100","50","99"],1],["Compétence unique de Kirito ?",["Lames doubles","Épée sacrée","Divine Blade","Battoujutsu"],0],["Guilde d'Asuna vice-commandante ?",["Fuurinkazan","Chevaliers de l'Alliance de Sang","Armée de Libération","Chats Noirs"],1],["Qui se cache derrière Heathcliff ?",["Sugou","Akihiko Kayaba","PoH","Kuradeel"],1],["Vrai programme de Yui ?",["Cardinal","MHCP001","ALO System","Seed"],1],["Guilde de Sachi ?",["Chats Noirs de la Lune","Chevaliers de Sang","Fuurinkazan","Titan's Hand"],0],["Jeu où Sinon rencontre Kirito ?",["ALO","GGO","Underworld","SAO"],1],["Guilde de Yuuki ?",["Sleeping Knights","Absolute Sword","Imp Guild","Sylphs"],0],["Monde d'Alicization ?",["Underworld","Aincrad","Alfheim","Gun Gale"],0],["Épée d'Eugeo ?",["Rose Bleue","Elucidator","Dark Repulser","Lambent Light"],0]],
+'Overlord':[["Vrai nom d'Ainz ?",["Suzuki Satoru","Momonga","Touch Me","Ulbert"],0],["Étages de Nazarick ?",["8","9","10","12"],2],["Gardienne en chef ?",["Shalltear","Albedo","Aura","Narberal"],1],["Vampire True Ancestor ?",["Mare","Cocytus","Shalltear","Solution"],2],["Commandant des Pléiades ?",["Sebas Tian","Demiurge","Victim","Gargantua"],0],["Premier village sauvé ?",["E-Rantel","Carne","Arwintar","Re-Estize"],1],["Fille sauvée à Carne ?",["Enri Emmot","Nemu","Nfirea","Lizzie"],0],["Capitaine guerrier du Royaume ?",["Brain","Gazef Stronoff","Climb","Zanac"],1],["Ancienne Écriture Noire affrontée ?",["Clementine","Khajiit","Nigun","Davernoch"],0],["Gardien démon en costume ?",["Cocytus","Demiurge","Sebas","Pandora's Actor"],1]],
+'Mushoku Tensei':[["Rudeus avant sa réincarnation ?",["Soldat","NEET de 34 ans","Professeur","Médecin"],1],["Race de Roxy ?",["Elfe","Migurd","Hobbit","Superd"],1],["Amie d'enfance aux cheveux verts ?",["Eris","Sylphiette","Roxy","Aisha"],1],["Nom complet d'Eris ?",["Eris Boreas Greyrat","Eris Notos Greyrat","Eris Zephyrus Greyrat","Eris Euros Greyrat"],0],["Père de Rudeus ?",["Philip","Paul Greyrat","Sauros","Ruijerd"],1],["Dieu qui lui parle en rêve ?",["Orsted","Hitogami","Laplace","Perugius"],1],["Dieu-Dragon ?",["Orsted","Hitogami","Laplace","Badigadi"],0],["Événement qui téléporte Fittoa ?",["Incident de téléportation","Guerre de Laplace","Réveil d'Orsted","Chute de Buena"],0],["Facteur possédé par Rudeus ?",["Laplace","Dragon","Démon","Dieu"],0],["Superd qui escorte Rudeus et Eris ?",["Ruijerd Superdia","Gallus","Kishirika","Geese"],0]],
+'Konosuba':[["Déesse emmenée par Kazuma ?",["Eris","Aqua","Wolbach","Serena"],1],["Clan de Megumin ?",["Démons Écarlates","Archimages","Axel","Belzerg"],0],["Vrai nom de Darkness ?",["Lalatina Dustiness Ford","Iris Belzerg","Claire Sinfonia","Rain"],0],["Magie de Megumin 1 fois par jour ?",["Explosion","Téléportation","Feu d'artifice","Météo"],0],["Lich tenant une boutique à Axel ?",["Vanir","Wiz","Yunyun","Sena"],1],["Duc démon associé à Wiz ?",["Vanir","Hans","Sylvia","Beldia"],0],["Ville de départ ?",["Alcanretia","Axel","Elroad","Belzerg"],1],["Rivale de Megumin ?",["Yunyun","Arue","Funifura","Dodoko"],0],["Chat de Megumin ?",["Chomusuke","Kuro","Puck","Wolbach"],0],["Vraie déesse de ce monde ?",["Aqua","Eris","Regina","Serena"],1]],
+'Slime (Tensura)':[["Compétence qui parle à Rimuru au début ?",["Raphael","Grand Sage","Prédateur","Mimétisme"],1],["Dragon avalé dans la grotte ?",["Veldora","Velzard","Velgrynd","Milim"],0],["Humaine portant Ifrit ?",["Hinata","Shizu","Chloe","Shion"],1],["Race de Benimaru et Shion ?",["Kijin","Gobelins","Hommes-lézards","Dragonewts"],0],["Fédération de Rimuru ?",["Tempest","Falmuth","Ingrassia","Dwargon"],0],["Seigneur Démon attachée à Rimuru ?",["Frey","Carrion","Milim Nava","Clayman"],2],["Seigneur Démon manipulateur ?",["Clayman","Guy Crimson","Leon","Dagruel"],0],["Chevalière de l'Église qui l'attaque ?",["Hinata Sakaguchi","Luminus","Shizue","Testarossa"],0],["Royaume qui attaque Tempest ?",["Falmuth","Blumund","Farmenas","Siltrosso"],0],["Rimuru après 10 000 âmes ?",["Seigneur Démon éveillé","Dragon véritable","Dieu","Roi des monstres"],0]],
+'Shield Hero':[["Héros de Naofumi ?",["Épée","Lance","Arc","Bouclier"],3],["Race de Raphtalia ?",["Tanuki","Chat","Loup","Renard"],0],["Créature de Filo ?",["Dragon","Filolial reine","Griffon","Chocobo"],1],["Qui accuse faussement Naofumi ?",["Melty","Malty / Myne","Mirellia","Eclair"],1],["Héros de la Lance ?",["Ren","Itsuki","Motoyasu","Naofumi"],2],["Héros de l'Épée ?",["Ren Amaki","Itsuki","Motoyasu","Fohl"],0],["Héros de l'Arc ?",["Ren","Itsuki Kawasumi","Motoyasu","L'Arc Berg"],1],["Sœur cadette de Malty ?",["Melty Melromarc","Rishia","Atla","Sadeena"],0],["Combattante à l'éventail d'un autre monde ?",["Therese","Glass","Kizuna","Ethnobalt"],1],["Phénomène qui amène les monstres ?",["Les Vagues","Les Portes","La Calamité","Les Donjons"],0]],
+'Log Horizon':[["Classe de Shiroe ?",["Assassin","Enchanteur","Gardien","Samouraï"],1],["Jeu où ils sont piégés ?",["SAO","Elder Tale","Yggdrasil","Alfheim"],1],["Classe d'Akatsuki ?",["Assassin","Clerc","Barde","Moine"],0],["Classe de Naotsugu ?",["Gardien","Enchanteur","Druide","Invocateur"],0],["Ville de réveil ?",["Susukino","Akihabara","Minami","Nakasu"],1],["Guilde de Shiroe ?",["D.D.D","Log Horizon","Crescent Moon","Silver Sword"],1],["Chat cuisinier ?",["Nyanta","Serara","Minori","Touya"],0],["Qui sauver à Susukino ?",["Serara","Akatsuki","Henrietta","Marielle"],0],["Conseil d'Akihabara ?",["Table Ronde","Conseil des Guildes","Sénat","Alliance"],0],["Surnom de Shiroe ?",["Méchant aux lunettes","Le Roi","L'Assassin","Le Sage"],0]],
+'No Game No Life':[["Nom d'équipe de Sora et Shiro ?",["Blank","Imanity","Exceed","Disboard"],0],["Dieu de Disboard ?",["Tet","Artosh","Okein","Holou"],0],["Race humaine de Disboard ?",["Imanity","Flügel","Elf","Warbeast"],0],["Nombre de serments ?",["5","10","7","16"],1],["Petite-fille de l'ancien roi d'Elkia ?",["Stephanie Dola","Kurami","Fiel","Jibril"],0],["Race de Jibril ?",["Flügel","Elf","Dhampir","Siren"],0],["Adversaire aux échecs au début ?",["Kurami","Tet","Stephanie","Izuna"],0],["Race à la magie la plus puissante ?",["Elfes","Flügel","Dragonia","Old Deus"],0],["Jeu contre Jibril ?",["Échecs","Shiritori matérialisant les mots","Poker","Blackjack"],1],["Nombre de races ?",["10","12","16","8"],2]],
+'Tanya the Evil':[["Tanya avant sa réincarnation ?",["Soldat","Salaryman japonais","Prêtre","Pilote"],1],["Nom donné à l'entité ?",["Dieu","Être X","Le Créateur","L'Ange"],1],["Pays pour lequel elle combat ?",["République","Empire","Royaume Allié","Fédération"],1],["Adjointe fidèle ?",["Viktoriya / Visha","Mary Sioux","Elya","Grantz"],0],["Bataillon commandé ?",["203e mages aériens","101e division","Salamandre","Unité 731"],0],["Orbe de calcul utilisé ?",["Type 97","Elenium Type 95","Type 13","Orbe de Dieu"],1],["Qui venge son père ?",["Mary Sioux","Anson Sioux","Lergen","Rerugen"],0],["Région de guerre au nord ?",["Norden","Dacia","Arene","Rhin"],0],["Grade après l'école de guerre ?",["Lieutenant","Major","Colonel","Capitaine"],1],["Qui la voit comme un monstre ?",["Lergen","Zettour","Rudersdorf","Weiss"],0]],
+'The Eminence in Shadow':[["Vrai nom du héros ?",["Cid Kagenou","Shadow","John Smith","Mundane Mann"],0],["Organisation créée par Cid ?",["Shadow Garden","Culte de Diabolos","Chevaliers d'Oriana","Ordre des Ombres"],0],["Première membre sauvée par Cid ?",["Alpha","Beta","Gamma","Delta"],0],["Combien de membres comptent les Sept Ombres ?",["5","7","9","12"],1],["Ennemi inventé devenu réel ?",["Culte de Diabolos","Roi Démon","Empire","Église"],0],["Sœur de Cid ?",["Claire Kagenou","Alexia","Iris","Rose"],0],["Princesse qui sort avec Cid par intérêt ?",["Alexia Midgar","Iris Midgar","Rose Oriana","Sherry Barnett"],0],["Attaque ultime de Shadow ?",["I Am Atomic","Explosion","All Range Atomic seulement","Shadow Blade"],0],["Membre écrivaine des Sept Ombres ?",["Beta","Alpha","Epsilon","Zeta"],0],["Membre la plus sauvage, femme-bête ?",["Delta","Gamma","Eta","Alpha"],0]],
+'Tsukimichi':[["Héros rejeté par la déesse ?",["Makoto Misumi","Tomoe","Mio","Shiki"],0],["Dragon qui devient sa servante ?",["Tomoe","Mio","Sofia","Lime"],0],["Araignée devenue servante ?",["Mio","Tomoe","Emma","Komoe"],0],["Nom de son monde intérieur ?",["Asora","Tsukuyomi","Limia","Gritonia"],0],["Dieu qui lui donne son pouvoir ?",["Tsukuyomi","Déesse du monde","Susanoo","Amaterasu"],0],["Pourquoi la déesse le rejette ?",["Il est trop laid à ses yeux","Il est faible","Il est un démon","Il refuse"],0],["Race de Tomoe à l'origine ?",["Dragon supérieur","Araignée","Liche","Ogre"],0],["Liche devenu serviteur ?",["Shiki","Lime Latte","Mondo","Patrick"],0],["Compagnie créée par Makoto ?",["Kuzunoha","Rembrandt","Tsige","Asora Trading"],0],["Langage que Makoto ne peut pas parler ?",["Langue commune humaine","Langue des monstres","Langue des elfes","Langue des démons"],0]],
+'Arifureta':[["Héros trahi dans le donjon ?",["Hajime Nagumo","Kouki","Ryutarou","Shizuku"],0],["Classe de Hajime ?",["Synergiste","Héros","Mage","Chevalier"],0],["Vampire libérée dans le donjon ?",["Yue","Shea","Tio","Kaori"],0],["Lapine qui rejoint Hajime ?",["Shea Haulia","Yue","Myu","Liliana"],0],["Dragonne masochiste ?",["Tio Klarus","Yue","Shea","Remia"],0],["Ce que Hajime mange pour survivre ?",["Chair de monstres","Pierres magiques seulement","Herbes","Sang"],0],["Bras perdu remplacé par ?",["Bras mécanique en métal","Bras de démon","Aucun","Bras de Yue"],0],["Arme principale de Hajime ?",["Revolvers / armes à feu créées","Épée sainte","Arc","Lance"],0],["Donjon où il tombe ?",["Labyrinthe d'Orcus","Labyrinthe de Raisen","Labyrinthe de Gruen","Labyrinthe de Haltina"],0],["Qui l'a poussé dans le gouffre ?",["Daisuke Hiyama","Kouki","Eri","Freed"],0]],
+'Cautious Hero':[["Héros trop prudent ?",["Seiya Ryuuguuin","Ristarte","Adenela","Mash"],0],["Déesse qui l'invoque ?",["Ristarte / Rista","Aria","Ishistar","Cerces"],0],["Monde à sauver ?",["Gaeabrande","Ixphoria","S rank world","Alista"],0],["Phrase célèbre de Seiya ?",["Prêt à toute éventualité / Ready perfectly","Explosion","Arise","Je suis le héros"],0],["Dragonne membre du groupe ?",["Elulu","Mash","Adenela","Valkyrie"],0],["Garçon bête du groupe ?",["Mash","Seiya","Chaos","Kilkapul"],0],["Déesse de la guerre amoureuse de Seiya ?",["Adenela","Rista","Aria","Ishistar"],0],["Technique d'entraînement extrême ?",["S'entraîner jusqu'à maîtriser parfaitement avant de partir","Combattre sans arme","Dormir","Manger"],0],["Seigneur Démon de Gaeabrande ?",["Demon Lord","Chaos Machina","Kilkapul","Deathmagla"],0],["Vrai lien passé entre Seiya et Rista ?",["Ils se connaissaient dans une vie précédente","Frère et sœur","Aucun","Ennemis"],0]],
+'Gate':[["Soldat otaku héros ?",["Youji Itami","Akira Tomita","Takeo Kurata","Shino Kuribayashi"],0],["Où la Porte apparaît-elle ?",["Ginza, Tokyo","Kyoto","Osaka","Hokkaido"],0],["Apôtre de la mort en noir ?",["Rory Mercury","Lelei","Tuka","Pina"],0],["Mage prodige ?",["Lelei La Lalena","Rory","Tuka","Bozes"],0],["Elfe sauvée par Itami ?",["Tuka Luna Marceau","Lelei","Rory","Yao"],0],["Princesse de l'Empire ?",["Pina Co Lada","Bozes","Hamilton","Norma"],0],["Grade d'Itami ?",["Lieutenant puis Capitaine","Colonel","Sergent","Général"],0],["Dragon qui attaque le village de Tuka ?",["Dragon de feu / Flame Dragon","Dragon de glace","Wyvern","Minotaure"],0],["Ville de réfugiés près de la base ?",["Alnus","Italica","Rondel","Sadera"],0],["Force japonaise envoyée ?",["JSDF / Forces d'autodéfense","Armée américaine","ONU","Police"],0]],
+'Grimgar':[["Héros voleur ?",["Haruhiro","Manato","Ranta","Moguzo"],0],["Prêtre chef du groupe au début ?",["Manato","Haruhiro","Ranta","Kuzaku"],0],["Classe de Yume ?",["Chasseuse","Mage","Prêtresse","Guerrière"],0],["Classe de Shihoru ?",["Mage","Chasseuse","Voleuse","Prêtresse"],0],["Classe de Ranta ?",["Chevalier de la Terreur / Dark Knight","Paladin","Guerrier","Voleur"],0],["Guerrier doux du groupe ?",["Moguzo","Ranta","Haruhiro","Manato"],0],["Premier monstre qu'ils peinent à tuer ?",["Gobelin","Orc","Slime","Loup"],0],["Ville de départ ?",["Altana","Ortan","Damuro","Cyrene"],0],["Prêtresse qui rejoint après Manato ?",["Merry","Yume","Shihoru","Anna"],0],["Ce qu'ils perdent en arrivant à Grimgar ?",["Leurs souvenirs","Leurs vêtements","Leur langue","Leur âge"],0]],
+'Finest Assassin':[["Assassin réincarné ?",["Lugh Tuatha Dé","Tarte","Maha","Dia"],0],["Déesse qui le réincarne ?",["Déesse de la réincarnation","Aria","Rista","Eris"],0],["Mission donnée ?",["Tuer le Héros","Sauver le monde","Devenir roi","Tuer le Seigneur Démon"],0],["Cousine mage qui l'entraîne ?",["Dia Viekone","Tarte","Maha","Neusch"],0],["Servante sauvée et formée ?",["Tarte","Dia","Maha","Neusch"],0],["Fille des rues devenue informatrice ?",["Maha","Tarte","Dia","Neusch"],0],["Famille de Lugh, assassins au service du royaume ?",["Tuatha Dé","Viekone","Balor","Macness"],0],["Arme créée par Lugh ?",["Fusil / canon magique","Épée sainte","Arc divin","Dague"],0],["Âge de sa mort précédente ?",["Environ 60 ans","20 ans","30 ans","80 ans"],0],["Compétence rare de Lugh ?",["Copier / analyser les sorts","Voler","Téléportation","Invulnérabilité"],0]],
+'Faraway Paladin':[["Héros réincarné élevé par des morts-vivants ?",["Will / William G. Maryblood","Gus","Blood","Mary"],0],["Squelette guerrier qui l'élève ?",["Blood","Gus","Mary","Stagnate"],0],["Momie prêtresse qui l'élève ?",["Mary","Blood","Gus","Gracefeel"],0],["Fantôme mage qui l'élève ?",["Gus","Blood","Mary","Valacirca"],0],["Déesse que Will choisit ?",["Gracefeel, déesse de la flamme","Stagnate","Volt","Matera"],0],["Dieu des morts-vivants ennemi ?",["Stagnate","Gracefeel","Volt","Blaise"],0],["Demi-elfe barde compagnon ?",["Menel","Tonio","Bee","Reystov"],0],["Village que Will protège ?",["Beast Woods / village des bêtes","Whitesails","Torch Port","Southmark"],0],["Épée donnée à Will ?",["Overeater / Pale Moon","Excalibur","Durandal","Gram"],0],["Titre de Will ?",["Paladin de Gracefeel","Roi des morts","Sage","Évêque"],0]],
+'Reincarnated as a Sword':[["En quoi le héros se réincarne-t-il ?",["Épée intelligente","Bouclier","Slime","Dragon"],0],["Chatte noire qui le manie ?",["Fran","Amanda","Nell","Klimt"],0],["Nom donné à l'épée ?",["Teacher / Maître","Excalibur","Fran","Master Sword"],0],["Race de Fran ?",["Chatte noire / Black Cat","Elfe","Louve","Renarde"],0],["But de Fran ?",["Évoluer et devenir forte pour son clan","Devenir reine","Trouver un trésor","Venger ses parents seulement"],0],["Aventurière rang A qui les aide ?",["Amanda","Nell","Fran","Klimt"],0],["Ville de la guilde au début ?",["Alessa","Ulmut","Barbola","Schwarzekatze"],0],["Compétence de l'épée pour voler les skills ?",["Absorber les cristaux des monstres","Lire les esprits","Copier les armes","Voler les âmes humaines"],0],["Loup compagnon invoqué ?",["Jet","Urushi","Kuro","Fenrir"],1],["Évolution recherchée par Fran ?",["Black Heavenly Tiger","Chat divin","Reine des bêtes","Dragon"],0]],
+'Skeleton Knight':[["Héros en armure squelette ?",["Arc","Ariane","Chiyome","Ponta"],0],["Elfe qui l'accompagne ?",["Ariane Glenys Maple","Chiyome","Eevin","Lilith"],0],["Petit renard / esprit compagnon ?",["Ponta","Arc","Chiyome","Danka"],0],["Ninja qui les rejoint ?",["Chiyome","Ariane","Eevin","Sasuke"],0],["Pourquoi Arc garde son casque ?",["Il a une tête de squelette","Il est timide","Il est recherché","Il est chauve"],0],["Jeu d'où vient son personnage ?",["MMO où il jouait","SAO","Elder Tale","Yggdrasil"],0],["Race d'Ariane ?",["Elfe noire / Dark Elf","Elfe claire","Humaine","Bête"],0],["Ce qu'Arc cherche à sauver ?",["Des elfes esclaves","Un trésor","Une princesse seulement","Son royaume"],0],["Magie puissante d'Arc ?",["Magie de transfert / téléportation","Explosion","Nécromancie seulement","Guérison"],0],["Ville où il sauve des elfes au début ?",["Luvierte","Olav","Diento","Rhoden"],0]]
+},
+'💕 Romance':{
+'Toradora':[["Surnom de Taiga ?",["Tigre de poche","Dragon","Princesse","Chatte"],0],["Pourquoi Ryuuji a l'air d'un délinquant ?",["Ses cheveux","Son regard hérité de son père","Ses cicatrices","Sa taille"],1],["Qui Taiga aime au début ?",["Ryuuji","Kitamura Yusaku","Haruta","Noto"],1],["Qui Ryuuji aime au début ?",["Taiga","Minori Kushieda","Ami Kawashima","Sumire"],1],["Animal cherché au début ?",["Perroquet","Chat","Chien","Lapin"],0],["Métier de la mère de Ryuuji ?",["Serveuse","Hôtesse de bar","Professeure","Infirmière"],1],["Modèle qui arrive en classe ?",["Ami Kawashima","Minori","Sumire Kano","Maya"],0],["Concours gagné par Taiga au festival ?",["Miss lycée","Course","Chant","Natation"],0],["Arme en bois de Taiga ?",["Bokken","Katana","Shinai","Batte"],0],["Où part Taiga à la fin avant de revenir ?",["Chez sa mère","À l'étranger","Chez son père","Seule dans une autre ville"],0]],
+'Kaguya-sama':[["Lycée de l'histoire ?",["Shuchiin","Ouran","Hyakkaou","Kunugigaoka"],0],["Poste de Miyuki ?",["Vice-président","Président du conseil","Trésorier","Secrétaire"],1],["Poste de Kaguya ?",["Présidente","Vice-présidente","Trésorière","Secrétaire"],1],["Secrétaire imprévisible ?",["Chika Fujiwara","Ai Hayasaka","Miko Iino","Kei"],0],["Servante et amie de Kaguya ?",["Ai Hayasaka","Chika","Miko","Nagisa"],0],["Famille de Kaguya ?",["Shinomiya","Shijo","Fujiwara","Shirogane"],0],["But de Kaguya et Miyuki ?",["Se battre","Faire avouer l'autre en premier","Gagner les élections","Réussir les examens"],1],["Trésorier otaku ?",["Yu Ishigami","Miyuki","Tsubasa","Sho"],0],["Jeux inventés par Chika ?",["Jeux de société modifiés","Échecs","Poker","Mahjong"],0],["Membre du comité de discipline ?",["Miko Iino","Kei","Ai","Nagisa"],0]],
+'Horimiya':[["Secret de Miyamura ?",["Tatouages et piercings","Il est riche","Il est idol","Il redouble"],0],["Pourquoi Hori garde son frère ?",["Parents très occupés","Orpheline","Frère malade","Baby-sitter"],0],["Petit frère de Hori ?",["Sota","Shu","Koichi","Toranosuke"],0],["Ami d'enfance amoureux de Hori ?",["Ishikawa Toru","Miyamura","Shindo","Iura"],0],["Qui Ishikawa finit par aimer ?",["Yuki Yoshikawa","Sakura Kono","Remi Ayasaki","Hori"],0],["De quoi Hori a-t-elle peur ?",["Films d'horreur","Natation","Baseball","Course"],0],["Changement de Miyamura plus tard ?",["Cheveux coupés","Cheveux blonds","Lentilles rouges","Crâne rasé"],0],["Président du conseil ?",["Kakeru Sengoku","Akane Yanagi","Shu Iura","Koichi Shindo"],0],["Petite amie de Sengoku ?",["Remi Ayasaki","Sakura","Yuki","Motoko"],0],["Première vraie discussion Hori-Miyamura ?",["Chez Hori","À l'école","Au parc","Dans un café"],0]],
+'Your Name':[["Les deux héros ?",["Taki et Mitsuha","Hodaka et Hina","Shoya et Shoko","Kosei et Kaori"],0],["Ville de Mitsuha ?",["Tokyo","Itomori","Kyoto","Osaka"],1],["Phénomène entre eux ?",["Échange de corps","Perte de mémoire","Téléportation","Rêves partagés"],0],["Comète ?",["Tiamat","Halley","Encke","Swift-Tuttle"],0],["Rituel de Mitsuha et sa sœur ?",["Kuchikamizake","Danse du dragon","Cérémonie du thé","Festival"],0],["Comment sauver Itomori ?",["Évacuer la ville","Détruire la comète","Appeler Mitsuha","Fuir seul"],0],["Rencontre au crépuscule ?",["Bord du cratère","Tokyo","Train","Sanctuaire"],0],["Ce que Taki écrit sur la main de Mitsuha ?",["Je t'aime","Son numéro","Son adresse","Un dessin"],0],["Années qui les séparent ?",["3 ans","1 an","5 ans","Aucune"],0],["Retrouvailles finales ?",["Escaliers à Tokyo","Itomori","Café","Gare"],0]],
+'A Silent Voice':[["Fille sourde ?",["Shoko Nishimiya","Yuzuru","Naoka Ueno","Miyoko Sahara"],0],["Garçon qui la harcelait ?",["Shoya Ishida","Nagatsuka","Shimada","Mashiba"],0],["Communication de Shoko en classe ?",["Cahier","Signes seulement","Téléphone","Dessins"],0],["Ce que Shoya jette dans la rivière ?",["Appareils auditifs de Shoko","Son cahier","Son cartable","Ses chaussures"],0],["Petite sœur de Shoko ?",["Yuzuru","Naoka","Miyoko","Miki"],0],["Photos de Yuzuru ?",["Animaux morts","Fleurs","Bâtiments","Oiseaux vivants"],0],["Premier vrai ami au lycée ?",["Nagatsuka","Shimada","Mashiba","Takeuchi"],0],["Retrouvailles des années plus tard ?",["Pont aux carpes","École","Parc","Magasin"],0],["Tentative de Shoko au festival ?",["Se suicider du balcon","Partir","Se confesser","Chanter"],0],["Vision des gens par Shoya ?",["Croix sur le visage","Flous","Noir et blanc","Sans visage"],0]],
+'Fruits Basket':[["Héroïne ?",["Tohru Honda","Kyo","Yuki","Akito"],0],["Animal de Kyo ?",["Chat","Rat","Chien","Lapin"],0],["Animal de Yuki ?",["Rat","Chat","Serpent","Tigre"],0],["Chef de la famille Soma ?",["Akito","Shigure","Hatori","Ayame"],0],["Animal de Shigure ?",["Chien","Singe","Coq","Cheval"],0],["Animal de Kagura ?",["Sanglier","Tigre","Lapin","Serpent"],0],["Animal de Momiji ?",["Lapin","Mouton","Chat","Rat"],0],["Animal de Hatori ?",["Dragon / hippocampe","Serpent","Tigre","Chien"],0],["Pourquoi Tohru vit sous une tente ?",["Mère décédée et maison en travaux","Elle fuit","Elle campe","Elle est punie"],0],["Vrai esprit possédant Kyo ?",["Chat vengeur","Rat","Tigre","Dragon"],0]],
+'Ouran High School Host Club':[["Héroïne déguisée en garçon ?",["Haruhi Fujioka","Tamaki","Kyoya","Honey"],0],["Président du Host Club ?",["Tamaki Suoh","Kyoya Ootori","Hikaru","Mori"],0],["Vice-président calculateur ?",["Kyoya Ootori","Tamaki","Kaoru","Honey"],0],["Jumeaux du club ?",["Hikaru et Kaoru","Honey et Mori","Tamaki et Kyoya","Nekozawa et Umehito"],0],["Petit senior amateur de gâteaux ?",["Honey / Mitsukuni","Mori","Hikaru","Kaoru"],0],["Garde du corps silencieux de Honey ?",["Mori / Takashi","Kyoya","Tamaki","Renge"],0],["Pourquoi Haruhi doit travailler au club ?",["Elle a cassé un vase cher","Elle a perdu un pari","Elle veut être populaire","Elle est boursière"],0],["Prix du vase cassé ?",["8 millions de yens","1 million","100 000","50 millions"],0],["Fille otaku manager autoproclamée ?",["Renge Houshakuji","Éclair","Ayanokoji","Kanako"],0],["Type de Tamaki au club ?",["Princier","Cool","Diabolique","Loli-shota"],0]],
+'Maid-sama':[["Héroïne présidente du conseil ?",["Misaki Ayuzawa","Sakura","Shizuko","Suzuna"],0],["Garçon populaire qui découvre son secret ?",["Takumi Usui","Hinata","Aoi","Kanou"],0],["Travail secret de Misaki ?",["Serveuse maid dans un café","Idol","Mannequin","Professeure"],0],["Nom du café ?",["Maid Latte","Maid Café","Latte Art","Café Usui"],0],["Petite sœur de Misaki ?",["Suzuna","Sakura","Shizuko","Honoka"],0],["Ami d'enfance revenu la voir ?",["Hinata Shintani","Usui","Aoi","Igarashi"],0],["Neveu de la patronne travesti ?",["Aoi Hyoudou","Kanou","Yukimura","Kurotatsu"],0],["Lycée de Misaki ?",["Seika","Miyabigaoka","Yumesaki","Sakura"],0],["Riche héritier de Miyabigaoka ?",["Tora Igarashi","Usui","Hinata","Aoi"],0],["Famille anglaise d'Usui ?",["Walker","Rachester","Ayuzawa","Igarashi"],0]],
+'Clannad':[["Héros ?",["Tomoya Okazaki","Sunohara","Yusuke","Akio"],0],["Fille rencontrée sur la colline ?",["Nagisa Furukawa","Kyou","Tomoyo","Kotomi"],0],["Passion de Nagisa ?",["Théâtre","Musique","Sport","Peinture"],0],["Parents de Nagisa ?",["Akio et Sanae","Yusuke et Kouko","Naoyuki","Shino"],0],["Fille qui lance un dictionnaire ?",["Kyou Fujibayashi","Ryou","Tomoyo","Fuko"],0],["Fille aux étoiles de mer en bois ?",["Fuko Ibuki","Kotomi","Mei","Ushio"],0],["Génie solitaire à la bibliothèque ?",["Kotomi Ichinose","Nagisa","Kyou","Tomoyo"],0],["Fille qui filme et se bat ?",["Tomoyo Sakagami","Kyou","Ryou","Yukine"],0],["Fille de Tomoya et Nagisa ?",["Ushio","Mei","Fuko","Sanae"],0],["Animal de compagnie de Kyou ?",["Botan le sanglier","Chat","Chien","Lapin"],0]],
+'Anohana':[["Fille décédée enfant ?",["Menma / Meiko Honma","Anaru","Tsuruko","Poppo"],0],["Chef du groupe d'amis ?",["Jintan / Jinta Yadomi","Yukiatsu","Poppo","Satoshi"],0],["Surnom du groupe ?",["Super Peace Busters","Anohana","Secret Base","Menma Team"],0],["Garçon qui se déguise en Menma ?",["Yukiatsu / Atsumu Matsuyuki","Jintan","Poppo","Tetsudo"],0],["Fille amoureuse de Jintan ?",["Anaru / Naruko Anjou","Tsuruko","Menma","Irene"],0],["Fille aux lunettes amoureuse de Yukiatsu ?",["Tsuruko / Chiriko Tsurumi","Anaru","Menma","Satoshi"],0],["Garçon voyageur qui a vu l'accident ?",["Poppo / Tetsudo Hisakawa","Jintan","Yukiatsu","Satoshi"],0],["Souhait de Menma ?",["Réaliser le vœu oublié lié à la mère de Jintan","Partir au ciel seulement","Revivre","Se marier"],0],["Lieu secret du groupe ?",["Base secrète dans la forêt","École","Temple","Pont"],0],["Comment Menma disparaît-elle ?",["Après le feu d'artifice et les lettres","Dans la rivière","À l'école","Dans un rêve"],0]]
+},
+'🔥 Shonen':{
+'Naruto':[["Démon renard scellé en Naruto ?",["Kurama","Shukaku","Gyuki","Matatabi"],0],["Sensei de l'équipe 7 ?",["Jiraiya","Kakashi","Iruka","Asuma"],1],["Clan du Sharingan ?",["Hyuga","Senju","Uchiha","Nara"],2],["Plat préféré de Naruto ?",["Sushi","Dango","Curry","Ramen"],3],["Qui a tué le clan Uchiha ?",["Itachi","Madara","Obito","Sasuke"],0],["Surnom de Kakashi ?",["Sannin","Ninja Copieur","Éclair Jaune","Dieu Shinobi"],1],["Village de Gaara ?",["Konoha","Kiri","Suna","Kumo"],2],["Père de Naruto ?",["Hashirama","Tobirama","Hiruzen","Minato"],3],["Technique apprise avec Jiraiya ?",["Rasengan","Chidori","Amaterasu","Susanoo"],0],["Marionnettiste de l'Akatsuki ?",["Deidara","Sasori","Hidan","Kisame"],1]],
+'One Piece':[["Rêve de Luffy ?",["Amiral","Roi des Pirates","All Blue","Meilleur épéiste"],1],["Fruit du démon de Luffy ?",["Mera Mera","Ope Ope","Gomu Gomu","Hie Hie"],2],["Navigatrice ?",["Robin","Nami","Vivi","Hancock"],1],["Sabres de Zoro ?",["2","4","1","3"],3],["Cuisinier ?",["Sanji","Franky","Brook","Usopp"],0],["Premier bateau ?",["Thousand Sunny","Moby Dick","Going Merry","Red Force"],2],["Qui a donné le chapeau à Luffy ?",["Roger","Shanks","Garp","Rayleigh"],1],["Vrai nom de Barbe Noire ?",["Marshall D. Teach","Edward Newgate","Doflamingo","Katakuri"],0],["Médecin ?",["Law","Kureha","Chopper","Marco"],2],["Mer de départ ?",["North Blue","West Blue","South Blue","East Blue"],3]],
+'Demon Slayer':[["Sœur de Tanjiro ?",["Kanao","Nezuko","Shinobu","Mitsuri"],1],["Qui a transformé Nezuko ?",["Akaza","Doma","Muzan","Kokushibo"],2],["Souffle de Zenitsu ?",["Eau","Feu","Vent","Foudre"],3],["Sanglier masqué ?",["Inosuke","Genya","Murata","Yushiro"],0],["Souffle de Tanjiro au début ?",["Soleil","Eau","Flamme","Insecte"],1],["Pilier de la Flamme ?",["Tomioka","Uzui","Rengoku","Sanemi"],2],["Fleur qui repousse les démons ?",["Rose","Lys araignée bleu","Tournesol","Sakura"],1],["Nombre de Piliers ?",["7","9","5","12"],1],["Nom de famille de Tanjiro ?",["Agatsuma","Hashibira","Kamado","Tsuyuri"],2],["Première Lune Supérieure ?",["Akaza","Doma","Gyutaro","Kokushibo"],3]],
+'Jujutsu Kaisen':[["Professeur aux yeux bandés ?",["Nanami","Gojo","Geto","Yaga"],1],["Démon avalé par Yuji ?",["Mahito","Jogo","Sukuna","Hanami"],2],["Doigts de Sukuna ?",["10","15","20","5"],2],["Nom de famille de Megumi ?",["Kugisaki","Fushiguro","Itadori","Zenin"],1],["Arme de Nobara ?",["Katana","Marteau et clous","Arc","Lance"],1],["Meilleur ami de Gojo au lycée ?",["Geto","Shoko","Nanami","Utahime"],0],["Domaine de Gojo ?",["Vide Infini","Sanctuaire Malveillant","Jardin des Ombres","Cercueil de Fer"],0],["Grade de Gojo ?",["Grade 1","Grade 2","Grade Spécial","Grade 3"],2],["Qui tue Nanami ?",["Sukuna","Mahito","Jogo","Dagon"],1],["Animal invoqué par Megumi ?",["Serpent","Grenouille","Chien divin","Aigle"],2]],
+'Solo Leveling':[["Héros ?",["Yoo Jinho","Sung Jinwoo","Choi Jong-In","Baek Yoonho"],1],["Rang de Jinwoo au début ?",["S","A","E","C"],2],["Phrase du Système ?",["Éveil","Arise / Lève-toi","Montée de niveau","Quête acceptée"],1],["Première ombre chevalier ?",["Tank","Igris","Iron","Tusk"],1],["Président de l'Association ?",["Go Gunhee","Woo Jinchul","Choi Jong-In","Lim Tae-Gyu"],0],["Donjon qui change sa vie ?",["Rouge","Double donjon","Porte S","Caché"],1],["Sœur de Jinwoo ?",["Sung Jinah","Cha Hae-In","Lee Joohee","Park Heejin"],0],["Chasseuse à l'odorat spécial ?",["Lee Joohee","Cha Hae-In","Sung Jinah","Kanae"],1],["Titre de Jinwoo plus tard ?",["Roi des Bêtes","Monarque des Ombres","Empereur","Dieu de la Mort"],1],["Obligation quotidienne ?",["Dormir 10h","Quête quotidienne complète","Manger","Rien"],1]],
+'Bleach':[["Épée d'Ichigo ?",["Senbonzakura","Zangetsu","Hyorinmaru","Zabimaru"],1],["Qui donne ses pouvoirs à Ichigo ?",["Urahara","Yoruichi","Rukia","Renji"],2],["Société des Shinigami ?",["Soul Society","Hueco Mundo","Seireitei City","Karakura"],0],["Capitaine de la 10e division ?",["Byakuya","Hitsugaya","Kenpachi","Shunsui"],1],["Bankai de Byakuya ?",["Tensa Zangetsu","Senbonzakura Kageyoshi","Daiguren Hyorinmaru","Kamishini no Yari"],1],["Traître principal ?",["Gin","Tousen","Aizen","Mayuri"],2],["Monde des Hollows ?",["Soul Society","Hueco Mundo","Enfer","Dangai"],1],["Père d'Ichigo ?",["Isshin","Ryuken","Urahara","Yamamoto"],0],["Quincy ami d'Ichigo ?",["Uryu Ishida","Jugram","Bazz-B","As Nodt"],0],["Forme libérée d'un Zanpakuto ?",["Shikai puis Bankai","Resurreccion","Vollstandig","Segunda Etapa"],0]],
+'Dragon Ball':[["Fils aîné de Goku ?",["Goten","Gohan","Trunks","Pan"],1],["Planète d'origine de Goku ?",["Namek","Vegeta","Terre","Sadala"],1],["Prince des Saiyans ?",["Raditz","Nappa","Vegeta","Broly"],2],["Boules de cristal ?",["5","6","7","9"],2],["Qui tue Krilin sur Namek ?",["Frieza","Cell","Vegeta","Dodoria"],0],["Niveau de Gohan contre Cell ?",["SSJ1","SSJ2","SSJ3","SSJ4"],1],["Fusion par boucles d'oreilles ?",["Gogeta","Vegito","Gotanks","Kefla"],1],["Dieu de la destruction univers 7 ?",["Whis","Beerus","Champa","Zeno"],1],["Technique apprise chez Kaio ?",["Kamehameha","Genkidama","Makankosappo","Taiyoken"],1],["Créateur des cyborgs ?",["Dr Gero","Dr Brief","Bulma","Dr Myuu"],0]],
+'My Hero Academia':[["Héros ?",["Bakugo","Todoroki","Deku / Midoriya","Iida"],2],["Qui donne son pouvoir à Deku ?",["Endeavor","All Might","Aizawa","Gran Torino"],1],["Pouvoir transmis ?",["One For All","All For One","Explosion","Half-Cold Half-Hot"],0],["Surnom de Bakugo ?",["Deku","Kacchan","Shoto","Red Riot"],1],["Professeur qui efface les pouvoirs ?",["Present Mic","Midnight","Aizawa","Nezu"],2],["Pouvoir de Todoroki ?",["Feu","Glace","Feu et glace","Électricité"],2],["Chef de la Ligue des Vilains ?",["Dabi","Toga","Shigaraki","Twice"],2],["École de Deku ?",["Shiketsu","UA","Ketsubutsu","Seiai"],1],["Fille qui rend les objets légers ?",["Uraraka","Momo","Tsuyu","Jiro"],0],["Père de Todoroki ?",["All Might","Endeavor","Best Jeanist","Hawks"],1]],
+'Hunter x Hunter':[["Père de Gon ?",["Ging Freecss","Kite","Silva","Netero"],0],["Type de Nen de Gon ?",["Renforcement","Transformation","Émission","Manipulation"],0],["Type de Nen de Killua ?",["Renforcement","Transformation","Conjuration","Spécialisation"],1],["Famille d'assassins de Killua ?",["Zoldyck","Freecss","Kurta","Nostrade"],0],["Clan exterminé de Kurapika ?",["Kurta","Zoldyck","Phantom","Chimera"],0],["Chef de la Brigade Fantôme ?",["Chrollo Lucilfer","Hisoka","Feitan","Uvogin"],0],["Carte de Hisoka ?",["Pique","Cœur","Trèfle","Carreau"],0],["Président de l'Association des Hunters ?",["Netero","Pariston","Cheadle","Ging"],0],["Roi des Fourmis Chimères ?",["Meruem","Pitou","Pouf","Youpi"],0],["Jeu dans Greed Island ?",["Cartes à collectionner","Échecs","Poker","Chasse au trésor seulement"],0]],
+'Black Clover':[["Héros sans magie ?",["Asta","Yuno","Noelle","Luck"],0],["Grimoire d'Asta ?",["Trèfle à 5 feuilles","Trèfle à 4 feuilles","Trèfle à 3 feuilles","Grimoire royal"],0],["Grimoire de Yuno ?",["5 feuilles","4 feuilles","3 feuilles","2 feuilles"],1],["Capitaine des Taureaux Noirs ?",["Yami Sukehiro","William Vangeance","Fuegoleon","Nozel"],0],["Magie de Yami ?",["Ténèbres","Lumière","Feu","Vent"],0],["Magie de Noelle ?",["Eau","Feu","Terre","Foudre"],0],["Démon dans le grimoire d'Asta ?",["Liebe","Zagred","Megicula","Lucifero"],0],["Royaume de l'histoire ?",["Clover","Diamond","Heart","Spade"],0],["Rêve d'Asta et Yuno ?",["Empereur-Mage","Capitaine","Roi","Chevalier royal seulement"],0],["Magie de Luck ?",["Foudre","Glace","Vent","Feu"],0]]
+},
+'🖤 Seinen / Dark':{
+'Attack on Titan':[["Héros ?",["Armin","Jean","Eren","Reiner"],2],["Mur tombé en premier ?",["Rose","Sina","Maria","Paradis"],2],["Titan Colossal ?",["Reiner","Bertholdt","Annie","Zeke"],1],["Nom de famille de Mikasa ?",["Jaeger","Arlert","Ackerman","Braun"],2],["Capitaine le plus fort ?",["Erwin","Levi","Hange","Pixis"],1],["Titan d'Eren au début ?",["Cuirassé","Femme","Assaillant","Bestial"],2],["Île des Eldiens ?",["Marley","Paradis","Hizuru","Liberio"],1],["Titan Bestial ?",["Porco","Pieck","Zeke","Falco"],2],["Surnom de Sasha ?",["Fille patate","Chasseuse","Géante","Faucon"],0],["Commandant après Erwin ?",["Levi","Armin","Hange","Jean"],2]],
+'Death Note':[["Héros ?",["L","Light Yagami","Misa","Near"],1],["Shinigami de Light ?",["Rem","Ryuk","Sidoh","Gelus"],1],["Condition du Death Note ?",["Nom et visage","Juste le nom","Date de naissance","Adresse"],0],["Surnom de Light tueur ?",["L","Kira","Ryuzaki","Mello"],1],["Détective qui traque Kira ?",["Near","Mello","L","Matsuda"],2],["Nourriture préférée de L ?",["Ramen","Sucreries","Sushi","Pommes"],1],["Nourriture préférée de Ryuk ?",["Bonbons","Pommes","Chocolat","Viande"],1],["Deuxième Death Note ?",["Misa","Sayu","Takada","Higuchi"],0],["Comment L appelle Light ?",["Kira","Light-kun","Yagami","Suspect"],1],["Successeurs de L ?",["Mello seul","Near et Mello","Matsuda","Aizawa"],1]],
+'Tokyo Ghoul':[["Héros devenu goule ?",["Ken Kaneki","Hide","Touka","Amon"],0],["Goule qui l'attaque au début ?",["Rize Kamishiro","Touka","Eto","Yamori"],0],["Café des goules ?",["Anteiku","CCG","Aogiri","Re:"],0],["Organe de goule qui sert d'arme ?",["Kagune","Kakugan","Rc","Quinque"],0],["Œil de goule ?",["Kakugan","Sharingan","Byakugan","Rinnegan"],0],["Type de kagune de Kaneki ?",["Rinkaku","Ukaku","Koukaku","Bikaku"],0],["Type de kagune de Touka ?",["Ukaku","Rinkaku","Koukaku","Bikaku"],0],["Organisation anti-goules ?",["CCG","Aogiri Tree","Anteiku","Clowns"],0],["Bourreau qui torture Kaneki ?",["Yamori / Jason","Arima","Amon","Juuzo"],0],["Meilleur ami humain de Kaneki ?",["Hideyoshi Nagachika","Nishiki","Tsukiyama","Banjou"],0]],
+'Berserk':[["Héros à l'épée géante ?",["Guts","Griffith","Casca","Judeau"],0],["Chef de la Troupe du Faucon ?",["Griffith","Guts","Casca","Rickert"],0],["Femme commandante de la Troupe ?",["Casca","Charlotte","Farnese","Schierke"],0],["Événement du sacrifice ?",["Éclipse","Bataille de Doldrey","Tournoi","Chasse aux sorcières"],0],["Marque sur Guts et Casca ?",["Marque du sacrifice","Marque du roi","Sceau démoniaque","Rune"],0],["Nom de l'épée de Guts ?",["Dragon Slayer","Griffon","Berserker","Durandal"],0],["Armure qui le rend fou ?",["Armure du Berserker","Armure noire","Armure du Faucon","Armure sacrée"],0],["Petit elfe qui l'accompagne ?",["Puck","Ivalera","Chich","Evarella"],0],["Dieu de la Main de Dieu que devient Griffith ?",["Femto","Void","Slan","Ubik"],0],["Royaume de Griffith ?",["Midland","Tudor","Kushan","Elfhelm"],0]],
+'Vinland Saga':[["Héros viking ?",["Thorfinn","Askeladd","Canute","Thors"],0],["Père de Thorfinn ?",["Thors","Askeladd","Leif","Floki"],0],["Mercenaire qui tue Thors ?",["Askeladd","Bjorn","Thorkell","Sweyn"],0],["Prince danois devenu roi ?",["Canute","Harald","Ragnar","Edmund"],0],["Terre rêvée par Thorfinn ?",["Vinland","Islande","Angleterre","Danemark"],0],["Géant viking qui aime se battre ?",["Thorkell","Askeladd","Bjorn","Gunnar"],0],["Compagnon d'Askeladd accro aux champignons ?",["Bjorn","Ear","Atli","Torgrim"],0],["Femme de Thorfinn ?",["Gudrid","Hild","Arnheid","Helga"],0],["Esclave dont Einar tombe amoureux ?",["Arnheid","Gudrid","Hild","Ylva"],0],["Maître de la ferme ?",["Ketil","Olmar","Snake","Sverkel"],0]],
+'Chainsaw Man':[["Démon qui fusionne avec Denji après sa mort ?",["Pochita, le Démon Tronçonneuse","Le Démon Pistolet","Le Démon Sang","Le Démon Futur"],0],["Dette que Denji rembourse au début ?",["Celle de son père envers les yakuzas","Celle de Makima","Celle de Pochita","Celle d'Aki"],0],["Division spéciale de Makima ?",["Division 4 de Sécurité Publique","Division 1","Division des Hybrides","Bureau des Démons"],0],["Vrai rôle de Makima révélé plus tard ?",["Démon Contrôle","Démon Guerre","Ange","Démon Famine"],0],["Contrat d'Aki avec le Démon Futur, prix ?",["Voir son avenir dans son œil droit","10 ans de vie","Son bras","Ses souvenirs"],0],["Arme interdite d'Aki invoquée avec un clou ?",["Démon Malédiction / Curse Devil","Démon Renard","Démon Serpent","Démon Ange"],0],["Démon qui possède le corps de Power ?",["Démon Sang","Démon Chauve-souris","Démon Sangsue","Démon Zombie"],0],["Frère cadet de Himeno, comment Aki le considère ?",["Comme un petit frère à protéger","Comme un rival","Comme son chef","Comme un traître"],0],["Que cherchent les démons pistolets en morceaux ?",["Reconstituer le Démon Pistolet","Ouvrir l'Enfer","Tuer Makima","Contrôler Denji"],0],["Nom du café où travaille Reze ?",["Café Futur / Crossroads","Café Pochita","Café Makima","Café Denji"],0]],
+'Parasyte':[["Nom donné par Shinichi à son parasite ?",["Migi","Hidari","Tamura","Gotou"],0],["Pourquoi Migi échoue à prendre le cerveau ?",["Shinichi bloque son bras avec un câble / il ne peut pas monter","Il est trop faible","Shinichi dort","Il choisit la main"],0],["Parasite qui étudie les humains et devient mère ?",["Reiko Tamura / Ryouko","Kana","Satomi","Akiho"],0],["Parasite composé de plusieurs parasites ?",["Gotou","Hideo Shimada","Mr A","Miki"],0],["Fille qui sent les parasites et aime Shinichi ?",["Kana Kimishima","Satomi Murano","Yuko Tachikawa","Akiho Suzuki"],0],["Combien de parasites composent Gotou environ ?",["5","2","10","3"],0],["Ce que Migi peut faire pour sauver Shinichi après la blessure au cœur ?",["Se disperser dans son corps et réparer son cœur","Le transformer en parasite complet","Appeler Tamura","Le téléporter"],0],["Mère de Shinichi tuée et remplacée par ?",["Un parasite qui prend son corps","Tamura","Gotou","Shimada"],0],["Arme qui tue les parasites dans le raid de l'hôtel ?",["Fusils à chevrotines / tirs sur le cœur","Poison","Feu seulement","Électricité"],0],["Phrase finale de Shinichi sur les humains et la Terre ?",["Les humains sont fragiles et ne sont pas les seuls à compter","Les parasites doivent régner","La Terre doit mourir","Migi doit revenir"],0]],
+'Ajin':[["Comment Kei Nagai découvre qu'il est Ajin ?",["Renversé par un camion, il ressuscite devant témoins","Il se coupe","Il voit un IBM","Tosaki le lui dit"],0],["Nom des entités noires des Ajin ?",["IBM / Matière Noire Invisible","Fantômes","Ombres","Démons"],0],["Homme au chapeau qui veut renverser le gouvernement ?",["Satou / Samuel T. Owen","Tosaki","Tanaka","Kou Nakano"],0],["Ajin torturé qui rejoint Satou ?",["Kouji Tanaka","Kei","Kou Nakano","Izumi"],0],["Combien de fois un Ajin peut-il ressusciter ?",["Sans limite connue, en se régénérant","3 fois","10 fois","Une fois par jour"],0],["Méthode de Satou pour réapparaître ailleurs ?",["Se couper la main, la laisser loin, mourir et régénérer là-bas","Téléportation","IBM le porte","Changer de corps"],0],["Agent gouvernemental qui traque les Ajin ?",["Yuu Tosaki","Satou","Ogura","Hirasawa"],0],["Scientifique qui étudie les Ajin ?",["Ikuya Ogura","Tosaki","Satou","Kei"],0],["Cri d'un Ajin qui paralyse ?",["Voix qui immobilise les humains proches","Ultrason qui tue","Cri qui invoque l'IBM seulement","Aucun effet"],0],["Sœur de Kei hospitalisée ?",["Eriko Nagai","Izumi Shimomura","Shinya Nakamura","Kou"],0]],
+'Hellsing':[["Vrai nom d'Alucard à l'envers ?",["Dracula","Vlad Tepes seulement","Nosferatu","Carmilla"],0],["Organisation qui emploie Alucard ?",["Hellsing","Millennium","Iscariot","Section XIII"],0],["Chef de la famille Hellsing ?",["Integra Fairbrook Wingates Hellsing","Walter","Seras","Arthur seulement"],0],["Policière transformée par Alucard ?",["Seras Victoria","Integra","Rip Van Winkle","Zorin Blitz"],0],["Organisation nazie vampire ?",["Millennium","Iscariot","Hellsing","Valentine Brothers"],0],["Prêtre tueur d'Iscariot rival d'Alucard ?",["Alexander Anderson","Enrico Maxwell","Heinkel Wolfe","Yumie Takagi"],0],["Majordome traître rajeuni par Millennium ?",["Walter C. Dornez","Pip Bernadotte","Captain","Doc"],0],["Capitaine loup-garou de Millennium ?",["The Captain / Hans Günsche","Schrödinger","Zorin","Rip"],0],["Garçon chat partout et nulle part ?",["Schrödinger","Walter","Luke Valentine","Jan Valentine"],0],["Niveau de restriction levé par Integra contre Anderson ?",["Niveau 0","Niveau 1","Niveau 5","Aucun"],0]],
+'Claymore':[["Numéro de Clare dans l'Organisation ?",["47, la plus faible","1","3","7"],0],["Être éveillé qui a tué Teresa ?",["Priscilla","Riful","Isley","Dauf"],0],["Ce que Clare porte en elle ?",["La chair et le sang de Teresa","Un œuf de Yoma","Le cœur de Priscilla","Une épée maudite"],0],["Garçon humain qui suit Clare ?",["Raki","Rubel","Galatea","Sid"],0],["Claymore numéro 3 qui sent le Yoki de loin ?",["Galatea","Miria","Helen","Deneve"],0],["Surnom de Miria ?",["Miria le Fantôme / Phantom Miria","Miria la Souriante","Miria l'Éveillée","Miria du Nord"],0],["Trois Abyssaux, qui sont-ils ?",["Isley, Riful et Luciela","Priscilla, Teresa et Clare","Dauf, Agatha et Rosemary","Miria, Helen et Deneve"],0],["Ville du nord où a lieu la grande bataille ?",["Pieta","Rabona","Staff","Lautrec"],0],["Technique de Clare héritée d'Irene ?",["Épée Éclair / Quick Sword","Windcutter seulement","Lame Perçante","Danse Fantôme"],0],["Vrai but secret de l'Organisation révélé plus tard ?",["Créer des armes pour une guerre sur le continent","Sauver les humains des Yoma seulement","Devenir des Abyssaux","Tuer Priscilla"],0]]
+},
+'⚽ Sport':{
+'Haikyuu':[["Héros petit mais saute haut ?",["Hinata Shoyo","Kageyama","Tsukishima","Nishinoya"],0],["Passeur génial de Karasuno ?",["Kageyama Tobio","Sugawara","Oikawa","Kenma"],0],["Lycée de Hinata ?",["Karasuno","Nekoma","Aoba Johsai","Shiratorizawa"],0],["Capitaine de Karasuno ?",["Daichi Sawamura","Asahi","Tanaka","Ennoshita"],0],["Libero de Karasuno ?",["Nishinoya Yuu","Yaku","Komori","Watari"],0],["Ace de Karasuno ?",["Asahi Azumane","Tanaka","Hinata","Tsukishima"],0],["Passeur de Nekoma ?",["Kenma Kozume","Kuroo","Lev","Yaku"],0],["Capitaine de Nekoma ?",["Kuroo Tetsuro","Kenma","Lev","Kai"],0],["Grand Roi passeur d'Aoba Johsai ?",["Oikawa Tooru","Iwaizumi","Kindaichi","Kunimi"],0],["Ace de Shiratorizawa ?",["Ushijima Wakatoshi","Tendo","Shirabu","Goshiki"],0]],
+'Blue Lock':[["Héros attaquant ?",["Isagi Yoichi","Bachira","Rin","Nagi"],0],["Créateur du Blue Lock ?",["Ego Jinpachi","Anri Teieri","Noel Noa","Sae Itoshi"],0],["But du Blue Lock ?",["Créer le meilleur attaquant égoïste","Créer un gardien","Gagner en équipe seulement","Trouver un défenseur"],0],["Ami dribleur d'Isagi ?",["Bachira Meguru","Chigiri","Kunigami","Raichi"],0],["Joueur rapide aux cheveux rouges ?",["Chigiri Hyoma","Nagi","Barou","Zantetsu"],0],["Génie paresseux ?",["Nagi Seishiro","Reo","Rin","Shidou"],0],["Frère cadet de Sae ?",["Rin Itoshi","Isagi","Bachira","Nagi"],0],["Joueur surnommé Roi ?",["Barou Shoei","Rin","Shidou","Kunigami"],0],["Héros musculaire ?",["Kunigami Rensuke","Chigiri","Gagamaru","Igarashi"],0],["Meilleur attaquant du monde ?",["Noel Noa","Chris Prince","Lavinho","Snuffy"],0]],
+'Kuroko no Basket':[["Joueur fantôme ?",["Kuroko Tetsuya","Kagami","Aomine","Kise"],0],["Partenaire de Kuroko à Seirin ?",["Kagami Taiga","Hyuga","Kiyoshi","Izuki"],0],["Génération des Miracles : nombre ?",["5","4","6","7"],0],["As copieur ?",["Kise Ryota","Aomine","Midorima","Murasakibara"],0],["Tireur à 3 points de Shutoku ?",["Midorima Shintaro","Takao","Miyaji","Otsubo"],0],["Géant de Yosen ?",["Murasakibara Atsushi","Himuro","Okamura","Fukui"],0],["Capitaine de Rakuzan ?",["Akashi Seijuro","Mibuchi","Hayama","Nebuya"],0],["As de Touou ?",["Aomine Daiki","Momoi","Imayoshi","Sakurai"],0],["Manager de Seirin ?",["Aida Riko","Momoi Satsuki","Alexandra","Masako"],0],["Technique de disparition de Kuroko ?",["Misdirection","Vanishing Drive seulement","Emperor Eye","Perfect Copy"],0]],
+'Slam Dunk':[["Héros rouquin ?",["Hanamichi Sakuragi","Rukawa","Akagi","Miyagi"],0],["Lycée de Sakuragi ?",["Shohoku","Kainan","Ryonan","Sannoh"],0],["Capitaine de Shohoku ?",["Akagi Takenori","Kogure","Mitsui","Rukawa"],0],["Rival cool de Sakuragi ?",["Rukawa Kaede","Sendoh","Maki","Fujima"],0],["Meneur rapide de Shohoku ?",["Miyagi Ryota","Kogure","Yasuda","Shiozaki"],0],["Tireur à 3 points revenu ?",["Mitsui Hisashi","Kogure","Akagi","Sakuragi"],0],["Fille aimée par Sakuragi ?",["Haruko Akagi","Ayako","Yoko","Fuji"],0],["Manager de Shohoku ?",["Ayako","Haruko","Yayoi","Mari"],0],["Équipe championne affrontée à la fin ?",["Sannoh","Kainan","Ryonan","Shoyo"],0],["Surnoms de Sakuragi ?",["Roi du rebond et génie autoproclamé","As","Capitaine","Meneur"],0]],
+'Captain Tsubasa':[["Héros au ballon ami ?",["Tsubasa Ozora","Kojiro Hyuga","Genzo Wakabayashi","Taro Misaki"],0],["Gardien génial ?",["Genzo Wakabayashi","Ken Wakashimazu","Taichi Nakanishi","Yuzo Morisaki"],0],["Attaquant tigre ?",["Kojiro Hyuga","Tsubasa","Misaki","Matsuyama"],0],["Partenaire de Tsubasa ?",["Taro Misaki","Hyuga","Wakabayashi","Ishizaki"],0],["Équipe de Tsubasa enfant ?",["Nankatsu","Shutetsu","Meiwa","Toho"],0],["Mentor brésilien de Tsubasa ?",["Roberto Hongo","Carlos Santana","Natureza","Rivaul"],0],["Tir célèbre de Hyuga ?",["Tir du Tigre","Tir de l'Aigle","Drive Shot","Skywing Shot"],0],["Tir célèbre de Tsubasa ?",["Drive Shot","Tir du Tigre","Fire Shot","Neo Tiger Shot"],0],["Défenseur qui bloque avec le visage ?",["Ryo Ishizaki","Shingo Aoi","Hikaru Matsuyama","Jun Misugi"],0],["Joueur fragile au cœur malade ?",["Jun Misugi","Misaki","Hyuga","Wakashimazu"],0]],
+'Hajime no Ippo':[["Premier adversaire pro d'Ippo ?",["Yusuke Oda","Ichiro Miyata","Ryo Mashiba","Jason Ozuma"],0],["Technique signature d'Ippo enchaînée ?",["Dempsey Roll","Gazelle Punch seulement","Frog Punch","Heart Break Shot"],0],["Champion que Takamura vise en montant de catégorie ?",["Plusieurs titres mondiaux dans 6 catégories","Un seul titre japonais","Titre OPBF seulement","Aucun"],0],["Rival d'Ippo parti à l'étranger ?",["Ichiro Miyata","Sendo","Volg","Woli"],0],["Boxeur de Naniwa surnommé Tigre ?",["Takeshi Sendo","Mashiba","Kimura","Aoki"],0],["Coup signature de Sendo ?",["Smash","Dempsey Roll","Flicker Jab","White Fang"],0],["Flicker Jab de quel boxeur ?",["Ryo Mashiba","Miyata","Ippo","Takamura"],0],["Boxeur russe ancien champion amateur ?",["Alexander Volg Zangief","Woli","Gedo","Malcolm"],0],["Coach du gymnase Kamogawa ?",["Genji Kamogawa","Shinoda","Yagi","Nekota"],0],["Pourquoi Ippo arrête un temps la boxe plus tard ?",["Risque de punch-drunk / lésions","Il perd sa licence","Il devient coach seulement","Il se marie"],0]],
+'Ace of Diamond':[["Lycée d'Eijun Sawamura ?",["Seido","Inashiro","Yakushi","Ichidai"],0],["Receveur génie qui recrute Eijun ?",["Kazuya Miyuki","Chris Takigawa","Ono","Kariba"],0],["Lanceur rival calme de Seido ?",["Satoru Furuya","Narumiya Mei","Raichi Todoroki","Sanada"],0],["Ace d'Inashiro ?",["Mei Narumiya","Harada","Shirakawa","Carlos"],0],["Lanceur qui lance en sidearm à Seido ?",["Norifumi Kawakami","Furuya","Sawamura","Kaneda"],0],["Capitaine avant Miyuki ?",["Tetsuya Yuki","Jun Isashiki","Ryosuke Kominato","Masuko"],0],["Petit frère de Ryosuke ?",["Haruichi Kominato","Eijun","Furuya","Kanemaru"],0],["Batteur monstre de Yakushi ?",["Raichi Todoroki","Sanada","Mishima","Akiba"],0],["Numéro porté par l'ace de Seido ?",["1","18","10","7"],0],["Lancer spécial d'Eijun qui bouge à la fin ?",["Moving fastball / cutter kai plus tard","Curveball lente","Knuckleball","Forkball"],0]],
+'Yowamushi Pedal':[["Vélo de ville d'Onoda au début ?",["Mamachari","Vélo de route carbone","BMX","VTT"],0],["École d'Onoda ?",["Sohoku","Hakone Academy","Kyoto Fushimi","Hiroshima"],0],["Capitaine sprinteur de Sohoku ?",["Shoukichi Naruko","Shunsuke Imaizumi","Jin Tadokoro","Yusuke Makishima"],0],["Grimpeur araignée de Sohoku ?",["Yusuke Makishima","Onoda","Teshima","Aoyagi"],0],["Ace de Hakone aux dents de requin ?",["Jinpachi Toudou","Yasutomo Arakichi","Juichi Fukutomi","Hayato Shinkai"],0],["Capitaine de Hakone surnommé l'Homme de Pierre ?",["Juichi Fukutomi","Toudou","Shinkai","Izumida"],0],["Cycliste de Kyoto Fushimi qui triche et chante ?",["Akira Midousuji","Koutarou Ishigaki","Nobuyuki Mizuta","Komari Kishigami"],0],["Chanson qu'Onoda chante en pédalant ?",["Hime Hime / Love Hime","Opening Sohoku","Chanson de Naruko","Aucune"],0],["Rôle d'Onoda dans l'équipe ?",["Grimpeur","Sprinteur","All-rounder seulement","Assistant"],0],["Course principale de l'histoire ?",["Inter-High","Tour de France","Course d'Akiba","Championnat pro"],0]],
+'Free':[["Nage de prédilection de Haruka ?",["Nage libre / crawl","Dos","Brasse","Papillon"],0],["Lycée de Haruka et Makoto ?",["Iwatobi","Samezuka","Tokitsu","Shimogami"],0],["Rival parti en Australie ?",["Rin Matsuoka","Sousuke Yamazaki","Ikuya Kirishima","Natsuya"],0],["Nage de Makoto ?",["Dos crawlé","Brasse","Papillon","Crawl seulement"],0],["Nage de Nagisa ?",["Brasse","Dos","Papillon","Crawl"],0],["Nage de Rei, débutant ?",["Papillon","Brasse","Dos","Crawl"],0],["École rivale de Rin ?",["Samezuka Academy","Iwatobi","Tokitsu","Hidaka"],0],["Ami de Rin à Samezuka, nageur papillon blessé à l'épaule ?",["Sousuke Yamazaki","Aiichiro Nitori","Momotaro Mikoshiba","Seijuro"],0],["Sœur de Rin manager d'Iwatobi ?",["Gou / Kou Matsuoka","Ama-chan","Chigusa","Isuzu"],0],["Phrase de Haruka sur l'eau ?",["Je ne nage que le libre / l'eau est vivante","Je veux l'or seulement","Je déteste nager","Le relais d'abord"],0]],
+'Yuri on Ice':[["Ville natale de Yuri Katsuki ?",["Hasetsu","Tokyo","Saint-Pétersbourg","Détroit"],0],["Coach de Yuri ?",["Victor Nikiforov","Yakov Feltsman","Celestino","Minako"],0],["Rival russe de 15 ans ?",["Yuri Plisetsky / Yurio","Otabek Altin","Georgi Popovich","Mila"],0],["Programme court de Yuri sur le thème ?",["Eros","Agape","Yuri on Ice","On Love"],0],["Programme court de Yurio sur le thème ?",["Agape","Eros","Allegro Appassionato","In Regards to Love"],0],["Saut signature de Victor et Yuri ?",["Quadruple flip","Triple axel seulement","Quadruple lutz","Boucle piquée"],0],["Patineur kazakh ami de Yurio ?",["Otabek Altin","Phichit Chulanont","Leo de la Iglesia","Guang-Hong Ji"],0],["Ami thaïlandais de Yuri ?",["Phichit Chulanont","Seung-gil Lee","Michele Crispino","Emil Nekola"],0],["Chien de Yuri décédé ?",["Vicchan / Victor","Makkachin","Potya","Leo"],0],["Ce que Victor promet à Yuri s'il gagne l'or ?",["L'épouser / les anneaux","Devenir son rival","Arrêter le patinage","Partir en Russie"],0]]
+}
+};
+/* ➕ Questions supplémentaires Shonen : 15 par anime */
+const EXTRA={
+'Naruto':[["Mère de Naruto ?",["Kushina Uzumaki","Mito Uzumaki","Tsunade","Rin"],0],["Équipe de Gaara ?",["Temari et Kankuro","Baki et Yura","Chiyo et Ebizo","Pakura et Maki"],0],["Technique interdite de Naruto au début ?",["Multi-clonage","Rasengan","Invocation","Chidori"],0],["Qui a offert son œil à Kakashi ?",["Obito Uchiha","Rin","Minato","Sasuke"],0],["Village caché de la Brume ?",["Kirigakure","Kumogakure","Iwagakure","Sunagakure"],0]],
+'One Piece':[["Archéologue des Mugiwara ?",["Nico Robin","Nami","Vivi","Boa Hancock"],0],["Charpentier du Sunny ?",["Franky","Usopp","Sanji","Brook"],0],["Musicien squelette ?",["Brook","Franky","Chopper","Jinbe"],0],["Timonier poisson-homme ?",["Jinbe","Arlong","Hody","Fisher Tiger"],0],["Fruit de Law ?",["Ope Ope no Mi","Mera Mera","Gura Gura","Yami Yami"],0]],
+'Demon Slayer':[["Pilier de l'Eau ?",["Giyu Tomioka","Sanemi","Obanai","Muichiro"],0],["Pilier de l'Insecte ?",["Shinobu Kocho","Mitsuri","Kanae","Aoi"],0],["Pilier du Son ?",["Tengen Uzui","Rengoku","Gyomei","Sanemi"],0],["Forgeron de Tanjiro ?",["Haganezuka","Urokodaki","Tecchin","Kanamori"],0],["Maître de Tanjiro ?",["Sakonji Urokodaki","Jigoro","Shinjuro","Kagaya"],0]],
+'Jujutsu Kaisen':[["Panda de l'école de Tokyo ?",["Panda","Inumaki","Maki","Yuta"],0],["Qui parle en ingrédients d'onigiri ?",["Toge Inumaki","Panda","Megumi","Todo"],0],["Sans énergie occulte mais force énorme ?",["Maki Zenin","Nobara","Miwa","Mai"],0],["Élève de grade spécial à l'étranger ?",["Yuta Okkotsu","Hakari","Kirara","Todo"],0],["Idole préférée de Todo ?",["Takada-chan","Nobara","Mei Mei","Utahime"],0]],
+'Solo Leveling':[["Ami riche de Jinwoo ?",["Yoo Jinho","Woo Jinchul","Choi Jong-In","Baek Yoonho"],0],["Guilde de Choi Jong-In ?",["Hunters Guild","Fame Guild","Reapers Guild","Knights Guild"],0],["Ombre ours de Jinwoo ?",["Tank","Iron","Tusk","Igris"],0],["Ombre mage de Jinwoo ?",["Tusk","Tank","Beru","Bellion"],0],["Roi fourmi devenu ombre ?",["Beru","Igris","Iron","Greed"],0]],
+'Bleach':[["Amie aux pouvoirs de guérison ?",["Orihime Inoue","Rukia","Tatsuki","Yuzu"],0],["Grand ami musclé d'Ichigo ?",["Yasutora Chad Sado","Uryu","Keigo","Mizuiro"],0],["Boutique d'Urahara ?",["Urahara Shoten","Kurosaki Clinic","Seireitei","Karakura High"],0],["Capitaine de la 11e division ?",["Kenpachi Zaraki","Byakuya","Mayuri","Shunsui"],0],["Lieutenant de Kenpachi ?",["Yachiru Kusajishi","Ikkaku","Yumichika","Renji"],0]],
+'Dragon Ball':[["Femme de Vegeta ?",["Bulma","Chi-Chi","Videl","Launch"],0],["Femme de Goku ?",["Chi-Chi","Bulma","Pan","Baba"],0],["Fils de Vegeta ?",["Trunks","Goten","Gohan","Uub"],0],["Maître de Goku enfant ?",["Kame Sennin / Tortue Géniale","Kaio","Whis","Kami"],0],["Namek fusionné avec Piccolo ?",["Nail puis Kami","Dende","Cargo","Moori"],0]],
+'My Hero Academia':[["Héros numéro 2 puis numéro 1 ?",["Endeavor","Hawks","Best Jeanist","Edgeshot"],0],["Héros ailé rapide ?",["Hawks","Tokoyami","Iida","Bakugo"],0],["Fille grenouille ?",["Tsuyu Asui","Uraraka","Mina","Jiro"],0],["Garçon électrique ?",["Denki Kaminari","Kirishima","Sero","Aoyama"],0],["Garçon qui durcit son corps ?",["Eijiro Kirishima","Tetsutetsu","Sato","Shoji"],0]],
+'Hunter x Hunter':[["Docteur du groupe de Gon ?",["Leorio Paradinight","Kurapika","Killua","Hisoka"],0],["Épreuve du début de l'examen Hunter ?",["Course d'endurance souterraine","Tour des pièges","Chasse aux badges","Cuisine"],0],["Tueur psychopathe magicien ?",["Hisoka","Illumi","Chrollo","Feitan"],0],["Frère aîné de Killua ?",["Illumi Zoldyck","Milluki","Kalluto","Alluka"],0],["Sœur de Killua au pouvoir terrifiant ?",["Alluka / Nanika","Kalluto","Canary","Kikyo"],0]],
+'Black Clover':[["Sœur d'église aimée par Asta ?",["Sister Lily","Noelle","Mimosa","Vanessa"],0],["Capitaine de l'Aube d'Or ?",["William Vangeance","Yami","Fuegoleon","Nozel"],0],["Magie de Vanessa ?",["Fil / destin","Eau","Feu","Miroir"],0],["Mangeur des Taureaux Noirs ?",["Charmy Pappitson","Luck","Magna","Gordon"],0],["Magie de Magna ?",["Feu","Foudre","Espace","Poison"],0]]
+};
+for(const cat of Object.values(BANQUE))for(const[anime,qs]of Object.entries(EXTRA))if(cat[anime])cat[anime].push(...qs);
+function questionsDe(anime){for(const cat of Object.values(BANQUE))if(cat[anime])return cat[anime];return null;}
+
+let moi=null,profils={},cible=null,duelActuel=null,bloqueJusqua=0,questionAffichee=-1,repondu=false;
+async function chargerProfils(){const{data}=await supabase.from('profiles').select('id,username,avatar_url,xp,badge,verified').limit(200);(data||[]).forEach(p=>profils[p.id]=p);}
+function nom(id){return profils[id]?.username||'Chasseur';}
+function avaHtml(id){const p=profils[id];return p?.avatar_url?'<img src="'+echapper(p.avatar_url)+'">':echapper((p?.username||'C').charAt(0).toUpperCase());}
+function monRang(){return getRankFromXP(profils[moi.id]?.xp||0);}
+async function changerXp(delta,raison){
+const{data,error}=await supabase.rpc('ajouter_xp',{delta,raison});
+if(error){alert('❌ XP : '+error.message);return;}
+alert('✅ XP enregistré : tu es à '+data+' XP');
+}
+async function afficherBilan(){const{data}=await supabase.from('xp_historique').select('*').eq('user_id',moi.id).order('created_at',{ascending:false}).limit(15);
+if(!data||!data.length){$('bilan').innerHTML='<div class="vide">Aucun XP gagné ou perdu en duel pour le moment.</div>';return;}
+const total=data.reduce((s,x)=>s+x.montant,0);
+$('bilan').innerHTML='<div class="chasseur"><div class="infos"><div class="nom" style="color:'+(total>=0?'#25d366':'#ff5252')+'">'+(total>=0?'+':'')+total+' XP</div><div class="sous">Bilan de tes 15 derniers mouvements</div></div></div>'+data.map(x=>'<div class="chasseur"><div class="infos"><div class="nom" style="font-size:14px">'+echapper(x.raison)+'</div><div class="sous">'+new Date(x.created_at).toLocaleString('fr-FR')+'</div></div><b style="color:'+(x.montant>0?'#25d366':'#ff5252')+'">'+(x.montant>0?'+':'')+x.montant+' XP</b></div>').join('');}
+async function afficherSalon(){
+const{data:duels}=await supabase.from('duels').select('*').or('challenger_id.eq.'+moi.id+',opponent_id.eq.'+moi.id).in('statut',['en_attente','en_cours']).order('created_at',{ascending:false});
+const recus=(duels||[]).filter(d=>d.opponent_id===moi.id&&d.statut==='en_attente');
+const envoyes=(duels||[]).filter(d=>d.challenger_id===moi.id&&d.statut==='en_attente');
+const cours=(duels||[]).filter(d=>d.statut==='en_cours');
+$('recus').innerHTML=recus.length?recus.map(d=>'<div class="chasseur"><div class="ava">'+avaHtml(d.challenger_id)+'</div><div class="infos"><div class="nom">⚔️ '+echapper(nom(d.challenger_id))+' te provoque !</div><div class="sous">Anime : '+echapper(d.anime)+' • 10 questions</div></div><button class="btn vert" onclick="accepter(\''+d.id+'\')">ACCEPTER</button><button class="btn gris" onclick="refuser(\''+d.id+'\')">✕</button></div>').join(''):'<div class="vide">Aucun défi reçu. Provoque quelqu\'un, My Lord 😈</div>';
+const lignes=cours.map(d=>{const autre=d.challenger_id===moi.id?d.opponent_id:d.challenger_id;return '<div class="chasseur"><div class="ava">'+avaHtml(autre)+'</div><div class="infos"><div class="nom">🔥 Duel contre '+echapper(nom(autre))+'</div><div class="sous">'+echapper(d.anime)+' • Question '+(Math.min(d.question_actuelle,9)+1)+'/10</div></div><button class="btn" onclick="entrer(\''+d.id+'\')">ENTRER</button></div>';})
+.concat(envoyes.map(d=>'<div class="chasseur"><div class="ava">'+avaHtml(d.opponent_id)+'</div><div class="infos"><div class="nom">⏳ Défi envoyé à '+echapper(nom(d.opponent_id))+'</div><div class="sous">'+echapper(d.anime)+' • En attente...</div></div></div>'));
+$('encours').innerHTML=lignes.length?lignes.join(''):'<div class="vide">Aucun duel en cours.</div>';
+const rangMoi=monRang();
+const autres=Object.values(profils).filter(p=>p.id!==moi.id).sort((a,b)=>(b.xp||0)-(a.xp||0));
+$('chasseurs').innerHTML=autres.length?autres.map(p=>{
+const rang=getRankFromXP(p.xp||0);
+const memeRang=rang===rangMoi;
+return '<div class="chasseur"><div class="ava">'+avaHtml(p.id)+'</div><div class="infos"><div class="nom">'+echapper(p.username||'Chasseur')+'</div><div class="sous">⚡ '+(p.xp||0)+' XP • Rang <b style="color:'+(RANK_COLORS[rang]||'#fff')+'">'+rang+'</b></div></div>'
++(memeRang
+?'<button class="btn" onclick="provoquer(\''+p.id+'\')">⚔️ PROVOQUER</button>'
+:'<button class="btn gris" disabled>🔒 RANG '+rang+'</button>')
++'</div>';}).join(''):'<div class="vide">Aucun autre chasseur.</div>';}
+window.provoquer=id=>{
+const rangCible=getRankFromXP(profils[id]?.xp||0);
+if(rangCible!==monRang()){alert('🔒 RANG DIFFÉRENT\nTu es rang '+monRang()+', '+nom(id)+' est rang '+rangCible+'.\nTu ne peux provoquer qu\'un chasseur de ton rang, chasseur.');return;}
+cible=id;$('modalTitre').textContent='⚔️ Choisir la catégorie';$('modalTexte').textContent='Tu provoques '+nom(id)+' (rang '+rangCible+'). Choisis la catégorie :';
+$('animes').innerHTML=Object.keys(BANQUE).map(cat=>'<button class="cat" onclick="choisirCategorie(\''+cat+'\')">'+cat+' <small style="color:#a99db9">('+Object.keys(BANQUE[cat]).length+' animes)</small></button>').join('');
+$('modal').style.display='flex';};
+window.choisirCategorie=cat=>{const liste=Object.keys(BANQUE[cat]);if(!liste.length){alert(cat+' : bientôt disponible 🔥');return;}
+$('modalTitre').textContent=cat;$('modalTexte').textContent='Choisis l\'anime du duel contre '+nom(cible)+' :';
+$('animes').innerHTML=liste.map(a=>'<button onclick="envoyerDefi(\''+a.replace(/'/g,"\\'")+'\')">'+a+'</button>').join('')+'<button class="cat" onclick="provoquer(\''+cible+'\')">← Retour aux catégories</button>';};
+$('modalFermer').onclick=()=>$('modal').style.display='none';
+window.envoyerDefi=async anime=>{$('modal').style.display='none';
+if(getRankFromXP(profils[cible]?.xp||0)!==monRang()){alert('🔒 Rang différent : duel impossible.');return;}
+const ilY4h=new Date(Date.now()-4*3600*1000).toISOString();
+const{data:recents}=await supabase.from('duels').select('*').eq('statut','termine').gte('updated_at',ilY4h)
+.or('and(challenger_id.eq.'+moi.id+',opponent_id.eq.'+cible+'),and(challenger_id.eq.'+cible+',opponent_id.eq.'+moi.id+')')
+.order('updated_at',{ascending:false}).limit(1);
+if(recents&&recents.length){const d=recents[0];
+const monScore=d.challenger_id===moi.id?d.score_challenger:d.score_opponent;
+const sonScore=d.challenger_id===moi.id?d.score_opponent:d.score_challenger;
+if(monScore<sonScore){const reste=new Date(d.updated_at).getTime()+4*3600*1000-Date.now();
+alert('💀 Tu as perdu contre '+nom(cible)+'.\nRevanche possible dans '+Math.floor(reste/3600000)+'h'+String(Math.ceil(reste%3600000/60000)).padStart(2,'0')+'.');return;}}
+const{error}=await supabase.from('duels').insert({challenger_id:moi.id,opponent_id:cible,anime});
+if(error){alert('Erreur : '+error.message);return;}
+await supabase.from('notifications').insert({user_id:cible,acteur_id:moi.id,type:'duel',texte:nom(moi.id)+' te provoque en duel ⚔️ sur '+anime+' !',lien:'duel.html',lu:false});
+alert('⚔️ Défi envoyé à '+nom(cible)+' sur '+anime+' !\nSa cloche vient de s\'allumer 🔔');afficherSalon();};
+window.refuser=async id=>{await supabase.from('duels').update({statut:'refuse'}).eq('id',id);afficherSalon();};
+/* 👑 Questions depuis TON tableau admin, sinon ancienne banque */
+async function piocherQuestionsDuel(anime,joueur1,joueur2){
+const melanger=a=>[...a].sort(()=>Math.random()-0.5);
+let choisies=[];
+const{data:duTableau}=await supabase.from('questions')
+.select('*').eq('mode','duel').eq('actif',true)
+.ilike('categorie',anime);
+if(duTableau&&duTableau.length){
+const{data:vues}=await supabase.from('questions_vues')
+.select('question_id').in('user_id',[joueur1,joueur2]);
+const dejaVues=new Set((vues||[]).map(v=>v.question_id));
+const fraiches=melanger(duTableau.filter(q=>!dejaVues.has(q.id)));
+const anciennes=melanger(duTableau.filter(q=>dejaVues.has(q.id)));
+choisies=[...fraiches,...anciennes].slice(0,10);
+if(choisies.length){
+const lignes=[];
+choisies.forEach(q=>{
+lignes.push({user_id:joueur1,question_id:q.id});
+lignes.push({user_id:joueur2,question_id:q.id});
+});
+await supabase.from('questions_vues')
+.upsert(lignes,{onConflict:'user_id,question_id'});
+}}
+const questions=choisies.map(q=>{
+const choix=melanger([q.choix_a,q.choix_b,q.choix_c,q.choix_d]);
+return[q.question,choix,choix.indexOf(q.bonne_reponse)];
+});
+if(questions.length<10){
+const banque=questionsDe(anime)||[];
+questions.push(...melanger([...banque]).slice(0,10-questions.length));
+}
+return melanger(questions).slice(0,10);
+}
+
+/* 💀 XP à 0 = 5h de récupération */
+const cleCooldown=()=>'otaworld_duel_cooldown_'+moi.id;
+function cooldownRestant(){
+const fin=Number(localStorage.getItem(cleCooldown())||0);
+return fin>Date.now()?fin-Date.now():0;
+}
+async function verifierXpZero(){
+const reste=cooldownRestant();
+if(reste>0){
+alert('💀 RÉCUPÉRATION DU SYSTÈME\nTon XP est tombé à 0. Reviens dans environ '+Math.ceil(reste/3600000)+'h.');
+return false;
+}
+const{data:p}=await supabase.from('profiles').select('xp').eq('id',moi.id).single();
+if(p&&p.xp<=0&&!localStorage.getItem(cleCooldown())){
+localStorage.setItem(cleCooldown(),Date.now()+5*60*60*1000);
+alert('💀 RÉCUPÉRATION DU SYSTÈME\nTon XP est à 0. Reviens dans 5h, chasseur.');
+return false;
+}
+return true;
+}
+async function marquerSiXpZero(){
+const{data:p}=await supabase.from('profiles').select('xp').eq('id',moi.id).single();
+if(p&&p.xp<=0&&cooldownRestant()===0){
+localStorage.setItem(cleCooldown(),Date.now()+5*60*60*1000);
+}
+}
+
+/* ⏳ Revanche : 2h après une défaite contre le même chasseur */
+async function verifierRevanche(challengerId,opponentId){
+const{data:derniers}=await supabase.from('duels').select('*')
+.eq('statut','termine')
+.or('and(challenger_id.eq.'+challengerId+',opponent_id.eq.'+opponentId+'),and(challenger_id.eq.'+opponentId+',opponent_id.eq.'+challengerId+')')
+.order('updated_at',{ascending:false}).limit(1);
+const dernier=derniers&&derniers[0];
+if(!dernier)return true;
+const perdant=dernier.score_challenger>dernier.score_opponent?dernier.opponent_id:dernier.challenger_id;
+if(perdant!==challengerId)return true;
+const ecoule=Date.now()-new Date(dernier.updated_at).getTime();
+const attente=2*60*60*1000-ecoule;
+if(attente>0){
+alert('⏳ REVANCHE BLOQUÉE\nCe chasseur t\'a déjà battu. Revanche possible dans environ '+Math.ceil(attente/60000)+' minute(s).');
+return false;
+}
+return true;
+}
+
+window.accepter=async id=>{
+if(!await verifierXpZero())return;
+const{data:d}=await supabase.from('duels').select('*').eq('id',id).single();
+if(!d)return;
+if(!await verifierRevanche(d.challenger_id,d.opponent_id))return;
+const questions=await piocherQuestionsDuel(d.anime,d.challenger_id,d.opponent_id);
+if(questions.length<10){
+alert('Pas assez de questions pour '+d.anime+' ('+questions.length+'/10). Ajoute-en dans ton tableau admin 👑');
+return;
+}
+const{error}=await supabase.from('duels').update({statut:'en_cours',questions,question_actuelle:0,score_challenger:0,score_opponent:0,question_debut:new Date(Date.now()+4000).toISOString(),derniere_reponse:null}).eq('id',id);
+if(error){alert('Erreur : '+error.message);return;}entrer(id);};
+window.entrer=id=>{location.href='duel.html?id='+id;};
+async function boucleArene(id){
+const{data:d}=await supabase.from('duels').select('*').eq('id',id).single();if(!d)return;duelActuel=d;
+const jeSuisChallenger=d.challenger_id===moi.id;
+const autreId=jeSuisChallenger?d.opponent_id:d.challenger_id;
+$('nomMoi').textContent=nom(moi.id);$('nomLui').textContent=nom(autreId);
+$('avaMoi').innerHTML=avaHtml(moi.id);$('avaLui').innerHTML=avaHtml(autreId);
+$('scoreMoi').textContent=jeSuisChallenger?d.score_challenger:d.score_opponent;
+$('scoreLui').textContent=jeSuisChallenger?d.score_opponent:d.score_challenger;
+$('areneAnime').textContent='🎬 '+d.anime+' • Premier à répondre juste marque le point';
+if(d.statut==='termine'){$('compte').style.display='none';$('questionBoite').style.display='none';
+const monScore=jeSuisChallenger?d.score_challenger:d.score_opponent;
+const sonScore=jeSuisChallenger?d.score_opponent:d.score_challenger;
+$('resultat').style.display='block';
+if(monScore>sonScore){$('rTrophee').textContent='🏆';$('rTitre').textContent='VICTOIRE, MY LORD !';
+$('rTexte').innerHTML='Tu bats '+echapper(nom(autreId))+' <b>'+monScore+' - '+sonScore+'</b> sur '+echapper(d.anime)+' ⚔️';}
+else{$('rTrophee').textContent='💀';$('rTitre').textContent='DÉFAITE...';
+$('rTexte').innerHTML=echapper(nom(autreId))+' gagne <b>'+sonScore+' - '+monScore+'</b>.<br>⏳ Revanche contre lui dans 2 heures.';}
+return;}
+if(d.statut!=='en_cours'||!d.questions)return;
+const debut=new Date(d.question_debut).getTime(),maintenant=Date.now();
+const q=d.questions[d.question_actuelle%d.questions.length];
+if(maintenant<debut){$('questionBoite').style.display='none';$('compte').style.display='block';
+const reste=Math.ceil((debut-maintenant)/1000);
+$('compte').textContent=d.question_actuelle===0&&reste>1?reste-1:'⚔️';
+if(d.derniere_reponse&&d.derniere_reponse.question===d.question_actuelle-1){$('compte').style.fontSize='19px';$('compte').textContent=d.derniere_reponse.texte;}
+else $('compte').style.fontSize='64px';return;}
+$('compte').style.display='none';$('questionBoite').style.display='block';
+if(questionAffichee!==d.question_actuelle){questionAffichee=d.question_actuelle;repondu=false;
+$('qNum').textContent=d.question_actuelle>=10?'💀 MORT SUBITE — premier point gagne tout !':'QUESTION '+(d.question_actuelle+1)+'/10';
+$('qTexte').textContent=q[0];$('qMessage').textContent='';
+$('qReponses').innerHTML=q[1].map((r,i)=>'<button class="reponse" onclick="repondre('+i+',this)">'+echapper(r)+'</button>').join('');}
+const ecoule=(maintenant-debut)/1000;
+$('chrono').firstElementChild.style.width=Math.max(0,100-ecoule/15*100)+'%';
+document.querySelectorAll('.reponse').forEach(b=>{if(!repondu)b.disabled=maintenant<bloqueJusqua;});
+if(maintenant<bloqueJusqua&&!repondu)$('qMessage').textContent='🚫 Suspendu encore '+Math.ceil((bloqueJusqua-maintenant)/1000)+'s... lui peut continuer 😈';
+if(ecoule>15&&jeSuisChallenger)avancer(d,null,'⏰ Temps écoulé ! Personne ne marque.');}
+async function avancer(d,gagnantId,texte){const suivante=d.question_actuelle+1;
+const maj={question_actuelle:suivante,question_debut:new Date(Date.now()+3000).toISOString(),derniere_reponse:{question:d.question_actuelle,texte},updated_at:new Date().toISOString()};
+if(gagnantId===d.challenger_id)maj.score_challenger=d.score_challenger+1;
+if(gagnantId===d.opponent_id)maj.score_opponent=d.score_opponent+1;
+const sc=maj.score_challenger??d.score_challenger,so=maj.score_opponent??d.score_opponent;
+if(suivante>=10&&sc!==so)maj.statut='termine';
+await supabase.from('duels').update(maj).eq('id',d.id).eq('question_actuelle',d.question_actuelle);}
+window.repondre=async(index,btn)=>{const d=duelActuel;if(!d||repondu||Date.now()<bloqueJusqua)return;
+const q=d.questions[d.question_actuelle%d.questions.length];
+if(index===q[2]){repondu=true;btn.classList.add('bonne');
+document.querySelectorAll('.reponse').forEach(b=>b.disabled=true);
+$('qMessage').textContent='⚡ BONNE RÉPONSE ! +10 XP';
+changerXp(10,'⚔️ Duel '+d.anime+' : bonne réponse');
+await avancer(d,moi.id,'⚡ '+nom(moi.id)+' a répondu en premier !');}
+else{btn.classList.add('mauvaise');btn.disabled=true;bloqueJusqua=Date.now()+5000;
+$('qMessage').textContent='❌ Mauvaise réponse ! -5 XP, suspendu 5 secondes...';
+await changerXp(-5,'⚔️ Duel '+d.anime+' : mauvaise réponse');
+await marquerSiXpZero();}};
+async function init(){const{data:{user}}=await supabase.auth.getUser();
+if(!user){location.href='login.html';return;}moi=user;await chargerProfils();
+const id=new URLSearchParams(location.search).get('id');
+if(id){$('salon').style.display='none';$('arene').style.display='block';boucleArene(id);setInterval(()=>boucleArene(id),700);}
+else{afficherBilan();
+const reste=cooldownRestant();
+if(reste>0){$('chasseurs').innerHTML='<div class="vide">💀 <b>RÉCUPÉRATION DU SYSTÈME</b><br>Ton XP est tombé à 0.<br>Reviens dans environ '+Math.ceil(reste/3600000)+'h pour provoquer un chasseur.</div>';}
+else{afficherSalon();setInterval(afficherSalon,5000);}}}
+init();
+</script>
+</body>
+</html>

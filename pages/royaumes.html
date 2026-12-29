@@ -1,313 +1,189 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090611">
-
-<title>Les Royaumes | OTADACHI</title>
-
+<title>Les Royaumes | OTAWORLD</title>
+<link rel="prefetch" href="dashboard.html">
 <style>
-*{
- box-sizing:border-box;
- margin:0;
- padding:0;
-}
-body{
- background:#090611;
- color:white;
- font-family:Arial,sans-serif;
- min-height:100vh;
-}
-header{
- background:#100b1c;
- border-bottom:1px solid #39234f;
- padding:15px;
- display:flex;
- align-items:center;
- justify-content:space-between;
-}
-.logo{
- color:#c18aff;
- font-size:19px;
- font-weight:900;
- letter-spacing:2px;
-}
-.back{
- color:#c18aff;
- text-decoration:none;
- font-size:11px;
-}
-.container{
- max-width:750px;
- margin:auto;
- padding:18px 13px 40px;
-}
-.hero{
- text-align:center;
- padding:23px 5px;
-}
-.hero-icon{
- font-size:38px;
-}
-.hero h1{
- color:#c18aff;
- font-size:23px;
- letter-spacing:2px;
- margin:10px 0;
-}
-.hero p{
- color:#9588a5;
- font-size:11px;
- line-height:1.7;
-}
-.kingdom-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;
-}
-.kingdom-card{
- background:#151020;
- border:1px solid #392747;
- border-radius:9px;
- overflow:hidden;
- cursor:pointer;
- transition:.2s;
-}
-.kingdom-card:active{
- transform:scale(.98);
-}
-.kingdom-card:last-child:nth-child(odd){
- grid-column:1/-1;
-}
-.kingdom-image{
- width:100%;
- height:115px;
- display:flex;
- align-items:center;
- justify-content:center;
- font-size:42px;
- background:linear-gradient(135deg,#251638,#100b1c);
-}
-.human{background:linear-gradient(135deg,#59411f,#1c1420)}
-.elf{background:linear-gradient(135deg,#164b36,#101b1b)}
-.demon{background:linear-gradient(135deg,#681d2b,#1b0b16)}
-.half{background:linear-gradient(135deg,#4d3268,#171020)}
-.vampire{background:linear-gradient(135deg,#4b183e,#120b20)}
-.kingdom-info{
- padding:12px;
-}
-.kingdom-info h2{
- font-size:13px;
- letter-spacing:1px;
- color:#d8baff;
-}
-.kingdom-info p{
- color:#9e91ac;
- font-size:10px;
- line-height:1.6;
- margin-top:7px;
-}
-.kingdom-count{
- display:inline-block;
- margin-top:10px;
- font-size:9px;
- color:#ffbd65;
-}
-.details{
- display:none;
- margin-top:18px;
- background:#151020;
- border:1px solid #65428a;
- border-radius:9px;
- padding:15px;
-}
-.details.active{
- display:block;
-}
-.details h2{
- color:#d8baff;
- font-size:17px;
- margin-bottom:10px;
-}
-.details p{
- color:#b8a9c6;
- font-size:12px;
- line-height:1.8;
-}
-.details button{
- margin-top:15px;
- padding:10px 14px;
- background:#7135d6;
- color:white;
- border:0;
- border-radius:6px;
- font-size:11px;
-}
-.section-title{
- color:#c18aff;
- font-size:12px;
- letter-spacing:1px;
- margin:25px 0 12px;
-}
-.loading,.empty{
- background:#151020;
- border-radius:8px;
- padding:20px;
- text-align:center;
- color:#a99ab9;
- font-size:12px;
-}
-.player{
- display:flex;
- align-items:center;
- gap:10px;
- background:#120d1d;
- border:1px solid #30213f;
- padding:11px;
- border-radius:7px;
- margin-bottom:8px;
-}
-.position{
- color:#a99ab9;
- font-size:11px;
- width:25px;
-}
-.avatar{
- width:35px;
- height:35px;
- background:#30203f;
- border-radius:50%;
- display:flex;
- align-items:center;
- justify-content:center;
- color:#d8baff;
- font-weight:bold;
-}
-.player-info{
- flex:1;
- min-width:0;
-}
-.player-info strong{
- display:block;
- font-size:12px;
- overflow:hidden;
- text-overflow:ellipsis;
- white-space:nowrap;
-}
-.player-info small{
- color:#9587a5;
- font-size:10px;
- display:block;
- margin-top:4px;
-}
-.xp{
- color:#c18aff;
- font-size:11px;
- white-space:nowrap;
-}
-footer{
- text-align:center;
- color:#62566f;
- font-size:10px;
- padding:25px 10px;
-}
-@media(max-width:350px){
- .kingdom-grid{grid-template-columns:1fr}
- .kingdom-card:last-child:nth-child(odd){grid-column:auto}
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090611;color:white;font-family:Arial,sans-serif;min-height:100vh}
+header{background:#100b1c;border-bottom:1px solid #39234f;padding:15px;display:flex;align-items:center;justify-content:space-between}
+.logo{color:#c18aff;font-size:19px;font-weight:900;letter-spacing:2px}
+.back{color:#c18aff;text-decoration:none;font-size:11px}
+.container{max-width:750px;margin:auto;padding:18px 13px 40px}
+.hero{text-align:center;padding:23px 5px}
+.hero-icon{font-size:38px}
+.hero h1{color:#c18aff;font-size:23px;letter-spacing:2px;margin:10px 0}
+.hero p{color:#9588a5;font-size:11px;line-height:1.7}
+.kingdom-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kingdom-card{background:#151020;border:1px solid #392747;border-radius:9px;overflow:hidden;cursor:pointer;transition:.2s}
+.kingdom-card:active{transform:scale(.98)}
+.kingdom-card:last-child:nth-child(odd){grid-column:1/-1}
+.kingdom-image{width:100%;height:115px;object-fit:cover;display:block;background:#1d1430}
+.kingdom-info{padding:12px}
+.kingdom-info h2{font-size:13px;letter-spacing:1px;color:#d8baff}
+.kingdom-info p{color:#9e91ac;font-size:10px;line-height:1.6;margin-top:7px}
+.kingdom-count{display:inline-block;margin-top:10px;font-size:9px;color:#ffbd65}
+.details{display:none;margin-top:18px;background:#151020;border:1px solid #65428a;border-radius:9px;padding:15px}
+.details.active{display:block}
+.details h2{color:#d8baff;font-size:17px;margin-bottom:10px}
+.details p{color:#b8a9c6;font-size:12px;line-height:1.8}
+.details button{margin-top:15px;padding:10px 14px;background:#7135d6;color:white;border:0;border-radius:6px;font-size:11px}
+.section-title{color:#c18aff;font-size:12px;letter-spacing:1px;margin:25px 0 12px}
+.loading,.empty{background:#151020;border-radius:8px;padding:20px;text-align:center;color:#a99ab9;font-size:12px}
+.player{display:flex;align-items:center;gap:10px;background:#120d1d;border:1px solid #30213f;padding:11px;border-radius:7px;margin-bottom:8px}
+.position{color:#a99ab9;font-size:11px;width:25px}
+.avatar{width:35px;height:35px;background:#30203f;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#d8baff;font-weight:bold;overflow:hidden;flex-shrink:0}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.player-info{flex:1;min-width:0}
+.player-info strong{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player-info small{color:#9587a5;font-size:10px;display:block;margin-top:4px}
+.xp{color:#c18aff;font-size:11px;white-space:nowrap}
+footer{text-align:center;color:#62566f;font-size:10px;padding:25px 10px}
+@media(max-width:350px){.kingdom-grid{grid-template-columns:1fr}.kingdom-card:last-child:nth-child(odd){grid-column:auto}}
 </style>
+<link rel="stylesheet" href="../pro.css">
 </head>
-
 <body>
-
-<header>
- <div class="logo">⚔ OTADACHI</div>
- <a href="dashboard.html" class="back">← RETOUR</a>
-</header>
-
+<header><div class="logo">⚔ OTAWORLD</div><a href="dashboard.html" class="back">← RETOUR</a></header>
 <main class="container">
-
- <section class="hero">
-  <div class="hero-icon">🏰</div>
-  <h1>LES CINQ ROYAUMES</h1>
-  <p>
-   CINQ RACES. CINQ DESTINS.<br>
-   UN SEUL MONDE DE CHASSEURS.
-  </p>
+ <section class="hero"><div class="hero-icon">🏰</div><h1>LES HUIT ROYAUMES</h1><p>HUIT RACES. HUIT DESTINS.<br>UN SEUL MONDE DE CHASSEURS.</p></section>
+ <section class="kingdom-grid">
+  <article class="kingdom-card" data-race="humain"><img class="kingdom-image" src="../assets/races/humain.jpg" alt="" decoding="async"><div class="kingdom-info"><h2>HUMAIN</h2><p>Le royaume de la volonté, de la stratégie et de l'adaptation.</p><span class="kingdom-count">...</span></div></article>
+  <article class="kingdom-card" data-race="elfe"><img class="kingdom-image" src="../assets/races/elfe.jpg" alt="" decoding="async"><div class="kingdom-info"><h2>ELFE</h2><p>Un peuple ancien lié à la nature et à la magie.</p><span class="kingdom-count">...</span></div></article>
+  <article class="kingdom-card" data-race="demon"><img class="kingdom-image" src="../assets/races/demon.jpg" alt="" loading="lazy" decoding="async"><div class="kingdom-info"><h2>DÉMON</h2><p>Un royaume redoutable guidé par la puissance et l'ambition.</p><span class="kingdom-count">...</span></div></article>
+  <article class="kingdom-card" data-race="vampire"><img class="kingdom-image" src="../assets/races/vampire.jpg" alt="" loading="lazy" decoding="async"><div class="kingdom-info"><h2>VAMPIRE</h2><p>Un peuple mystérieux, immortel et maître des ombres.</p><span class="kingdom-count">...</span></div></article>
+  <article class="kingdom-card" data-race="ange"><img class="kingdom-image" src="../assets/races/ange.jpg" alt="" loading="lazy" decoding="async"><div class="kingdom-info"><h2>ANGE</h2><p>Un peuple de lumière, gardien de la justice et de la guérison.</p><span class="kingdom-count">...</span></div></article>
+  <article class="kingdom-card" data-race="esprit"><img class="kingdom-image" src="../assets/races/esprit.jpg" alt="" loading="lazy" decoding="async"><div class="kingdom-info"><h2>ESPRIT</h2><p>Des âmes anciennes qui traversent les mondes sans être vues.</p><span class="kingdom-count">...</span></div></article>
+  <article class="kingdom-card" data-race="dragon"><img class="kingdom-image" src="../assets/races/dragon.jpg" alt="" loading="lazy" decoding="async"><div class="kingdom-info"><h2>DRAGON</h2><p>Les héritiers des dragons anciens, force brute et fierté.</p><span class="kingdom-count">...</span></div></article>
+  <article class="kingdom-card" data-race="cyborg"><img class="kingdom-image" src="../assets/races/cyborg.jpg" alt="" loading="lazy" decoding="async"><div class="kingdom-info"><h2>CYBORG</h2><p>Mi-humain, mi-machine. La logique absolue.</p><span class="kingdom-count">...</span></div></article>
  </section>
-
- <section id="kingdomGrid" class="kingdom-grid">
-
-  <article class="kingdom-card" data-race="HUMAIN">
-   <div class="kingdom-image human">⚔️</div>
-   <div class="kingdom-info">
-    <h2>HUMAIN</h2>
-    <p>Le royaume de la volonté, de la stratégie et de l'adaptation.</p>
-    <span class="kingdom-count">ROYAUME HUMAIN</span>
-   </div>
-  </article>
-
-  <article class="kingdom-card" data-race="ELFE">
-   <div class="kingdom-image elf">🏹</div>
-   <div class="kingdom-info">
-    <h2>ELFE</h2>
-    <p>Un peuple ancien lié à la nature et à la magie.</p>
-    <span class="kingdom-count">ROYAUME DES ELFES</span>
-   </div>
-  </article>
-
-  <article class="kingdom-card" data-race="DÉMON">
-   <div class="kingdom-image demon">🔥</div>
-   <div class="kingdom-info">
-    <h2>DÉMON</h2>
-    <p>Un royaume redoutable guidé par la puissance et l'ambition.</p>
-    <span class="kingdom-count">ROYAUME DÉMONIAQUE</span>
-   </div>
-  </article>
-
-  <article class="kingdom-card" data-race="SEMI-HUMAIN">
-   <div class="kingdom-image half">🐺</div>
-   <div class="kingdom-info">
-    <h2>SEMI-HUMAIN</h2>
-    <p>Des êtres aux capacités extraordinaires et aux instincts puissants.</p>
-    <span class="kingdom-count">ROYAUME HYBRIDE</span>
-   </div>
-  </article>
-
-  <article class="kingdom-card" data-race="VAMPIRE">
-   <div class="kingdom-image vampire">🩸</div>
-   <div class="kingdom-info">
-    <h2>VAMPIRE</h2>
-    <p>Un peuple mystérieux, immortel et maître des ombres.</p>
-    <span class="kingdom-count">ROYAUME DES VAMPIRES</span>
-   </div>
-  </article>
-
- </section>
-
  <section id="kingdomDetails" class="details">
   <h2 id="kingdomName"></h2>
   <p id="kingdomDescription"></p>
   <p id="kingdomMembers" style="margin-top:10px;color:#ffbd65"></p>
-
   <h3 class="section-title">⚔ MEILLEURS CHASSEURS</h3>
-
-  <div id="kingdomRanking">
-   <div class="loading">Sélectionne un royaume.</div>
-  </div>
-
+  <div id="kingdomRanking"><div class="loading">Sélectionne un royaume.</div></div>
   <button id="closeDetails">FERMER</button>
  </section>
-
+ <p id="debug" style="text-align:center;color:#ff8b8b;font-size:12px;padding:20px"></p>
 </main>
+<footer>OTAWORLD — LE SYSTÈME NE DORT JAMAIS.</footer>
+<script type="module">
+import { supabase } from '../supabase.js';
+import { getRankFromXP, getLevelFromXP } from '../js/config.js';
+const $ = id => document.getElementById(id);
+let chasseurs = [];        /* tous les chasseurs, chargés UNE seule fois */
+let avatars = {};          /* id -> photo, rempli en arrière-plan */
+let chargement = null;     /* promesse du chargement unique */
+const KINGDOMS={
+ 'humain':{name:'⚔ ROYAUME HUMAIN',description:'Le royaume de la volonté, de la stratégie et de l’adaptation.'},
+ 'elfe':{name:'🏹 ROYAUME DES ELFES',description:'Un peuple ancien lié à la nature, à la sagesse et à la magie.'},
+ 'demon':{name:'🔥 ROYAUME DÉMONIAQUE',description:'Un royaume redoutable guidé par la puissance et l’ambition.'},
+ 'vampire':{name:'🩸 ROYAUME DES VAMPIRES',description:'Un peuple mystérieux, maître des ombres.'},
+ 'ange':{name:'😇 ROYAUME DES ANGES',description:'Un peuple de lumière, gardien de la justice.'},
+ 'esprit':{name:'👻 ROYAUME DES ESPRITS',description:'Des âmes anciennes qui traversent les mondes.'},
+ 'dragon':{name:'🐉 ROYAUME DES DRAGONS',description:'Héritiers des dragons anciens, force et fierté.'},
+ 'cyborg':{name:'🤖 ROYAUME DES MACHINES',description:'Mi-humain, mi-machine. La logique absolue.'}
+};
+function escapeHTML(v){ return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c])); }
+function getName(p){ return p.username||'Chasseur inconnu'; }
+function normalizeRace(r){ return String(r||'').toLowerCase().trim().replace('é','e'); }
 
-<footer>
- OTADACHI — LE SYSTÈME NE DORT JAMAIS.
-</footer>
+function afficherCompteurs(){
+  const counts={}; Object.keys(KINGDOMS).forEach(r=>counts[r]=0);
+  chasseurs.forEach(p=>{ const r=normalizeRace(p.race); if(r in counts) counts[r]++; });
+  document.querySelectorAll('.kingdom-card').forEach(card=>{
+    const r=normalizeRace(card.dataset.race);
+    const label=card.querySelector('.kingdom-count');
+    if(label) label.textContent=`${counts[r]||0} MEMBRE(S)`;
+  });
+  return counts;
+}
 
-<script type="module" src="../js/royaumes.js"></script>
+/* Un seul chargement léger pour les 8 royaumes : pas d'avatars */
+function chargerChasseurs(){
+  if(chargement) return chargement;
+  chargement = (async () => {
+    const {data,error}=await supabase.from('profiles')
+      .select('id,username,xp,race')
+      .order('xp',{ascending:false}).limit(200);
+    if(error) throw error;
+    chasseurs = data || [];
+    const counts = afficherCompteurs();
+    if(chasseurs.length===0) $('debug').textContent='0 profil lu → RLS bloque. RUN la policy lecture publique.';
+    else if(Object.values(counts).every(v=>v===0)) $('debug').textContent='Profils lus : '+chasseurs.length+' mais race vide → fais ton Éveil';
+    else $('debug').textContent='';
+    try { localStorage.setItem('otaworld_royaumes', JSON.stringify(chasseurs)); } catch(e){}
+    return chasseurs;
+  })();
+  return chargement;
+}
 
+/* Photos des meilleurs seulement, après l'affichage */
+async function chargerAvatars(players){
+  const manquants = players.map(p=>p.id).filter(id=>id && !avatars[id]);
+  if(!manquants.length) return;
+  const {data}=await supabase.from('profiles')
+    .select('id,avatar_url').in('id', manquants);
+  (data||[]).forEach(p=>{
+    if(!p.avatar_url) return;
+    avatars[p.id]=p.avatar_url;
+    document.querySelectorAll(`.avatar[data-uid="${p.id}"]`).forEach(el=>{
+      el.innerHTML=`<img src="${p.avatar_url}" alt="" loading="lazy">`;
+    });
+  });
+}
+
+async function loadKingdom(race){
+  race=normalizeRace(race);
+  const details=$('kingdomDetails'), ranking=$('kingdomRanking');
+  details.classList.add('active');
+  $('kingdomName').textContent=KINGDOMS[race].name;
+  $('kingdomDescription').textContent=KINGDOMS[race].description;
+  details.scrollIntoView({behavior:'smooth',block:'start'});
+
+  if(!chasseurs.length){
+    $('kingdomMembers').textContent='Recherche des membres...';
+    ranking.innerHTML=`<div class="loading">Connexion au royaume...</div>`;
+    try { await chargerChasseurs(); }
+    catch(e){ ranking.innerHTML=`<div class="empty">Erreur : ${escapeHTML(e.message)}</div>`; return; }
+  }
+
+  /* BOUM : trié depuis la mémoire, zéro réseau */
+  const players=chasseurs.filter(p=>normalizeRace(p.race)===race);
+  $('kingdomMembers').textContent=`${players.length} chasseur(s) affiché(s) dans ce royaume`;
+  if(!players.length){
+    ranking.innerHTML=`<div class="empty">Aucun chasseur dans ce royaume.</div>`;
+    return;
+  }
+  ranking.innerHTML=players.map((player,index)=>{
+    const xp=Number(player.xp||0), name=getName(player);
+    const rank=getRankFromXP(xp);
+    const photo=avatars[player.id];
+    const av=photo?`<img src="${photo}" alt="" loading="lazy">`:escapeHTML(name.charAt(0).toUpperCase());
+    return `<article class="player"><div class="position">#${index+1}</div><div class="avatar" data-uid="${player.id}">${av}</div><div class="player-info"><strong>${escapeHTML(name)}</strong><small>Niveau ${getLevelFromXP(xp)} · Rang ${rank.name}</small></div><div class="xp">${xp} XP</div></article>`;
+  }).join('');
+  chargerAvatars(players.slice(0,15));
+}
+
+document.querySelectorAll('.kingdom-card').forEach(card=>card.addEventListener('click',()=>loadKingdom(card.dataset.race)));
+$('closeDetails').addEventListener('click',()=>$('kingdomDetails').classList.remove('active'));
+
+/* 1. BOUM : compteurs de la mémoire */
+try {
+  const classement=JSON.parse(localStorage.getItem('otaworld_classement')||'[]');
+  classement.forEach(p=>{ if(p.avatar_url) avatars[p.id]=p.avatar_url; });
+  const cache=JSON.parse(localStorage.getItem('otaworld_royaumes')||'[]');
+  if(cache.length){ chasseurs=cache; afficherCompteurs(); }
+} catch(e){}
+
+/* 2. Mise à jour en arrière-plan */
+chargerChasseurs().catch(e=>{ $('debug').textContent='Erreur Supabase : '+e.message; });
+</script>
 </body>
 </html>
+
+Teste My Lord : clique sur Dragon, puis sur Démon, puis sur Ange. À partir du premier, ça doit être boum à chaque fois 🏰

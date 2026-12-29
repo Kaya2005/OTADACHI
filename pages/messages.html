@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080611">
+<title>Messages — OTAWORLD</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="prefetch" href="fil.html">
+<link rel="prefetch" href="dashboard.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080611;color:#f5efff;font-family:Arial,sans-serif;min-height:100vh;padding-bottom:70px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 4%;border-bottom:1px solid #352249;background:#100a1c;position:sticky;top:0;z-index:5}
+.logo{color:#bd83ff;font-weight:bold;font-size:19px;text-decoration:none}
+.retour{background:#26152f;color:#d3a5ff;border:1px solid #64354e;padding:9px 13px;border-radius:5px;font-size:11px;text-decoration:none}
+main{max-width:600px;margin:auto}
+h1{font-size:20px;padding:18px 16px 4px;margin:0}
+.section-title{color:#ff9c4b;font-size:12px;letter-spacing:2px;padding:20px 16px 8px;margin:0}
+.recherche{padding:12px 16px 0}
+.recherche input{width:100%;background:#0b0814;border:1px solid #392750;color:#f5efff;border-radius:20px;padding:12px 16px;font-size:14px;font-family:Arial,sans-serif}
+.ligne{display:flex;align-items:center;gap:12px;padding:12px 16px;text-decoration:none;color:#f5efff;border-bottom:1px solid #1d1430}
+.ligne:active{background:#171025}
+.avatar{width:50px;height:50px;flex-shrink:0;border-radius:50%;background:#25143c;border:2px solid #a45dff;display:grid;place-items:center;font-size:22px;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.pseudo{font-weight:bold;font-size:15px}
+.badge{color:#1da1f2;font-size:14px}
+.dernier{color:#a99db9;font-size:13px;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:65vw}
+.dernier.nonlu{color:#fff;font-weight:bold}
+.heure{margin-left:auto;color:#a99db9;font-size:11px;flex-shrink:0;text-align:right}
+.pastille{display:inline-block;background:#ff4d6d;color:#fff;font-size:11px;font-weight:bold;min-width:20px;height:20px;line-height:20px;border-radius:10px;text-align:center;padding:0 5px;margin-top:4px}
+.vide{text-align:center;color:#a99db9;padding:26px 15px;font-size:13px;line-height:1.7}
+#status{text-align:center;color:#a99db9;font-size:12px;padding:16px}
+
+/* 💬 DISCUSSION */
+#vueChat{display:none;flex-direction:column;height:calc(100vh - 130px)}
+#messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px}
+.bulle{max-width:75%;padding:10px 14px;border-radius:18px;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.bulle.moi{align-self:flex-end;background:linear-gradient(110deg,#7135d6,#a45dff);color:#fff;border-bottom-right-radius:5px}
+.bulle.lui{align-self:flex-start;background:#1d1430;border:1px solid #392750;border-bottom-left-radius:5px}
+.bulle small{display:block;font-size:10px;opacity:.65;margin-top:4px;text-align:right}
+#formEnvoi{display:flex;gap:8px;padding:12px;border-top:1px solid #352249;background:#100a1c}
+#formEnvoi input{flex:1;background:#0b0814;border:1px solid #392750;color:#f5efff;border-radius:20px;padding:12px 16px;font-size:14px;font-family:Arial,sans-serif}
+#formEnvoi button{background:linear-gradient(110deg,#7135d6,#a45dff);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:19px;cursor:pointer;flex-shrink:0}
+
+/* 🏠 BARRE DU BAS */
+.nav-bas{position:fixed;bottom:0;left:0;right:0;background:#100a1c;border-top:1px solid #352249;display:flex;z-index:10}
+.nav-bas a{flex:1;text-align:center;padding:9px 0 7px;color:#a99db9;text-decoration:none;font-size:10px}
+.nav-bas a span{display:block;font-size:21px;margin-bottom:2px}
+.nav-bas a.actif{color:#bd83ff}
+.nav-bas a.plus span{background:linear-gradient(110deg,#7135d6,#a45dff);color:#fff;width:42px;height:42px;line-height:42px;border-radius:50%;margin:-18px auto 2px;font-size:24px;box-shadow:0 4px 14px #7135d688}
+</style>
+<link rel="stylesheet" href="../pro.css">
+</head>
+<body>
+<header>
+<a href="../index.html" class="logo">⚔ OTAWORLD</a>
+<a href="fil.html" class="retour" id="btnRetour">← FIL</a>
+</header>
+<main>
+
+<div id="vueListe">
+  <h1>💬 Messages</h1>
+  <div class="recherche">
+    <input id="recherche" placeholder="🔍 Rechercher un chasseur...">
+  </div>
+  <div id="resultats"></div>
+  <h2 class="section-title">📩 CONVERSATIONS</h2>
+  <div id="conversations"></div>
+  <h2 class="section-title">👥 MES ABONNEMENTS</h2>
+  <div id="abonnements"></div>
+  <h2 class="section-title">👥 MES ABONNÉS</h2>
+  <div id="abonnes"></div>
+  <div id="status"></div>
+</div>
+
+<div id="vueChat">
+  <div class="ligne" id="chatHead"></div>
+  <div id="messages"></div>
+  <form id="formEnvoi">
+    <input id="texteMessage" placeholder="Écris ton message..." autocomplete="off">
+    <button type="submit">➤</button>
+  </form>
+</div>
+
+</main>
+
+<nav class="nav-bas">
+<a href="dashboard.html"><span>🏠</span>Accueil</a>
+<a href="fil.html"><span>📱</span>Fil</a>
+<a href="fil.html" class="plus"><span>＋</span>Publier</a>
+<a href="messages.html" class="actif"><span>💬</span>Messages</a>
+<a href="profil-social.html"><span>👤</span>Profil</a>
+</nav>
+
+<script type="module">
+import { supabase, isSupabaseConfigured } from '../supabase.js';
+const $ = id => document.getElementById(id);
+let moi = null;
+let autreId = new URLSearchParams(window.location.search).get('id');
+let profils = {};
+let chatMsgs = [], dernierTemps = null;
+const COLS = 'id,expediteur_id,destinataire_id,contenu,lu,created_at';
+
+function echapper(t){
+  return String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function badge(p){ return p && p.verified ? ' <span class="badge">✔️</span>' : ''; }
+function avatarHTML(p){
+  return p && p.avatar_url
+    ? '<img src="' + echapper(p.avatar_url) + '" alt="" loading="lazy">' : '⚔';
+}
+function heure(date){
+  const d = new Date(date), auj = new Date();
+  if(d.toDateString() === auj.toDateString())
+    return d.toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' });
+  return d.toLocaleDateString('fr-FR', { day:'2-digit', month:'2-digit' });
+}
+function ligneChasseur(p, sousTexte, extra){
+  return '<a class="ligne" href="messages.html?id=' + p.id + '">' +
+    '<div class="avatar">' + avatarHTML(p) + '</div>' +
+    '<div><div class="pseudo">' + echapper(p.username || 'Chasseur') + badge(p) + '</div>' +
+    '<div class="dernier' + (extra && extra.nonlu ? ' nonlu' : '') + '">' +
+    echapper(sousTexte || '') + '</div></div>' +
+    (extra && extra.heure
+      ? '<div class="heure">' + extra.heure +
+        (extra.nbNonLus ? '<br><span class="pastille">' + extra.nbNonLus + '</span>' : '') +
+        '</div>' : '') +
+    '</a>';
+}
+
+async function chargerProfils(ids){
+  const manquants = [...new Set(ids)].filter(id => id && !profils[id]);
+  if(!manquants.length) return;
+  const { data } = await supabase.from('profiles')
+    .select('id, username, avatar_url, verified, race').in('id', manquants);
+  (data || []).forEach(p => profils[p.id] = p);
+}
+
+/* ---------- Liste des conversations ---------- */
+function afficherListe(convs, abonnements, abonnes){
+  const listeConvs = Object.entries(convs);
+  $('conversations').innerHTML = listeConvs.length
+    ? listeConvs.map(([id, c]) => {
+        const p = profils[id] || { id };
+        const prefixe = c.dernier.expediteur_id === moi.id ? 'Toi : ' : '';
+        return ligneChasseur(p, prefixe + c.dernier.contenu, {
+          heure: heure(c.dernier.created_at),
+          nbNonLus: c.nbNonLus, nonlu: c.nbNonLus > 0
+        });
+      }).join('')
+    : '<div class="vide">📩 Aucune conversation.<br>Choisis un chasseur ci-dessous pour discuter.</div>';
+
+  $('abonnements').innerHTML = abonnements.length
+    ? abonnements.map(id => {
+        const p = profils[id] || { id };
+        return ligneChasseur(p, p.race || 'Chasseur');
+      }).join('')
+    : '<div class="vide">Tu ne suis encore personne.<br>Va dans le Fil et appuie sur "Suivre".</div>';
+
+  $('abonnes').innerHTML = abonnes.length
+    ? abonnes.map(id => {
+        const p = profils[id] || { id };
+        return ligneChasseur(p, p.race || 'Chasseur');
+      }).join('')
+    : '<div class="vide">Personne ne te suit encore, chasseur.</div>';
+
+  $('status').textContent = '';
+}
+
+async function chargerListe(){
+  const [{ data: msgs }, { data: abonnements }, { data: abonnes }] =
+    await Promise.all([
+      supabase.from('messages_prives').select(COLS)
+        .or('expediteur_id.eq.' + moi.id + ',destinataire_id.eq.' + moi.id)
+        .order('created_at', { ascending:false }).limit(100),
+      supabase.from('abonnements').select('suivi_id').eq('abonne_id', moi.id),
+      supabase.from('abonnements').select('abonne_id').eq('suivi_id', moi.id)
+    ]);
+
+  const convs = {};
+  (msgs || []).forEach(m => {
+    const autre = m.expediteur_id === moi.id ? m.destinataire_id : m.expediteur_id;
+    if(!convs[autre]) convs[autre] = { dernier:m, nbNonLus:0 };
+    if(m.destinataire_id === moi.id && !m.lu) convs[autre].nbNonLus++;
+  });
+  const idsAbonnements = (abonnements || []).map(a => a.suivi_id);
+  const idsAbonnes = (abonnes || []).map(a => a.abonne_id);
+
+  await chargerProfils([...Object.keys(convs), ...idsAbonnements, ...idsAbonnes]);
+  afficherListe(convs, idsAbonnements, idsAbonnes);
+
+  try {
+    const profilsLegers = {};
+    Object.values(profils).forEach(p => profilsLegers[p.id] = { ...p, avatar_url:null });
+    localStorage.setItem('otaworld_messages_liste', JSON.stringify(
+      { convs, abonnements:idsAbonnements, abonnes:idsAbonnes, profils:profilsLegers }));
+  } catch(e){}
+}
+
+let rechercheTimer = null;
+$('recherche').addEventListener('input', () => {
+  clearTimeout(rechercheTimer);
+  rechercheTimer = setTimeout(async () => {
+    const q = $('recherche').value.trim();
+    if(q.length < 2){ $('resultats').innerHTML = ''; return; }
+    const { data } = await supabase.from('profiles')
+      .select('id, username, avatar_url, verified, race')
+      .ilike('username', '%' + q + '%').neq('id', moi.id).limit(10);
+    (data || []).forEach(p => profils[p.id] = p);
+    $('resultats').innerHTML = (data || []).length
+      ? '<h2 class="section-title">🔍 RÉSULTATS</h2>' +
+        data.map(p => ligneChasseur(p, p.race || 'Chasseur')).join('')
+      : '<div class="vide">Aucun chasseur trouvé.</div>';
+  }, 300);
+});
+
+/* ---------- Discussion privée ---------- */
+function bulleHTML(m){
+  return '<div class="bulle ' + (m.expediteur_id === moi.id ? 'moi' : 'lui') +
+    '" id="mp-' + m.id + '">' + echapper(m.contenu) +
+    '<small>' + heure(m.created_at) +
+    (m.expediteur_id === moi.id ? (m.lu ? ' ✔✔' : ' ✔') : '') +
+    '</small></div>';
+}
+function afficherChat(){
+  $('messages').innerHTML = chatMsgs.length
+    ? chatMsgs.map(bulleHTML).join('')
+    : '<div class="vide">⚔️ Début de la discussion.<br>Envoie le premier message, chasseur.</div>';
+  $('messages').scrollTop = $('messages').scrollHeight;
+}
+function sauverChat(){
+  try {
+    localStorage.setItem('otaworld_chat_' + autreId,
+      JSON.stringify(chatMsgs.slice(-50)));
+  } catch(e){}
+}
+function ajouterMsg(m){
+  if(!m || document.getElementById('mp-' + m.id)) return;
+  const concerne = (m.expediteur_id === moi.id && m.destinataire_id === autreId) ||
+                   (m.expediteur_id === autreId && m.destinataire_id === moi.id);
+  if(!concerne) return;
+  if(!chatMsgs.length) $('messages').innerHTML = '';
+  const zone = $('messages');
+  const enBas = zone.scrollHeight - zone.scrollTop - zone.clientHeight < 120;
+  zone.insertAdjacentHTML('beforeend', bulleHTML(m));
+  chatMsgs.push(m);
+  if(!dernierTemps || m.created_at > dernierTemps) dernierTemps = m.created_at;
+  sauverChat();
+  if(enBas || m.expediteur_id === moi.id) zone.scrollTop = zone.scrollHeight;
+  if(m.expediteur_id === autreId && !m.lu) marquerLus();
+}
+function marquerLus(){
+  supabase.from('messages_prives').update({ lu:true })
+    .eq('expediteur_id', autreId).eq('destinataire_id', moi.id).eq('lu', false)
+    .then(() => {});
+}
+function afficherTeteChat(){
+  const p = profils[autreId] || {};
+  $('chatHead').innerHTML =
+    '<a class="lien" href="profil-social.html?id=' + autreId +
+    '" style="display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none">' +
+    '<div class="avatar">' + avatarHTML(p) + '</div>' +
+    '<div><div class="pseudo">' + echapper(p.username || 'Chasseur') + badge(p) + '</div>' +
+    '<div class="dernier">' + echapper(p.race || 'Chasseur') + '</div></div></a>';
+}
+
+async function chargerChat(){
+  const [_, msgsRes] = await Promise.all([
+    chargerProfils([autreId]),
+    supabase.from('messages_prives').select(COLS)
+      .or('and(expediteur_id.eq.' + moi.id + ',destinataire_id.eq.' + autreId + '),' +
+          'and(expediteur_id.eq.' + autreId + ',destinataire_id.eq.' + moi.id + ')')
+      .order('created_at', { ascending:false }).limit(50)
+  ]);
+  afficherTeteChat();
+  chatMsgs = (msgsRes.data || []).slice().reverse();
+  dernierTemps = chatMsgs.length ? chatMsgs[chatMsgs.length - 1].created_at : null;
+  afficherChat();
+  sauverChat();
+  marquerLus();
+
+  /* Temps réel : les messages arrivent un par un */
+  supabase.channel('otaworld-prive-' + autreId)
+    .on('postgres_changes',
+      { event:'INSERT', schema:'public', table:'messages_prives' },
+      payload => ajouterMsg(payload.new))
+    .on('postgres_changes',
+      { event:'UPDATE', schema:'public', table:'messages_prives' },
+      payload => {
+        const m = payload.new;
+        const i = chatMsgs.findIndex(x => x.id === m.id);
+        if(i > -1){
+          chatMsgs[i] = m;
+          const el = document.getElementById('mp-' + m.id);
+          if(el) el.outerHTML = bulleHTML(m);
+          sauverChat();
+        }
+      })
+    .subscribe();
+
+  /* Filet de sécurité léger : que les nouveaux, toutes les 15s */
+  setInterval(async () => {
+    if(!dernierTemps) return;
+    const { data } = await supabase.from('messages_prives').select(COLS)
+      .or('and(expediteur_id.eq.' + moi.id + ',destinataire_id.eq.' + autreId + '),' +
+          'and(expediteur_id.eq.' + autreId + ',destinataire_id.eq.' + moi.id + ')')
+      .gt('created_at', dernierTemps)
+      .order('created_at', { ascending:true }).limit(50);
+    (data || []).forEach(ajouterMsg);
+  }, 15000);
+}
+
+$('formEnvoi').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const texte = $('texteMessage').value.trim();
+  if(!texte) return;
+  $('texteMessage').value = '';
+  const { data, error } = await supabase.from('messages_prives').insert({
+    expediteur_id: moi.id, destinataire_id: autreId, contenu: texte
+  }).select(COLS).single();
+  if(error){
+    alert('Erreur : ' + error.message);
+    $('texteMessage').value = texte;
+    return;
+  }
+  ajouterMsg(data);
+});
+
+/* ---------- Démarrage ---------- */
+async function demarrer(){
+  if(!isSupabaseConfigured || !supabase){
+    $('status').textContent = 'Supabase n’est pas configuré.'; return;
+  }
+  /* 1. BOUM : mémoire du téléphone */
+  try {
+    const cacheProfil = JSON.parse(localStorage.getItem('otaworld_profile') || 'null');
+    if(cacheProfil) moi = { id:cacheProfil.id };
+    const classement = JSON.parse(localStorage.getItem('otaworld_classement') || '[]');
+    classement.forEach(p => { if(p.avatar_url) profils[p.id] = p; });
+    if(moi && autreId && autreId !== moi.id){
+      $('vueListe').style.display = 'none';
+      $('vueChat').style.display = 'flex';
+      $('btnRetour').href = 'messages.html';
+      $('btnRetour').textContent = '← MESSAGES';
+      afficherTeteChat();
+      const cacheChat = JSON.parse(localStorage.getItem('otaworld_chat_' + autreId) || '[]');
+      if(cacheChat.length){
+        chatMsgs = cacheChat;
+        dernierTemps = cacheChat[cacheChat.length - 1].created_at;
+        afficherChat();
+      }
+    } else if(moi) {
+      const cache = JSON.parse(localStorage.getItem('otaworld_messages_liste') || 'null');
+      if(cache){
+        Object.assign(profils, cache.profils || {});
+        afficherListe(cache.convs || {}, cache.abonnements || [], cache.abonnes || []);
+      }
+    }
+  } catch(e){}
+
+  /* 2. Session locale + mise à jour en arrière-plan */
+  const { data:{ session } } = await supabase.auth.getSession();
+  if(!session?.user){ window.location.href = 'login.html'; return; }
+  moi = session.user;
+  if(autreId && autreId !== moi.id){
+    $('vueListe').style.display = 'none';
+    $('vueChat').style.display = 'flex';
+    $('btnRetour').href = 'messages.html';
+    $('btnRetour').textContent = '← MESSAGES';
+    chargerChat();
+  } else {
+    chargerListe();
+  }
+}
+demarrer();
+</script>
+</body>
+</html>

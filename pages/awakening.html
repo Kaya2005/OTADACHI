@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Éveil — OTAWORLD</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0612;color:#fff;font-family:Arial,sans-serif;padding:16px}
+header{display:flex;gap:12px;align-items:center;margin-bottom:20px}
+header a{color:#c18aff;font-size:26px;text-decoration:none}
+header b{font-size:16px}
+h1{font-size:22px;text-align:center;margin-bottom:6px}
+.sub{color:#9588a5;text-align:center;font-size:13px;margin-bottom:20px;line-height:1.5}
+.hidden{display:none!important}
+#status{text-align:center;font-size:12px;color:#a78bfa;margin:10px 0;min-height:16px}
+.bar-wrap{background:#1d102e;height:8px;border-radius:20px;overflow:hidden;margin:12px 0}
+#bar{background:linear-gradient(90deg,#7c3aed,#ff9b49);height:100%;width:0%;transition:.3s}
+.opt{display:block;width:100%;text-align:left;background:#1d102e;border:1px solid #2a1a3d;color:#fff;padding:14px;border-radius:12px;margin-top:10px;font-size:14px}
+.opt:active{background:#7c3aed}
+#startBtn{width:100%;background:#ff9b49;color:#000;font-weight:bold;border:none;padding:15px;border-radius:12px;font-size:15px;margin-top:16px}
+#qNum{text-align:center;color:#a78bfa;font-size:12px;letter-spacing:2px;margin-bottom:8px}
+#qText{font-size:17px;text-align:center;margin-bottom:16px;line-height:1.4}
+#result{text-align:center}
+#rEmoji{font-size:70px}
+#rName{font-size:28px;margin:10px 0 4px}
+#rRarity{color:#facc15;font-size:13px;letter-spacing:2px}
+.skill{background:#130a20;border:1px solid #2a1a3d;border-radius:12px;padding:12px;margin-top:10px;text-align:left;font-size:13px}
+.skill b{color:#c18aff}
+.go{width:100%;background:#7c3aed;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:bold;margin-top:16px}
+</style>
+<link rel="stylesheet" href="../pro.css">
+</head>
+<body>
+<header><a href="dashboard.html">‹</a><b>ÉVEIL</b></header>
+<p id="status"></p>
+
+<div id="intro">
+  <h1>✨ DÉCOUVRE TA RACE</h1>
+  <p class="sub">Réponds honnêtement, ton âme va parler<br>10 questions. Une seule Race. Pas de retour.</p>
+  <button id="startBtn" onclick="startEveil()">⚔️ COMMENCER L'ÉVEIL ⚔️</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <p id="qNum">QUESTION 1 / 10</p>
+  <div class="bar-wrap"><div id="bar"></div></div>
+  <p id="qText"></p>
+  <div id="options"></div>
+</div>
+
+<div id="result" class="hidden">
+  <div id="rEmoji">⚔️</div>
+  <h2 id="rName"></h2>
+  <p id="rRarity"></p>
+  <div class="skill"><b>🛡️ Passif :</b> <span id="rPassive"></span></div>
+  <div class="skill"><b>⚡ Spécial :</b> <span id="rSpecial"></span></div>
+  <div class="skill"><b>🔥 Ultime :</b> <span id="rUltimate"></span></div>
+  <div class="skill"><b>🌟 Évolution :</b> <span id="rEvo"></span></div>
+  <button class="go" onclick="location.href='profil.html'">👤 VOIR MON PROFIL</button>
+  <button class="go" style="background:#1d102e" onclick="location.href='kingdom.html'">🗺️ MON TERRITOIRE</button>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// 🤖 Raphaël chargé d'avance, prêt à parler à la fin
+let raphael = null;
+import('../raphael.js').then(m => { raphael = m.raphael; }).catch(()=>{});
+
+const QUESTIONS = [
+  { q: "1. En pleine bataille, que fais-tu en premier ?", opts: [
+    { t: "🛡️ Je protège mes amis, même si je me blesse", races: ['Humain','Ange'] },
+    { t: "🏹 J'observe de loin et je frappe au point faible", races: ['Elfe','Esprit'] },
+    { t: "🔥 J'attaque tout, sans réfléchir", races: ['Démon','Dragon'] },
+    { t: "🤖 J'analyse les données pour calculer le coup parfait", races: ['Cyborg','Vampire'] },
+  ]},
+  { q: "2. Ton plus grand pouvoir, ce serait ?", opts: [
+    { t: "❤️ La volonté de ne jamais abandonner", races: ['Humain'] },
+    { t: "🌙 Contrôler la nuit et les ombres", races: ['Vampire','Esprit'] },
+    { t: "🔥 Détruire tout sur ton passage", races: ['Démon','Dragon'] },
+    { t: "✨ Guérir et protéger les autres", races: ['Ange','Elfe'] },
+  ]},
+  { q: "3. On te trahit. Tu réagis comment ?", opts: [
+    { t: "😔 Je pardonne, mais je n'oublie pas", races: ['Humain','Ange'] },
+    { t: "🏹 Je disparaîs et je prépare ma vengeance en silence", races: ['Elfe','Vampire'] },
+    { t: "😈 Je me venge immédiatement, x10", races: ['Démon'] },
+    { t: "🤖 J'efface cette personne de ma mémoire", races: ['Cyborg','Esprit'] },
+  ]},
+  { q: "4. Ton endroit préféré ?", opts: [
+    { t: "🏠 Chez moi, avec mes proches", races: ['Humain'] },
+    { t: "🌲 Une forêt ancienne, seul", races: ['Elfe','Esprit'] },
+    { t: "🌋 Un volcan / un champ de bataille", races: ['Démon','Dragon'] },
+    { t: "🏰 Un château sombre et silencieux", races: ['Vampire','Cyborg'] },
+  ]},
+  { q: "5. Quelle phrase te ressemble le plus ?", opts: [
+    { t: "\"Je ne lâche jamais rien.\"", races: ['Humain','Dragon'] },
+    { t: "\"La patience est ma plus grande arme.\"", races: ['Elfe','Vampire'] },
+    { t: "\"Le chaos est ma liberté.\"", races: ['Démon','Esprit'] },
+    { t: "\"La logique bat toujours l'émotion.\"", races: ['Cyborg','Ange'] },
+  ]},
+  { q: "6. En duel, tu préfères ?", opts: [
+    { t: "⚔️ Un combat loyal, face à face", races: ['Humain','Ange'] },
+    { t: "🏹 Frapper sans être vu", races: ['Elfe','Esprit'] },
+    { t: "🔥 Écraser l'ennemi avec une force brute", races: ['Démon','Dragon'] },
+    { t: "🩸 Épuiser l'ennemi lentement", races: ['Vampire','Cyborg'] },
+  ]},
+  { q: "7. Ton plus grand rêve ?", opts: [
+    { t: "👑 Devenir le plus fort pour protéger les faibles", races: ['Humain','Ange'] },
+    { t: "👑 Devenir roi / reine d'un royaume", races: ['Démon','Dragon'] },
+    { t: "♾️ Vivre éternellement", races: ['Vampire','Esprit'] },
+    { t: "🚀 Dépasser les limites humaines", races: ['Cyborg','Elfe'] },
+  ]},
+  { q: "8. Tu préfères travailler ?", opts: [
+    { t: "👥 En équipe, toujours", races: ['Humain','Ange'] },
+    { t: "🦁 Seul, je suis plus fort", races: ['Elfe','Dragon'] },
+    { t: "😈 Avec des serviteurs qui m'obéissent", races: ['Démon','Vampire'] },
+    { t: "👻 Je n'ai besoin de personne", races: ['Esprit','Cyborg'] },
+  ]},
+  { q: "9. Quelle peur te hante ?", opts: [
+    { t: "Perdre ceux que j'aime", races: ['Humain','Ange'] },
+    { t: "Être oublié", races: ['Elfe','Esprit'] },
+    { t: "Être faible", races: ['Démon','Dragon'] },
+    { t: "Perdre le contrôle de moi-même", races: ['Vampire','Cyborg'] },
+  ]},
+  { q: "10. Si le Système t'offre UN pouvoir interdit, tu prends ?", opts: [
+    { t: "❤️ Ressusciter quelqu'un", races: ['Humain','Ange'] },
+    { t: "⏳ Contrôler le temps", races: ['Esprit','Cyborg'] },
+    { t: "🔥 Brûler un royaume entier", races: ['Démon','Dragon'] },
+    { t: "🩸 L'immortalité", races: ['Vampire','Elfe'] },
+  ]},
+];
+
+const RACES = {
+  Humain: { name:'Humain', emoji:'👤', rarity:'COMMUN', passive:'Volonté de fer', special:'Dernier Souffle', ultimate:'Détermination Absolue', evo:'Humain Éveillé → Héros Légendaire' },
+  Elfe: { name:'Elfe', emoji:'🧝', rarity:'RARE', passive:'Vision de la forêt', special:'Flèche Spirituelle', ultimate:'Jugement de la Nature', evo:'Elfe Ancien → Seigneur Sylvestre' },
+  Démon: { name:'Démon', emoji:'😈', rarity:'ÉPIQUE', passive:'Aura du Chaos', special:'Flammes Infernales', ultimate:'Apocalypse', evo:'Démon Supérieur → Roi Démon' },
+  Vampire: { name:'Vampire', emoji:'🧛', rarity:'ÉPIQUE', passive:'Régénération', special:'Crocs de Sang', ultimate:'Nuit Éternelle', evo:'Vampire Ancien → Seigneur Vampire' },
+  Ange: { name:'Ange', emoji:'😇', rarity:'RARE', passive:'Lumière Sacrée', special:'Soin Divin', ultimate:'Jugement Céleste', evo:'Ange Gardien → Archange' },
+  Esprit: { name:'Esprit', emoji:'👻', rarity:'LÉGENDAIRE', passive:'Intangibilité', special:'Possession', ultimate:'Distorsion Temporelle', evo:'Esprit Libre → Entité Primordiale' },
+  Dragon: { name:'Dragon', emoji:'🐉', rarity:'LÉGENDAIRE', passive:'Peau de Dragon', special:'Souffle Destructeur', ultimate:'Colère du Dragon Ancien', evo:'Dragon → Dragon Ancien' },
+  Cyborg: { name:'Cyborg', emoji:'🤖', rarity:'MYTHIQUE', passive:'Analyse Parfaite', special:'Canon Plasma', ultimate:'Protocole Zéro', evo:'Cyborg → Intelligence Suprême' },
+};
+
+const WEIGHTS = { Humain:30, Elfe:20, Démon:15, Vampire:12, Ange:10, Esprit:7, Dragon:4, Cyborg:2 };
+let step = 0;
+let scores = { Humain:0, Elfe:0, Démon:0, Vampire:0, Ange:0, Esprit:0, Dragon:0, Cyborg:0 };
+let started = false;
+
+function startEveil(){
+  if(started) return;
+  started = true;
+  $('intro').classList.add('hidden');
+  $('quiz').classList.remove('hidden');
+  showQ();
+}
+
+function showQ(){
+  const qq = QUESTIONS[step];
+  $('qNum').textContent = 'QUESTION ' + (step+1) + ' / 10';
+  $('qText').textContent = qq.q;
+  $('bar').style.width = (step/10*100) + '%';
+  const box = $('options');
+  box.innerHTML = '';
+  qq.opts.forEach(o=>{
+    const b = document.createElement('button');
+    b.className='opt'; b.textContent=o.t;
+    b.onclick = ()=>{
+      o.races.forEach(r=> scores[r] += (o.races.length===1 ? 2 : 1));
+      step++;
+      if(step < QUESTIONS.length) showQ();
+      else finish();
+    };
+    box.appendChild(b);
+  });
+}
+
+async function finish(){
+  $('bar').style.width='100%';
+  let best='Humain', bestScore=-1;
+  for(const race in scores){
+    const bonus = (WEIGHTS[race]/30) * Math.random() * 1.5;
+    const total = scores[race] + bonus;
+    if(total > bestScore){ bestScore=total; best=race; }
+  }
+
+  const info = RACES[best];
+  $('quiz').classList.add('hidden');
+  $('result').classList.remove('hidden');
+  $('rEmoji').textContent = info.emoji;
+  $('rName').textContent = info.name.toUpperCase();
+  $('rRarity').textContent = info.rarity;
+  $('rPassive').textContent = info.passive;
+  $('rSpecial').textContent = info.special;
+  $('rUltimate').textContent = info.ultimate;
+  $('rEvo').textContent = info.evo;
+  $('status').textContent = '⏳ Enregistrement de ta race...';
+
+  // 🤖 RAPHAËL PARLE : éveil terminé
+  if(raphael) raphael('eveilTermine');
+
+  try {
+    const mod = await import('../supabase.js');
+    const supabase = mod.supabase;
+    const { data: { user } } = await supabase.auth.getUser();
+    if(!user){ $('status').textContent = '⚠️ Tu n’es pas connecté, race sauvée seulement sur ce téléphone'; return; }
+    const { error } = await supabase.from('profiles').update({
+      race: best,
+      awakening_done: true
+    }).eq('id', user.id);
+    if(error){
+      const { error: error2 } = await supabase.from('profiles').upsert({
+        id: user.id,
+        race: best,
+        awakening_done: true
+      });
+      if(error2) throw error2;
+    }
+    $('status').textContent = '✅ ÉVEIL TERMINÉ — Race enregistrée : ' + info.name + ' ! Va voir ton Profil.';
+  } catch(e){
+    console.log('Erreur save:', e);
+    $('status').textContent = '⚠️ Race sauvée sur ce téléphone, mais pas dans Supabase : ' + e.message;
+  }
+}
+</script>
+</body>
+</html>

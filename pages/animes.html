@@ -1,333 +1,402 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090611">
-
-<title>Anime Database | OTADACHI</title>
-
+<title>Animes — OTAWORLD</title>
+<link rel="preconnect" href="https://api.jikan.moe">
+<link rel="preconnect" href="https://cdn.myanimelist.net">
+<link rel="prefetch" href="dashboard.html">
+<link rel="prefetch" href="fil.html">
 <style>
-*{
- box-sizing:border-box;
- margin:0;
- padding:0;
-}
-body{
- background:#090611;
- color:white;
- font-family:Arial,sans-serif;
- min-height:100vh;
-}
-header{
- background:#100b1c;
- border-bottom:1px solid #39234f;
- padding:15px;
- display:flex;
- align-items:center;
- justify-content:space-between;
-}
-.logo{
- color:#c18aff;
- font-size:19px;
- font-weight:900;
- letter-spacing:2px;
-}
-.back{
- color:#c18aff;
- text-decoration:none;
- font-size:11px;
-}
-.container{
- max-width:850px;
- margin:auto;
- padding:18px 13px 40px;
-}
-.hero{
- text-align:center;
- padding:22px 8px;
-}
-.hero-icon{
- font-size:38px;
-}
-.hero h1{
- color:#c18aff;
- font-size:23px;
- letter-spacing:2px;
- margin:10px 0;
-}
-.hero p{
- color:#9588a5;
- font-size:11px;
- line-height:1.6;
-}
-.search-box{
- display:flex;
- gap:8px;
- margin:18px 0;
-}
-.search-box input{
- flex:1;
- min-width:0;
- padding:13px;
- border:1px solid #49325e;
- border-radius:7px;
- background:#151020;
- color:white;
- outline:none;
- font-size:13px;
-}
-.search-box input:focus{
- border-color:#b477f5;
-}
-.search-box button{
- padding:0 16px;
- border:0;
- border-radius:7px;
- background:linear-gradient(110deg,#7135d6,#a45dff);
- color:white;
- font-weight:bold;
- font-size:11px;
-}
-.section-heading{
- display:flex;
- align-items:center;
- justify-content:space-between;
- margin:22px 0 13px;
-}
-.section-heading h2{
- color:#c18aff;
- font-size:13px;
- letter-spacing:1px;
-}
-.section-heading span{
- color:#847493;
- font-size:10px;
-}
-.anime-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;
-}
-.anime-card{
- min-width:0;
- background:#151020;
- border:1px solid #30213f;
- border-radius:8px;
- overflow:hidden;
- cursor:pointer;
- transition:transform .2s,border-color .2s;
-}
-.anime-card:active{
- transform:scale(.98);
-}
-.poster{
- width:100%;
- aspect-ratio:3/4;
- background:#21152f;
- overflow:hidden;
-}
-.poster img{
- width:100%;
- height:100%;
- object-fit:cover;
- display:block;
-}
-.anime-info{
- padding:10px;
-}
-.anime-title{
- font-size:12px;
- line-height:1.4;
- font-weight:bold;
- height:34px;
- overflow:hidden;
-}
-.anime-meta{
- display:flex;
- justify-content:space-between;
- gap:5px;
- margin-top:9px;
- color:#a99ab9;
- font-size:10px;
-}
-.rating{
- color:#ffc36c;
-}
-.loading,.empty,.error{
- grid-column:1/-1;
- padding:25px 10px;
- background:#151020;
- border-radius:8px;
- color:#b9a8ca;
- text-align:center;
- font-size:12px;
-}
-.error{color:#ff9999}
-.pagination{
- display:flex;
- justify-content:center;
- gap:12px;
- margin-top:20px;
-}
-.pagination button{
- background:#241537;
- border:1px solid #65428a;
- color:#d8baff;
- padding:11px 17px;
- border-radius:6px;
- font-size:11px;
-}
-.pagination button:disabled{
- opacity:.4;
-}
-.modal{
- position:fixed;
- inset:0;
- background:#000d;
- z-index:10;
- display:none;
- align-items:center;
- justify-content:center;
- padding:12px;
-}
-.modal.active{
- display:flex;
-}
-.modal-content{
- width:100%;
- max-width:480px;
- max-height:90vh;
- overflow-y:auto;
- background:#130d20;
- border:1px solid #7950a3;
- border-radius:10px;
- padding:15px;
- position:relative;
-}
-.close{
- position:absolute;
- top:10px;
- right:10px;
- width:30px;
- height:30px;
- background:#30203f;
- border:0;
- border-radius:50%;
- color:white;
- font-size:17px;
-}
-.detail-top{
- display:flex;
- gap:13px;
- margin-bottom:15px;
- padding-right:28px;
-}
-.detail-top img{
- width:105px;
- height:145px;
- object-fit:cover;
- border-radius:6px;
-}
-.detail-top h2{
- color:#d4a5ff;
- font-size:15px;
- line-height:1.5;
-}
-.detail-top p{
- color:#a99ab9;
- font-size:11px;
- margin-top:9px;
- line-height:1.5;
-}
-.detail-description{
- color:#c6b9d1;
- font-size:12px;
- line-height:1.8;
- margin-top:12px;
-}
-.detail-genres{
- color:#c18aff;
- font-size:11px;
- margin-top:12px;
- line-height:1.8;
-}
-.hidden{
- display:none!important;
-}
-footer{
- text-align:center;
- color:#62566f;
- font-size:10px;
- padding:25px 10px;
-}
-@media(min-width:600px){
- .anime-grid{
-  grid-template-columns:repeat(4,minmax(0,1fr));
- }
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090611;color:#fff;font-family:Arial,sans-serif;min-height:100vh;padding-bottom:70px}
+header{background:#100b1c;border-bottom:1px solid #39234f;padding:14px 4%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+.logo{color:#bd83ff;font-size:19px;font-weight:bold;text-decoration:none}
+.back{background:#26152f;color:#d3a5ff;border:1px solid #64354e;padding:9px 13px;border-radius:5px;font-size:11px;text-decoration:none}
+main{max-width:700px;margin:auto;padding:16px 12px}
+h1{font-size:21px;margin-bottom:4px}
+.intro{color:#a99db9;font-size:13px;margin-bottom:14px}
+.recherche{display:flex;gap:8px;margin-bottom:12px}
+.recherche input{flex:1;min-width:0;background:#120d20;border:1px solid #392750;color:#fff;border-radius:10px;padding:13px 14px;font-size:15px;outline:none}
+.recherche input:focus{border-color:#a45dff}
+.recherche button{background:linear-gradient(110deg,#7135d6,#a45dff);color:#fff;border:0;padding:0 18px;border-radius:10px;font-size:18px;cursor:pointer}
+.onglets{display:flex;gap:8px;margin-bottom:12px}
+.onglet{flex:1;background:#171025;border:1px solid #392750;color:#a99db9;padding:11px 4px;border-radius:10px;font-size:12.5px;font-weight:bold;cursor:pointer}
+.onglet.actif{background:linear-gradient(110deg,#7135d6,#a45dff);color:#fff;border-color:#a45dff}
+.categories{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}
+.categories::-webkit-scrollbar{display:none}
+.categorie{flex-shrink:0;background:#171025;border:1px solid #392750;color:#d3a5ff;padding:9px 16px;border-radius:20px;font-size:13px;font-weight:bold;cursor:pointer}
+.categorie.actif{background:#f5b301;color:#000;border-color:#f5b301}
+.carte{position:relative;height:168px;border-radius:14px;overflow:hidden;margin-bottom:12px;cursor:pointer;background:#171025;border:1px solid #2a1c3d}
+.carte img.fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.carte .voile{position:absolute;inset:0;background:linear-gradient(90deg,#000d 0%,#0008 45%,#0003 75%,#000a 100%)}
+.carte .gauche{position:absolute;left:14px;bottom:13px;right:150px}
+.carte .titre{font-size:19px;font-weight:900;line-height:1.2;text-shadow:0 2px 8px #000;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.carte .pilule{display:inline-flex;margin-top:9px;background:#fff;color:#111;border-radius:20px;overflow:hidden;font-size:11px;font-weight:bold}
+.carte .pilule span{padding:5px 11px}
+.carte .pilule span+span{background:#111;color:#fff}
+.carte .droite{position:absolute;right:14px;top:12px;text-align:center}
+.carte .rang{width:30px;height:30px;margin:0 auto 4px;border:2px solid #f5b301;color:#f5b301;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:bold;background:#0009}
+.carte .note{font-size:52px;font-weight:900;line-height:1;text-shadow:0 2px 10px #000}
+.carte .note small{font-size:15px;color:#d8cdea}
+.carte .etoile{color:#f5b301;font-size:17px;vertical-align:22px;margin-right:2px}
+.carte .votes{display:inline-block;margin-top:5px;border:1.5px solid #fff;border-radius:20px;padding:4px 12px;font-size:11px;font-weight:bold;background:#0007}
+#status{text-align:center;color:#a99db9;font-size:13px;padding:26px;line-height:1.7}
+#plus{width:100%;background:#171025;border:1px solid #392750;color:#d3a5ff;padding:14px;border-radius:10px;font-weight:bold;font-size:14px;cursor:pointer;display:none}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:99;align-items:flex-end}
+.modal-boite{background:#120d20;width:100%;max-width:600px;margin:auto;border-radius:18px 18px 0 0;max-height:88dvh;overflow-y:auto}
+.modal-boite img.banniere{width:100%;height:210px;object-fit:cover;object-position:center 25%}
+.modal-corps{padding:16px}
+.modal-corps h2{font-size:20px;margin-bottom:8px}
+.infos{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.infos span{background:#25143c;color:#d3a5ff;padding:6px 11px;border-radius:20px;font-size:12px;font-weight:bold}
+.synopsis{color:#d8cdea;font-size:14px;line-height:1.65}
+.vu{width:100%;margin-top:16px;background:linear-gradient(110deg,#7135d6,#a45dff);color:#fff;border:0;padding:14px;border-radius:10px;font-weight:bold;font-size:15px;cursor:pointer}
+.vu:disabled{opacity:.55}
+.fermer{width:100%;margin-top:9px;background:#171025;border:1px solid #392750;color:#d3a5ff;padding:13px;border-radius:10px;font-weight:bold;font-size:14px;cursor:pointer}
+.nav-bas{position:fixed;bottom:0;left:0;right:0;background:#100a1c;border-top:1px solid #352249;display:flex;z-index:10}
+.nav-bas a{flex:1;text-align:center;padding:9px 0 7px;color:#a99db9;text-decoration:none;font-size:10px}
+.nav-bas a span{display:block;font-size:21px;margin-bottom:2px}
+.nav-bas a.actif{color:#bd83ff}
+.nav-bas a.plus span{background:linear-gradient(110deg,#7135d6,#a45dff);color:#fff;width:42px;height:42px;line-height:42px;border-radius:50%;margin:-18px auto 2px;font-size:24px;box-shadow:0 4px 14px #7135d688}
 </style>
+<link rel="stylesheet" href="../pro.css">
 </head>
-
 <body>
-
 <header>
- <div class="logo">⚔ OTADACHI</div>
- <a href="dashboard.html" class="back">← RETOUR</a>
+<a href="../index.html" class="logo">⚔ OTAWORLD</a>
+<a href="dashboard.html" class="back">← RETOUR</a>
 </header>
+<main>
+<h1>🎬 Animes</h1>
+<p class="intro">Les vrais animes, les vraies notes. Données MyAnimeList en direct. ⭐</p>
 
-<main class="container">
-
- <section class="hero">
-  <div class="hero-icon">🎌</div>
-  <h1>ANIME DATABASE</h1>
-  <p>
-   EXPLORE LES UNIVERS ANIME.<br>
-   TROUVE TON PROCHAIN GRAND VOYAGE.
-  </p>
- </section>
-
- <form id="searchForm" class="search-box">
-  <input
-   type="search"
-   id="searchInput"
-   placeholder="Rechercher un anime..."
-   autocomplete="off"
-  >
-  <button type="submit">RECHERCHER</button>
- </form>
-
- <section>
-  <div class="section-heading">
-   <h2 id="sectionTitle">🔥 ANIMES POPULAIRES</h2>
-   <span id="resultCount"></span>
-  </div>
-
-  <div id="animeGrid" class="anime-grid">
-   <div class="loading">Chargement des animes...</div>
-  </div>
- </section>
-
- <div class="pagination">
-  <button id="previousPage" disabled>← PRÉCÉDENT</button>
-  <button id="nextPage">SUIVANT →</button>
- </div>
-
-</main>
-
-<div id="animeModal" class="modal">
- <div class="modal-content">
-  <button id="closeModal" class="close">×</button>
-  <div id="animeDetails"></div>
- </div>
+<div class="recherche">
+<input id="champ" placeholder="🔍 Chercher un anime... Naruto, Frieren...">
+<button id="btnChercher">🔍</button>
 </div>
 
-<footer>
- OTADACHI — LE SYSTÈME NE DORT JAMAIS.
-</footer>
+<div class="onglets">
+<button class="onglet actif" data-mode="top">🏆 TOP MONDIAL</button>
+<button class="onglet" data-mode="saison">🔥 SAISON EN COURS</button>
+<button class="onglet" data-mode="populaire">👑 PLUS POPULAIRES</button>
+</div>
 
-<script type="module" src="../js/animes.js"></script>
+<div class="categories" id="categories"></div>
 
+<div id="liste"></div>
+<div id="status">⏳ Chargement des animes...</div>
+<button id="plus">⬇️ Voir plus d'animes</button>
+</main>
+
+<div class="modal" id="modal">
+<div class="modal-boite">
+<img class="banniere" id="mImage" alt="">
+<div class="modal-corps">
+<h2 id="mTitre"></h2>
+<div class="infos" id="mInfos"></div>
+<p class="synopsis" id="mSynopsis"></p>
+<button class="vu" id="mVu">✅ MARQUER COMME VU — +10 XP</button>
+<button class="fermer" id="mFermer">Fermer</button>
+</div>
+</div>
+</div>
+
+<nav class="nav-bas">
+<a href="dashboard.html"><span>🏠</span>Accueil</a>
+<a href="fil.html"><span>📱</span>Fil</a>
+<a href="fil.html#publier" class="plus"><span>＋</span>Publier</a>
+<a href="messages.html"><span>💬</span>Messages</a>
+<a href="profil-social.html"><span>👤</span>Profil</a>
+</nav>
+
+<script>
+const $ = id => document.getElementById(id);
+let mode = 'top', page = 1, requete = '', animes = [], animeOuvert = null, genreActif = null;
+let demandeEnCours = 0;
+let vus = new Set(JSON.parse(localStorage.getItem('otaworld_animes_vus') || '[]'));
+
+function echapper(t){
+  return String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function cleCache(){
+  return 'otaworld_animes_' + mode + '_' + (genreActif || '') + '_' + requete.toLowerCase();
+}
+function urlApi(){
+  if(genreActif)
+    return 'https://api.jikan.moe/v4/anime?genres=' + genreActif +
+           (requete ? '&q=' + encodeURIComponent(requete) : '') +
+           '&order_by=score&sort=desc&limit=20&page=' + page + '&sfw=true';
+  if(requete)
+    return 'https://api.jikan.moe/v4/anime?q=' + encodeURIComponent(requete) +
+           '&order_by=score&sort=desc&limit=20&page=' + page + '&sfw=true';
+  if(mode === 'saison')
+    return 'https://api.jikan.moe/v4/seasons/now?limit=20&page=' + page;
+  if(mode === 'populaire')
+    return 'https://api.jikan.moe/v4/top/anime?filter=bypopularity&limit=20&page=' + page;
+  return 'https://api.jikan.moe/v4/top/anime?limit=20&page=' + page;
+}
+function viaProxy(url){
+  return 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url);
+}
+async function recuperer(url){
+  for(const u of [url, viaProxy(url)]){
+    try{
+      const c = new AbortController();
+      const t = setTimeout(() => c.abort(), 7000);
+      const rep = await fetch(u, { signal: c.signal });
+      clearTimeout(t);
+      if(rep.status === 429){
+        await new Promise(r => setTimeout(r, 1200));
+        const rep2 = await fetch(u);
+        if(!rep2.ok) throw new Error('API ' + rep2.status);
+        return await rep2.json();
+      }
+      if(!rep.ok) throw new Error('API ' + rep.status);
+      return await rep.json();
+    }catch(e){ /* essai suivant */ }
+  }
+  throw new Error('bloqué');
+}
+const KITSU_CATEGORIES = {
+  62:'isekai', 22:'romance', 1:'action', 2:'adventure', 10:'fantasy',
+  4:'comedy', 8:'drama', 14:'horror', 7:'mystery', 24:'science-fiction',
+  36:'slice-of-life', 30:'sports', 37:'supernatural', 27:'shounen',
+  42:'seinen', 25:'shoujo', 18:'mecha', 19:'music', 23:'school-life',
+  38:'military', 40:'psychological', 41:'thriller', 31:'super-powers',
+  13:'historical', 35:'harem', 3:'racing'
+};
+async function secoursKitsu(){
+  const offset = (page - 1) * 20;
+  let url = 'https://kitsu.io/api/edge/anime?sort=-averageRating&page[limit]=20&page[offset]=' + offset;
+  if(requete) url += '&filter[text]=' + encodeURIComponent(requete);
+  if(genreActif && KITSU_CATEGORIES[genreActif])
+    url += '&filter[categories]=' + KITSU_CATEGORIES[genreActif];
+  const json = await recuperer(url);
+  return (json.data || []).map(a => {
+    const at = a.attributes || {};
+    return {
+      mal_id: 'k' + a.id,
+      title: at.canonicalTitle || at.titles?.en_jp || 'Anime',
+      title_english: at.titles?.en || '',
+      score: at.averageRating ? Number(at.averageRating) / 10 : null,
+      scored_by: at.userCount || 0,
+      rank: null,
+      year: at.startDate ? Number(at.startDate.slice(0,4)) : null,
+      season: null,
+      episodes: at.episodeCount,
+      type: at.showType,
+      status: at.status === 'current' ? 'Currently Airing' : '',
+      synopsis: at.synopsis || '',
+      genres: [],
+      images: { jpg: { large_image_url: at.coverImage?.large || at.posterImage?.large || at.posterImage?.medium || '',
+                       image_url: at.posterImage?.medium || at.posterImage?.small || '' } }
+    };
+  });
+}
+function carte(a, index){
+  /* Image légère sur la carte, grande image seulement dans la fiche */
+  const img = a.images?.jpg?.image_url || a.images?.jpg?.large_image_url || '';
+  const titre = a.title_english || a.title || 'Anime';
+  const saison = a.season ? a.season.charAt(0).toUpperCase() + a.season.slice(1) + ' ' + (a.year || '') : (a.year || 'Anime');
+  const eps = a.episodes ? a.episodes + ' épisodes' : (a.status === 'Currently Airing' ? 'En cours' : a.type || '');
+  const note = a.score ? Number(a.score).toFixed(1) : '—';
+  const votes = a.scored_by ? a.scored_by.toLocaleString('fr-FR') + '+ Ratings' : 'Pas encore noté';
+  const rang = a.rank || index + 1;
+  return '<div class="carte" onclick="ouvrir(\'' + a.mal_id + '\')">' +
+    '<img class="fond" src="' + echapper(img) + '" alt="" loading="lazy" decoding="async">' +
+    '<div class="voile"></div>' +
+    '<div class="gauche"><div class="titre">' + echapper(titre) + '</div>' +
+    '<div class="pilule"><span>' + echapper(saison) + '</span><span>' + echapper(eps) + '</span></div></div>' +
+    '<div class="droite"><div class="rang">' + rang + '</div>' +
+    '<div class="note"><span class="etoile">★</span>' + note + '<small>/10</small></div>' +
+    '<span class="votes">' + votes + '</span></div></div>';
+}
+function afficherListe(){
+  $('liste').innerHTML = animes.map((a, i) => carte(a, i)).join('');
+}
+async function charger(reset){
+  const maDemande = ++demandeEnCours;
+  if(reset){
+    page = 1;
+    animes = [];
+    /* 1. BOUM : liste de la mémoire pendant que l'API répond */
+    let depuisCache = false;
+    try {
+      const cache = JSON.parse(localStorage.getItem(cleCache()) || 'null');
+      if(cache && cache.length){
+        animes = cache;
+        afficherListe();
+        depuisCache = true;
+      }
+    } catch(e){}
+    if(!depuisCache) $('liste').innerHTML = '';
+    $('status').textContent = depuisCache ? '' : '⏳ Chargement des animes...';
+  } else {
+    $('status').textContent = '⏳ Chargement...';
+  }
+  $('plus').style.display = 'none';
+  let nouveaux = [], suite = true;
+  try{
+    const json = await recuperer(urlApi());
+    nouveaux = json.data || [];
+    suite = !!json.pagination?.has_next_page;
+  }catch(e1){
+    try{
+      if(!animes.length) $('status').textContent = '⏳ Jikan bloqué, on passe par Kitsu...';
+      nouveaux = await secoursKitsu();
+    }catch(e2){
+      if(maDemande !== demandeEnCours) return;
+      if(!animes.length)
+        $('status').innerHTML = '⚠️ Impossible de charger les animes.<br>' +
+          'Vérifie ta connexion et réessaie dans quelques secondes.';
+      else $('status').textContent = '';
+      return;
+    }
+  }
+  if(maDemande !== demandeEnCours) return; /* une recherche plus récente a pris le relais */
+  if(reset){
+    animes = nouveaux;
+    afficherListe();
+    try {
+      const leger = nouveaux.map(a => ({
+        mal_id:a.mal_id, title:a.title, title_english:a.title_english,
+        score:a.score, scored_by:a.scored_by, rank:a.rank, year:a.year,
+        season:a.season, episodes:a.episodes, type:a.type, status:a.status,
+        synopsis:(a.synopsis || '').slice(0, 600),
+        genres:a.genres, themes:a.themes, images:a.images
+      }));
+      localStorage.setItem(cleCache(), JSON.stringify(leger));
+    } catch(e){}
+  } else {
+    nouveaux = nouveaux.filter(a => !animes.some(x => String(x.mal_id) === String(a.mal_id)));
+    const depart = animes.length;
+    animes = animes.concat(nouveaux);
+    $('liste').insertAdjacentHTML('beforeend',
+      nouveaux.map((a, i) => carte(a, depart + i)).join(''));
+  }
+  $('status').textContent = animes.length ? '' :
+    '😢 Aucun anime trouvé. Essaie un autre nom, My Lord.';
+  $('plus').style.display = suite && nouveaux.length ? 'block' : 'none';
+}
+window.ouvrir = id => {
+  const a = animes.find(x => String(x.mal_id) === String(id));
+  if(!a) return;
+  animeOuvert = a;
+  $('mImage').src = a.images?.jpg?.large_image_url || a.images?.jpg?.image_url || '';
+  $('mTitre').textContent = a.title_english || a.title;
+  const genres = (a.genres || []).concat(a.themes || []).map(g => g.name).join(' • ');
+  $('mInfos').innerHTML =
+    '<span>⭐ ' + (a.score ? Number(a.score).toFixed(1) + '/10' : '—') + '</span>' +
+    '<span>🏆 Rang #' + (a.rank || '—') + '</span>' +
+    '<span>🎬 ' + (a.episodes || '?') + ' épisodes</span>' +
+    '<span>📅 ' + (a.year || '—') + '</span>' +
+    (genres ? '<span>' + echapper(genres) + '</span>' : '');
+  $('mSynopsis').textContent = a.synopsis || 'Pas de résumé disponible.';
+  const btn = $('mVu');
+  if(vus.has(String(a.mal_id))){
+    btn.disabled = true;
+    btn.textContent = '✅ DÉJÀ VU';
+  } else {
+    btn.disabled = false;
+    btn.textContent = '✅ MARQUER COMME VU — +10 XP';
+  }
+  $('modal').style.display = 'flex';
+};
+$('mVu').onclick = async () => {
+  if(!animeOuvert) return;
+  const btn = $('mVu');
+  btn.disabled = true;
+  btn.textContent = 'ENREGISTREMENT...';
+  try{
+    const { supabase } = await import('../supabase.js');
+    const { data:{ session } } = await supabase.auth.getSession();
+    if(!session?.user){ window.location.href = 'login.html'; return; }
+    const user = session.user;
+    let xpActuel = null;
+    try {
+      const cache = JSON.parse(localStorage.getItem('otaworld_profile') || 'null');
+      if(cache && cache.id === user.id) xpActuel = Number(cache.xp || 0);
+    } catch(e){}
+    if(xpActuel === null){
+      const { data: profil } = await supabase.from('profiles')
+        .select('xp').eq('id', user.id).single();
+      xpActuel = profil?.xp || 0;
+    }
+    const { error } = await supabase.from('profiles')
+      .update({ xp: xpActuel + 10 }).eq('id', user.id);
+    if(error) throw error;
+    try {
+      const cache = JSON.parse(localStorage.getItem('otaworld_profile') || 'null');
+      if(cache && cache.id === user.id){
+        cache.xp = xpActuel + 10;
+        localStorage.setItem('otaworld_profile', JSON.stringify(cache));
+      }
+    } catch(e){}
+    vus.add(String(animeOuvert.mal_id));
+    localStorage.setItem('otaworld_animes_vus', JSON.stringify([...vus]));
+    btn.textContent = '✅ VU ! +10 XP ⚡';
+  }catch(e){
+    btn.disabled = false;
+    btn.textContent = '✅ MARQUER COMME VU — +10 XP';
+    alert('Erreur : ' + e.message);
+  }
+};
+$('mFermer').onclick = () => $('modal').style.display = 'none';
+$('modal').onclick = e => { if(e.target === $('modal')) $('modal').style.display = 'none'; };
+
+document.querySelectorAll('.onglet').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('.onglet').forEach(x => x.classList.remove('actif'));
+    b.classList.add('actif');
+    mode = b.dataset.mode;
+    requete = '';
+    $('champ').value = '';
+    genreActif = null;
+    document.querySelectorAll('.categorie').forEach(x =>
+      x.classList.toggle('actif', !x.dataset.genre));
+    charger(true);
+  };
+});
+function chercher(){
+  requete = $('champ').value.trim();
+  charger(true);
+}
+$('btnChercher').onclick = chercher;
+$('champ').addEventListener('keydown', e => { if(e.key === 'Enter') chercher(); });
+/* Recherche automatique pendant l'écriture, sans spammer l'API */
+let minuteurRecherche = null;
+$('champ').addEventListener('input', () => {
+  clearTimeout(minuteurRecherche);
+  minuteurRecherche = setTimeout(chercher, 700);
+});
+$('plus').onclick = () => { page++; charger(false); };
+
+/* 🏷️ Catégories */
+const CATEGORIES = [
+  [null, '✨ Tous'], [62, '🌀 Isekai'], [22, '💖 Romance'], [1, '⚔️ Action'],
+  [2, '🗺️ Aventure'], [10, '🧙 Fantasy'], [4, '😂 Comédie'], [8, '😭 Drame'],
+  [14, '👻 Horreur'], [7, '🕵️ Mystère'], [24, '🚀 Sci-Fi'], [36, '🌸 Tranche de vie'],
+  [30, '⚽ Sport'], [37, '👁️ Surnaturel'], [27, '🔥 Shounen'], [42, '🎭 Seinen'],
+  [25, '💅 Shoujo'], [18, '🤖 Mecha'], [19, '🎵 Musique'], [23, '🏫 École'],
+  [38, '🪖 Militaire'], [40, '🧠 Psychologique'], [41, '💥 Suspense'],
+  [31, '🦸 Super Pouvoirs'], [13, '📜 Historique'], [35, '👑 Harem'], [3, '🏎️ Course']
+];
+$('categories').innerHTML = CATEGORIES.map(([id, nom]) =>
+  '<button class="categorie' + (id === null ? ' actif' : '') +
+  '" data-genre="' + (id ?? '') + '">' + nom + '</button>').join('');
+document.querySelectorAll('.categorie').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('.categorie').forEach(x => x.classList.remove('actif'));
+    b.classList.add('actif');
+    genreActif = b.dataset.genre ? Number(b.dataset.genre) : null;
+    charger(true);
+  };
+});
+
+charger(true);
+</script>
 </body>
 </html>

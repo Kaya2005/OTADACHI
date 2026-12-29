@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080611"><title>Boutique — Otaworld</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../pro.css"></head><body><header class="o-top"><a class="logo" href="../index.html">⚔ OTAWORLD</a><a href="dashboard.html">Tableau de bord</a></header><main class="o-wrap">
+<h1>Boutique</h1><p>Commande directement auprès du vendeur sur WhatsApp.</p>
+<details id="admin" hidden class="o-item"><summary>Ajouter un article</summary>
+<form id="form"><input class="o-field" name="nom" placeholder="Nom de l’article" required maxlength="80">
+<textarea class="o-field" name="description" placeholder="Description" maxlength="400"></textarea>
+<input class="o-field" name="prix" type="number" min="0" step="0.01" placeholder="Prix en USD" required>
+<input class="o-field" name="whatsapp" inputmode="tel" placeholder="WhatsApp avec indicatif, ex. 243…" required>
+<input class="o-field" name="photo" type="file" accept="image/*" required>
+<button class="primary-btn">Publier l’article</button></form></details>
+<p id="msg" role="status">Chargement…</p><div class="o-grid" id="liste"></div></main>
+<script type="module" src="../js/boutique.js"></script></body></html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080611">
+<title>Support — OTAWORLD</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080611;color:#f5efff;font-family:Arial,sans-serif;min-height:100vh;padding-bottom:70px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 4%;border-bottom:1px solid #352249;background:#100a1c;position:sticky;top:0;z-index:5}
+.logo{color:#bd83ff;font-weight:bold;font-size:19px;text-decoration:none}
+.retour{background:#26152f;color:#d3a5ff;border:1px solid #64354e;padding:9px 13px;border-radius:5px;font-size:11px;text-decoration:none}
+main{max-width:600px;margin:auto;padding:18px 16px}
+h1{font-size:21px;margin:0 0 6px}
+.intro{color:#a99db9;font-size:14px;line-height:1.6;margin:0 0 18px}
+textarea{width:100%;background:#0b0814;border:1px solid #392750;color:#f5efff;border-radius:12px;padding:15px;font-size:15px;font-family:Arial,sans-serif;resize:vertical;min-height:140px;line-height:1.55}
+.btn{width:100%;margin-top:12px;background:linear-gradient(110deg,#7135d6,#a45dff);color:#fff;border:0;padding:15px;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
+.btn:disabled{opacity:.5}
+.section-title{color:#ff9c4b;font-size:12px;letter-spacing:2px;margin:28px 0 12px}
+.ticket{background:#120d20;border:1px solid #2a1c3d;border-radius:12px;padding:15px;margin-bottom:12px}
+.ticket-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.statut{font-size:11px;font-weight:bold;padding:4px 10px;border-radius:20px}
+.statut-ouvert{background:#3a1626;color:#ff8b8b}
+.statut-en_cours{background:#3a2a10;color:#ff9b49}
+.statut-resolu{background:#12351f;color:#4ade80}
+.date{color:#a99db9;font-size:11px}
+.probleme{font-size:14px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap}
+.reponse{background:#0b0814;border:1px solid #392750;border-left:3px solid #f5b301;border-radius:8px;padding:12px 14px;margin-top:12px;font-size:14px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap}
+.reponse b{color:#f5b301;display:block;margin-bottom:4px;font-size:12px;letter-spacing:1px}
+.vide{text-align:center;color:#a99db9;padding:26px 15px;font-size:13px;line-height:1.7}
+#status{text-align:center;color:#a99db9;font-size:12px;padding:14px}
+.nav-bas{position:fixed;bottom:0;left:0;right:0;background:#100a1c;border-top:1px solid #352249;display:flex;z-index:10}
+.nav-bas a{flex:1;text-align:center;padding:9px 0 7px;color:#a99db9;text-decoration:none;font-size:10px}
+.nav-bas a span{display:block;font-size:21px;margin-bottom:2px}
+.nav-bas a.actif{color:#bd83ff}
+.nav-bas a.plus span{background:linear-gradient(110deg,#7135d6,#a45dff);color:#fff;width:42px;height:42px;line-height:42px;border-radius:50%;margin:-18px auto 2px;font-size:24px;box-shadow:0 4px 14px #7135d688}
+</style>
+<link rel="stylesheet" href="../pro.css">
+</head>
+<body>
+<header>
+<a href="../index.html" class="logo">⚔ OTAWORLD</a>
+<a href="dashboard.html" class="retour">← RETOUR</a>
+</header>
+<main>
+<h1>🛠️ Support</h1>
+<p class="intro">Un bug ? Un problème avec ton compte ? Quelqu'un qui triche ?
+Écris ton problème ici, le Créateur le lira et te répondra. 👑</p>
+
+<textarea id="probleme" placeholder="Écris ton problème ici...&#10;&#10;Exemple : My Lord, quand je publie ma vidéo elle ne s'affiche pas dans le Fil."></textarea>
+<button class="btn" id="envoyer">📩 Envoyer au Créateur</button>
+
+<h2 class="section-title">📬 MES MESSAGES</h2>
+<div id="tickets"></div>
+<div id="status">CHARGEMENT...</div>
+</main>
+
+<nav class="nav-bas">
+<a href="dashboard.html"><span>🏠</span>Accueil</a>
+<a href="fil.html"><span>📱</span>Fil</a>
+<a href="fil.html#publier" class="plus"><span>＋</span>Publier</a>
+<a href="messages.html"><span>💬</span>Messages</a>
+<a href="profil-social.html"><span>👤</span>Profil</a>
+</nav>
+
+<script type="module">
+import { supabase, isSupabaseConfigured } from '../supabase.js';
+const $ = id => document.getElementById(id);
+let moi = null;
+
+function echapper(t){
+  return String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function ilYA(date){
+  const s = Math.floor((Date.now() - new Date(date)) / 1000);
+  if(s < 60) return "à l'instant";
+  if(s < 3600) return 'il y a ' + Math.floor(s/60) + ' min';
+  if(s < 86400) return 'il y a ' + Math.floor(s/3600) + ' h';
+  return 'il y a ' + Math.floor(s/86400) + ' j';
+}
+function statutHTML(statut){
+  if(statut === 'resolu') return '<span class="statut statut-resolu">🟢 Résolu</span>';
+  if(statut === 'en_cours') return '<span class="statut statut-en_cours">🟠 En cours</span>';
+  return '<span class="statut statut-ouvert">🔴 Ouvert</span>';
+}
+
+async function chargerTickets(){
+  const { data, error } = await supabase.from('support_tickets')
+    .select('*').eq('user_id', moi.id)
+    .order('created_at', { ascending:false });
+  if(error){ $('status').textContent = 'Erreur : ' + error.message; return; }
+  $('status').textContent = '';
+  if(!data.length){
+    $('tickets').innerHTML =
+      '<div class="vide">📬 Tu n\'as encore rien envoyé.<br>Si tu as un problème, écris-le au-dessus.</div>';
+    return;
+  }
+  $('tickets').innerHTML = data.map(t =>
+    '<div class="ticket"><div class="ticket-head">' + statutHTML(t.statut) +
+    '<span class="date">' + ilYA(t.created_at) + '</span></div>' +
+    '<div class="probleme">' + echapper(t.message) + '</div>' +
+    (t.reponse
+      ? '<div class="reponse"><b>👑 RÉPONSE DU CRÉATEUR</b>' + echapper(t.reponse) + '</div>'
+      : '<div class="date" style="margin-top:10px">⏳ En attente de réponse...</div>') +
+    '</div>').join('');
+}
+
+$('envoyer').addEventListener('click', async () => {
+  const message = $('probleme').value.trim();
+  if(message.length < 5){
+    alert('✍️ Écris ton problème, chasseur. Quelques mots au moins.');
+    return;
+  }
+  const bouton = $('envoyer');
+  bouton.disabled = true;
+  bouton.textContent = '⏳ Envoi...';
+  const { error } = await supabase.from('support_tickets')
+    .insert({ user_id: moi.id, message });
+  bouton.disabled = false;
+  bouton.textContent = '📩 Envoyer au Créateur';
+  if(error){ alert('Erreur : ' + error.message); return; }
+  $('probleme').value = '';
+  alert('✅ Message envoyé au Créateur ! Sa réponse apparaîtra ici.');
+  chargerTickets();
+});
+
+async function demarrer(){
+  if(!isSupabaseConfigured || !supabase){
+    $('status').textContent = 'Supabase n’est pas configuré.'; return;
+  }
+  const { data:{ user } } = await supabase.auth.getUser();
+  if(!user){ window.location.href = 'login.html'; return; }
+  moi = user;
+  chargerTickets();
+}
+demarrer();
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Groupe de Race - OTAWORLD</title>
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#07040d; color:#fff; font-family:Arial, sans-serif; height:100vh; display:flex; flex-direction:column; }
+  
+  /* HAUT */
+  .topbar { padding:14px 16px; background:#0f0a1e; border-bottom:1px solid #2a1b4d; display:flex; align-items:center; gap:12px; }
+  .back { color:#a78bfa; text-decoration:none; font-size:22px; }
+  .top-info h1 { font-size:17px; letter-spacing:1px; }
+  .top-info p { font-size:11px; color:#71ffb0; margin-top:2px; }
+
+  /* MESSAGES */
+  #messages { flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:12px; }
+  .day-label { text-align:center; font-size:10px; color:#888; letter-spacing:2px; margin:10px 0 4px; }
+  .message { max-width:80%; }
+  .message.mine { align-self:flex-end; text-align:right; }
+  .message-author { font-size:11px; color:#a78bfa; margin-bottom:4px; padding:0 6px; }
+  .message.mine .message-author { color:#71ffb0; }
+  .bubble { background:#1e1440; padding:10px 13px; border-radius:16px 16px 16px 4px; font-size:15px; line-height:1.4; word-break:break-word; }
+  .message.mine .bubble { background:#5b21b6; border-radius:16px 16px 4px 16px; }
+  .message-meta { font-size:10px; color:#aaa; margin-top:5px; text-align:right; }
+
+  #emptyState { text-align:center; color:#888; margin-top:60px; font-size:14px; line-height:1.6; }
+
+  /* BAS - ENVOI */
+  #messageForm { display:flex; gap:8px; padding:12px; background:#0f0a1e; border-top:1px solid #2a1b4d; align-items:flex-end; }
+  #messageInput { flex:1; background:#1a1030; border:1px solid #2a1b4d; color:#fff; border-radius:20px; padding:11px 14px; font-size:15px; resize:none; max-height:110px; outline:none; }
+  #sendButton { background:#7c3aed; color:#fff; border:none; width:46px; height:46px; border-radius:50%; font-size:20px; cursor:pointer; flex-shrink:0; }
+  #sendButton:disabled { opacity:0.5; }
+</style>
+<link rel="stylesheet" href="../pro.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <a href="dashboard.html" class="back">←</a>
+    <div class="top-info">
+      <h1 id="raceTitle">GROUPE RACE</h1>
+      <p id="connectionStatus">Connexion...</p>
+    </div>
+  </div>
+
+  <div id="messages">
+    <div id="emptyState">
+      Aucun message ici pour le moment...<br>
+      Sois le premier à parler, Chasseur ⚔️
+    </div>
+  </div>
+
+  <form id="messageForm">
+    <textarea id="messageInput" placeholder="Écris un message..." rows="1"></textarea>
+    <button type="submit" id="sendButton">➤</button>
+  </form>
+
+  <script type="module" src="js/discussion-race.js"></script>
+</body>
+</html>

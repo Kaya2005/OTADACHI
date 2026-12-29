@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080611">
+<title>Admin Badges — OTAWORLD</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080611;color:#f5efff;font-family:Arial,sans-serif;min-height:100vh;padding-bottom:70px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 4%;border-bottom:1px solid #352249;background:#100a1c;position:sticky;top:0;z-index:5}
+.logo{color:#bd83ff;font-weight:bold;font-size:19px;text-decoration:none}
+.retour{background:#26152f;color:#d3a5ff;border:1px solid #64354e;padding:9px 13px;border-radius:5px;font-size:11px;text-decoration:none}
+main{max-width:600px;margin:auto}
+h1{font-size:20px;padding:18px 16px 4px;margin:0}
+.section-title{color:#ff9c4b;font-size:12px;letter-spacing:2px;padding:22px 16px 8px;margin:0}
+.recherche{padding:12px 16px 0}
+.recherche input{width:100%;background:#0b0814;border:1px solid #392750;color:#f5efff;border-radius:20px;padding:12px 16px;font-size:14px;font-family:Arial,sans-serif}
+.carte{background:#120d20;border:1px solid #2a1c3d;border-radius:12px;margin:10px 16px;padding:14px}
+.ligne{display:flex;align-items:center;gap:12px}
+.avatar{width:50px;height:50px;flex-shrink:0;border-radius:50%;background:#25143c;border:2px solid #a45dff;display:grid;place-items:center;font-size:22px;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.pseudo{font-weight:bold;font-size:15px}
+.badge{font-size:14px}
+.sous{color:#a99db9;font-size:12px;margin-top:3px}
+.message-demande{background:#0b0814;border:1px solid #392750;border-radius:8px;padding:11px 13px;font-size:14px;line-height:1.5;margin:12px 0;overflow-wrap:anywhere}
+.boutons{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.boutons button{flex:1;min-width:100px;border:0;padding:11px 8px;border-radius:8px;font-weight:bold;font-size:13px;cursor:pointer}
+.accepter{background:#ff9b49;color:#000}
+.refuser{background:#3a1626;color:#ff8b8b;border:1px solid #64354e !important}
+.equipe-btn{background:linear-gradient(110deg,#7135d6,#a45dff);color:#fff}
+.pro-btn{background:#123a52;color:#6ec6ff;border:1px solid #1da1f2 !important}
+.retirer{background:#26152f;color:#a99db9;border:1px solid #392750 !important}
+.vide{text-align:center;color:#a99db9;padding:26px 15px;font-size:13px;line-height:1.7}
+#status{text-align:center;color:#a99db9;font-size:12px;padding:16px}
+.nav-bas{position:fixed;bottom:0;left:0;right:0;background:#100a1c;border-top:1px solid #352249;display:flex;z-index:10}
+.nav-bas a{flex:1;text-align:center;padding:9px 0 7px;color:#a99db9;text-decoration:none;font-size:10px}
+.nav-bas a span{display:block;font-size:21px;margin-bottom:2px}
+.nav-bas a.actif{color:#bd83ff}
+.nav-bas a.plus span{background:linear-gradient(110deg,#7135d6,#a45dff);color:#fff;width:42px;height:42px;line-height:42px;border-radius:50%;margin:-18px auto 2px;font-size:24px;box-shadow:0 4px 14px #7135d688}
+</style>
+<link rel="stylesheet" href="../pro.css">
+</head>
+<body>
+<header>
+<a href="../index.html" class="logo">⚔ OTAWORLD</a>
+<a href="dashboard.html" class="retour">← RETOUR</a>
+</header>
+<main>
+<h1>👑 Admin des Badges</h1>
+
+<h2 class="section-title">📩 DEMANDES DE BADGE ✔️ (100+ ABONNÉS)</h2>
+<div id="demandes"></div>
+
+<h2 class="section-title">🔍 GÉRER UN CHASSEUR</h2>
+<div class="recherche">
+  <input id="recherche" placeholder="🔍 Rechercher un chasseur...">
+</div>
+<div id="resultats"></div>
+
+<h2 class="section-title">🏅 CHASSEURS AVEC BADGE</h2>
+<div id="avecBadge"></div>
+
+<div id="status">CHARGEMENT...</div>
+</main>
+
+<nav class="nav-bas">
+<a href="dashboard.html"><span>🏠</span>Accueil</a>
+<a href="fil.html"><span>📱</span>Fil</a>
+<a href="fil.html" class="plus"><span>＋</span>Publier</a>
+<a href="messages.html"><span>💬</span>Messages</a>
+<a href="profil-social.html"><span>👤</span>Profil</a>
+</nav>
+
+<script type="module">
+import { supabase, isSupabaseConfigured } from '../supabase.js';
+const $ = id => document.getElementById(id);
+let moi = null;
+
+function echapper(t){
+  return String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function badge(p){
+  if(!p) return '';
+  if(p.badge === 'fondateur') return ' <span class="badge" title="👑 Créateur d\'OTAWORLD">👑</span>';
+  if(p.badge === 'equipe') return ' <span class="badge" title="⚔️ Équipe OTAWORLD">⚔️</span>';
+  if(p.badge === 'pro' || p.verified) return ' <span class="badge" title="✔️ Compte professionnel">✔️</span>';
+  return '';
+}
+function nomBadge(p){
+  if(p.badge === 'fondateur') return '👑 Fondateur';
+  if(p.badge === 'equipe') return '⚔️ Équipe OTAWORLD';
+  if(p.badge === 'pro') return '✔️ Professionnel';
+  return 'Aucun badge';
+}
+function avatarHTML(p){
+  return p && p.avatar_url
+    ? '<img src="' + echapper(p.avatar_url) + '" alt="">' : '⚔';
+}
+function ilYA(date){
+  const s = Math.floor((Date.now() - new Date(date)) / 1000);
+  if(s < 3600) return 'il y a ' + Math.max(1, Math.floor(s/60)) + ' min';
+  if(s < 86400) return 'il y a ' + Math.floor(s/3600) + ' h';
+  return 'il y a ' + Math.floor(s/86400) + ' j';
+}
+
+async function nbAbonnes(userId){
+  const { count } = await supabase.from('abonnements')
+    .select('*', { count:'exact', head:true }).eq('suivi_id', userId);
+  return count || 0;
+}
+
+function carteChasseur(p, abonnes, contenuExtra){
+  return '<div class="carte"><div class="ligne">' +
+    '<div class="avatar">' + avatarHTML(p) + '</div>' +
+    '<div><div class="pseudo">' + echapper(p.username || 'Chasseur') + badge(p) + '</div>' +
+    '<div class="sous">' + echapper(p.race || '???') + ' • ' + abonnes +
+    ' abonnés • ' + nomBadge(p) + '</div></div></div>' +
+    (contenuExtra || '') + '</div>';
+}
+
+function boutonsGestion(p){
+  if(p.id === moi.id)
+    return '<div class="sous" style="margin-top:10px">👑 C\'est toi, le Créateur. Ton badge ne se retire pas.</div>';
+  return '<div class="boutons">' +
+    '<button class="equipe-btn" onclick="donnerBadge(\'' + p.id + '\',\'equipe\')">⚔️ Équipe</button>' +
+    '<button class="pro-btn" onclick="donnerBadge(\'' + p.id + '\',\'pro\')">✔️ Pro</button>' +
+    '<button class="retirer" onclick="donnerBadge(\'' + p.id + '\',null)">✕ Retirer</button>' +
+    '</div>';
+}
+
+async function chargerDemandes(){
+  const { data: demandes, error } = await supabase.from('demandes_badge')
+    .select('*, profiles!demandes_badge_user_id_fkey(id, username, avatar_url, race, badge, verified)')
+    .eq('statut', 'en_attente')
+    .order('created_at', { ascending:true });
+  if(error){ $('demandes').innerHTML = '<div class="vide">Erreur : ' + echapper(error.message) + '</div>'; return; }
+  if(!demandes.length){
+    $('demandes').innerHTML = '<div class="vide">📩 Aucune demande en attente, My Lord.</div>';
+    return;
+  }
+  let html = '';
+  for(const d of demandes){
+    const p = d.profiles || { id:d.user_id };
+    const abonnes = await nbAbonnes(d.user_id);
+    html += carteChasseur(p, abonnes,
+      '<div class="sous" style="margin-top:10px">Demandé ' + ilYA(d.created_at) + '</div>' +
+      '<div class="message-demande">💬 ' + echapper(d.message || '(aucun message)') + '</div>' +
+      '<div class="boutons">' +
+      '<button class="accepter" onclick="traiterDemande(\'' + d.id + '\',\'' + d.user_id + '\',true)">✔️ Accepter</button>' +
+      '<button class="refuser" onclick="traiterDemande(\'' + d.id + '\',\'' + d.user_id + '\',false)">✕ Refuser</button>' +
+      '</div>');
+  }
+  $('demandes').innerHTML = html;
+}
+
+window.traiterDemande = async (demandeId, userId, accepte) => {
+  if(accepte){
+    const { error } = await supabase.from('profiles')
+      .update({ badge:'pro', verified:true }).eq('id', userId);
+    if(error){ alert('Erreur : ' + error.message); return; }
+  }
+  const { error } = await supabase.from('demandes_badge')
+    .update({ statut: accepte ? 'accepte' : 'refuse' }).eq('id', demandeId);
+  if(error){ alert('Erreur : ' + error.message); return; }
+  alert(accepte ? '✔️ Badge professionnel accordé !' : 'Demande refusée.');
+  chargerDemandes();
+  chargerAvecBadge();
+};
+
+window.donnerBadge = async (userId, nouveauBadge) => {
+  const { error } = await supabase.from('profiles')
+    .update({ badge:nouveauBadge, verified: nouveauBadge === 'pro' })
+    .eq('id', userId);
+  if(error){ alert('Erreur : ' + error.message); return; }
+  alert(nouveauBadge ? 'Badge donné ! 🏅' : 'Badge retiré.');
+  chargerAvecBadge();
+  $('recherche').dispatchEvent(new Event('input'));
+};
+
+async function chargerAvecBadge(){
+  const { data } = await supabase.from('profiles')
+    .select('id, username, avatar_url, race, badge, verified')
+    .not('badge', 'is', null);
+  if(!data || !data.length){
+    $('avecBadge').innerHTML = '<div class="vide">Aucun badge pour le moment.</div>';
+    return;
+  }
+  let html = '';
+  for(const p of data){
+    html += carteChasseur(p, await nbAbonnes(p.id), boutonsGestion(p));
+  }
+  $('avecBadge').innerHTML = html;
+}
+
+let rechercheTimer = null;
+$('recherche').addEventListener('input', () => {
+  clearTimeout(rechercheTimer);
+  rechercheTimer = setTimeout(async () => {
+    const q = $('recherche').value.trim();
+    if(q.length < 2){ $('resultats').innerHTML = ''; return; }
+    const { data } = await supabase.from('profiles')
+      .select('id, username, avatar_url, race, badge, verified')
+      .ilike('username', '%' + q + '%').limit(10);
+    if(!data || !data.length){
+      $('resultats').innerHTML = '<div class="vide">Aucun chasseur trouvé.</div>';
+      return;
+    }
+    let html = '';
+    for(const p of data){
+      html += carteChasseur(p, await nbAbonnes(p.id), boutonsGestion(p));
+    }
+    $('resultats').innerHTML = html;
+  }, 300);
+});
+
+async function demarrer(){
+  if(!isSupabaseConfigured || !supabase){
+    $('status').textContent = 'Supabase n’est pas configuré.'; return;
+  }
+  const { data:{ user } } = await supabase.auth.getUser();
+  if(!user){ window.location.href = 'login.html'; return; }
+  moi = user;
+  const { data: profil } = await supabase.from('profiles')
+    .select('*').eq('id', moi.id).single();
+  if(!profil || profil.badge !== 'fondateur'){
+    document.querySelector('main').innerHTML =
+      '<div class="vide" style="padding-top:80px;font-size:16px">🔒<br><br>' +
+      'Zone réservée au Créateur d\'OTAWORLD.<br>' +
+      'Seul le 👑 Fondateur peut gérer les badges.</div>';
+    return;
+  }
+  $('status').textContent = '';
+  chargerDemandes();
+  chargerAvecBadge();
+}
+demarrer();
+</script>
+</body>
+</html>

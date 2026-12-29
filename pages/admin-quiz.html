@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080611">
+<title>Admin Quiz — OTAWORLD</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080611;color:#f5efff;font-family:Arial,sans-serif;padding-bottom:40px}
+header{padding:16px 5%;display:flex;justify-content:space-between;align-items:center;background:#110b1d;border-bottom:1px solid #39264f}
+.logo{color:#f5b301;font-weight:bold;font-size:17px;text-decoration:none}
+.back{color:#c6b5dc;font-size:12px;text-decoration:none}
+main{max-width:650px;margin:auto;padding:20px 15px}
+h1{font-size:20px;text-align:center;margin:6px 0 4px}
+.sous{text-align:center;color:#a99bb9;font-size:12px;margin-bottom:20px;line-height:1.6}
+.carte{background:#120d20;border:1px solid #392750;border-radius:12px;padding:18px;margin-bottom:18px}
+.carte h2{color:#ff9b49;font-size:12px;letter-spacing:2px;margin:0 0 16px}
+label{display:block;font-size:11px;color:#a99bb9;margin:14px 0 6px;font-weight:bold}
+input,select,textarea{width:100%;padding:13px;background:#090613;color:#fff;border:1px solid #69458b;border-radius:8px;font-size:14px;font-family:Arial,sans-serif;outline:none}
+input:focus,textarea:focus{border-color:#bd83ff}
+textarea{line-height:1.6}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode-btn{padding:16px;border-radius:10px;border:1px solid #392750;background:#171025;color:#a99bb9;font-weight:bold;font-size:15px;cursor:pointer}
+.mode-btn.actif-quiz{border-color:#a45dff;background:#2a1545;color:#fff}
+.mode-btn.actif-duel{border-color:#ff9b49;background:#2a1a10;color:#fff}
+.format{background:#0b0814;border:1px dashed #69458b;border-radius:8px;padding:12px;font-size:12px;color:#a99bb9;line-height:1.7;overflow-wrap:anywhere}
+.format b{color:#22c55e}
+#compteurColle{text-align:center;font-weight:bold;color:#f5b301;font-size:14px;margin:12px 0 0}
+.btn{width:100%;margin-top:12px;padding:15px;border:0;border-radius:8px;font-weight:bold;font-size:14px;cursor:pointer}
+.btn-ajouter{background:linear-gradient(110deg,#7135d6,#a45dff);color:#fff}
+.btn-remplacer{background:linear-gradient(110deg,#b8860b,#f5b301);color:#000}
+.btn-effacer{background:#2a1015;color:#ff8b8b;border:1px solid #5a2430}
+.btn:disabled{opacity:.5}
+.resume{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 13px;border-radius:20px;border:1px solid #392750;background:#171025;color:#d3a5ff;font-weight:bold;font-size:12px;cursor:pointer}
+.chip:active{border-color:#f5b301}
+.filtres{display:flex;gap:8px;margin-bottom:14px}
+.filtres button{flex:1;padding:11px;border-radius:8px;border:1px solid #392750;background:#171025;color:#a99bb9;font-weight:bold;cursor:pointer;font-size:13px}
+.filtres button.actif{border-color:#a45dff;color:#fff;background:#2a1545}
+.question-item{background:#0b0814;border:1px solid #2a1c3d;border-radius:10px;padding:14px;margin-bottom:10px}
+.meta{font-size:11px;margin-bottom:6px}
+.tag{display:inline-block;padding:3px 9px;border-radius:20px;font-weight:bold;margin-right:6px}
+.tag-quiz{background:#2a1545;color:#c18aff}
+.tag-duel{background:#2a1a10;color:#ff9b49}
+.tag-cat{background:#171025;color:#a99bb9;border:1px solid #392750}
+.q{font-weight:bold;font-size:14px;line-height:1.5}
+.rep{color:#a99bb9;font-size:12px;margin-top:6px;line-height:1.6}
+.rep b{color:#22c55e}
+.actions{display:flex;gap:8px;margin-top:12px}
+.actions button{flex:1;padding:10px;border-radius:8px;border:1px solid #392750;background:#171025;color:#d3a5ff;font-weight:bold;cursor:pointer;font-size:12px}
+.actions .supprimer{color:#ff8b8b;border-color:#5a2430}
+.inactif{opacity:.45}
+#status{text-align:center;color:#a99bb9;font-size:13px;padding:14px}
+.compteur{text-align:center;color:#f5b301;font-weight:bold;font-size:13px;margin-bottom:14px}
+</style>
+<link rel="stylesheet" href="../pro.css">
+</head>
+<body>
+<header>
+<a href="dashboard.html" class="logo">👑 ADMIN OTAWORLD</a>
+<a href="dashboard.html" class="back">← RETOUR</a>
+</header>
+<main>
+<h1>🧠 TABLEAU DES QUESTIONS</h1>
+<p class="sous">Vois les anciennes, change-les, ajoute-en.<br>Les chasseurs ne tomberont pas toujours sur les mêmes.</p>
+<div id="status">Vérification du trône...</div>
+
+<div id="panneau" style="display:none">
+
+  <section class="carte">
+    <h2>📂 CE QUI EST EN PLACE EN CE MOMENT</h2>
+    <div class="compteur" id="compteur"></div>
+    <div class="resume" id="resume"></div>
+    <p style="color:#a99bb9;font-size:12px;line-height:1.6;margin:14px 0 0">
+      👆 Appuie sur un anime pour voir ses questions et ses réponses en bas.</p>
+  </section>
+
+  <section class="carte" id="carteColle">
+    <h2 id="titreColle">📋 COLLER / CHANGER EN MASSE</h2>
+
+    <label>1. ELLES VONT OÙ ?</label>
+    <div class="modes">
+      <button type="button" class="mode-btn actif-quiz" id="modeQuiz" onclick="choisirMode('quiz')">🧠 QUIZ</button>
+      <button type="button" class="mode-btn" id="modeDuel" onclick="choisirMode('duel')">⚔️ DUEL</button>
+    </div>
+
+    <label>2. ANIME / CATÉGORIE</label>
+    <input type="text" id="categorie" list="listeAnimes" placeholder="Ex : Naruto">
+    <datalist id="listeAnimes">
+      <option value="Naruto"><option value="One Piece"><option value="Dragon Ball">
+      <option value="Demon Slayer"><option value="Jujutsu Kaisen"><option value="Attack on Titan">
+      <option value="Bleach"><option value="Solo Leveling"><option value="Blue Lock">
+      <option value="My Hero Academia"><option value="Death Note"><option value="Black Clover">
+      <option value="Mélange">
+    </datalist>
+
+    <label>3. COLLE TES QUESTIONS</label>
+    <div class="format">
+      Une question par ligne :<br>
+      Question ? | <b>Bonne réponse</b> | Fausse 1 | Fausse 2 | Fausse 3
+    </div>
+    <textarea id="zoneColle" rows="10" style="margin-top:10px"
+      placeholder="Colle tes 100 questions ici..." oninput="compter()"></textarea>
+    <p id="compteurColle">0 question détectée</p>
+
+    <button class="btn btn-ajouter" id="btnAjouter" onclick="envoyer(false)">
+      ➕ AJOUTER AUX ANCIENNES</button>
+    <button class="btn btn-remplacer" id="btnRemplacer" onclick="envoyer(true)">
+      🔄 RETIRER LES ANCIENNES + COLLER CELLES-CI</button>
+    <button class="btn btn-effacer" onclick="toutEffacer()">
+      🗑️ TOUT EFFACER (ce mode + cette catégorie)</button>
+  </section>
+
+  <section class="carte" id="carteListe">
+    <h2>📜 LES ANCIENNES QUESTIONS ET LEURS RÉPONSES</h2>
+    <div class="filtres">
+      <button id="filtreTout" class="actif" onclick="filtrer('tout')">Tout</button>
+      <button id="filtreQuiz" onclick="filtrer('quiz')">🧠 Quiz</button>
+      <button id="filtreDuel" onclick="filtrer('duel')">⚔️ Duel</button>
+    </div>
+    <input type="text" id="recherche" placeholder="🔍 Rechercher un anime ou une question..." oninput="afficher()">
+    <div id="liste" style="margin-top:14px"></div>
+  </section>
+</div>
+</main>
+
+<script type="module">
+import { supabase } from '../supabase.js';
+const $ = id => document.getElementById(id);
+let moi = null, mode = 'quiz', filtre = 'tout', questions = [], editionId = null;
+
+function echapper(t){
+  return String(t ?? '').replace(/[&<>"']/g, c =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+const melanger = a => [...a].sort(() => Math.random() - .5);
+
+window.choisirMode = (m) => {
+  mode = m;
+  $('modeQuiz').className = 'mode-btn' + (m === 'quiz' ? ' actif-quiz' : '');
+  $('modeDuel').className = 'mode-btn' + (m === 'duel' ? ' actif-duel' : '');
+};
+window.filtrer = (f) => {
+  filtre = f;
+  $('filtreTout').classList.toggle('actif', f === 'tout');
+  $('filtreQuiz').classList.toggle('actif', f === 'quiz');
+  $('filtreDuel').classList.toggle('actif', f === 'duel');
+  afficher();
+};
+
+/* 📂 Appuyer sur un anime du résumé */
+window.voirCategorie = (m, cat) => {
+  choisirMode(m);
+  $('categorie').value = cat;
+  filtrer(m);
+  $('recherche').value = cat;
+  afficher();
+  $('carteListe').scrollIntoView({ behavior:'smooth' });
+};
+
+function lireColle(){
+  const bonnes = [], mauvaises = [];
+  $('zoneColle').value.split('\n').forEach((ligne, i) => {
+    const l = ligne.trim();
+    if(!l || l.startsWith('#')) return;
+    const propre = l.replace(/^\d+\s*[.)-]\s*/, '');
+    const p = propre.split(/[|;\t]/).map(x => x.trim()).filter(Boolean);
+    if(p.length >= 5) bonnes.push({ question:p[0], bonne:p[1], fausses:[p[2],p[3],p[4]] });
+    else mauvaises.push(i + 1);
+  });
+  return { bonnes, mauvaises };
+}
+
+window.compter = () => {
+  const { bonnes, mauvaises } = lireColle();
+  $('compteurColle').textContent =
+    '✅ ' + bonnes.length + ' question(s) prête(s)' +
+    (mauvaises.length ? ' • ⚠️ lignes ignorées : ' + mauvaises.join(', ') : '');
+  $('compteurColle').style.color = bonnes.length ? '#22c55e' : '#f5b301';
+};
+
+/* ✏️ Modifier une ancienne question */
+window.modifier = (id) => {
+  const q = questions.find(x => x.id === id);
+  if(!q) return;
+  editionId = id;
+  choisirMode(q.mode);
+  $('categorie').value = q.categorie;
+  const fausses = [q.choix_a, q.choix_b, q.choix_c, q.choix_d]
+    .filter(c => c !== q.bonne_reponse);
+  $('zoneColle').value = q.question + ' | ' + q.bonne_reponse + ' | ' + fausses.join(' | ');
+  $('titreColle').textContent = '✏️ MODIFIER CETTE QUESTION';
+  $('btnAjouter').textContent = '💾 ENREGISTRER LA MODIFICATION';
+  $('btnRemplacer').style.display = 'none';
+  compter();
+  $('carteColle').scrollIntoView({ behavior:'smooth' });
+};
+
+function finEdition(){
+  editionId = null;
+  $('titreColle').textContent = '📋 COLLER / CHANGER EN MASSE';
+  $('btnAjouter').textContent = '➕ AJOUTER AUX ANCIENNES';
+  $('btnRemplacer').style.display = 'block';
+}
+
+window.envoyer = async (remplacer) => {
+  const categorie = $('categorie').value.trim();
+  if(!categorie){ alert('Écris d\'abord l\'anime / la catégorie 👑'); return; }
+  const { bonnes, mauvaises } = lireColle();
+  if(!bonnes.length){
+    alert('Aucune question valide.\nFormat : Question ? | Bonne | Fausse | Fausse | Fausse');
+    return;
+  }
+  const nomMode = mode === 'quiz' ? 'QUIZ 🧠' : 'DUEL ⚔️';
+
+  // ✏️ Cas modification d'une seule question
+  if(editionId){
+    const q = bonnes[0];
+    const choix = melanger([q.bonne, ...q.fausses]);
+    const { error } = await supabase.from('questions').update({
+      mode, categorie, question: q.question,
+      choix_a: choix[0], choix_b: choix[1], choix_c: choix[2], choix_d: choix[3],
+      bonne_reponse: q.bonne
+    }).eq('id', editionId);
+    if(error){ alert('Erreur : ' + error.message); return; }
+    alert('✏️ Question modifiée ! Les chasseurs verront la nouvelle version.');
+    finEdition();
+    $('zoneColle').value = ''; compter(); charger();
+    return;
+  }
+
+  if(remplacer && !confirm(
+    '🔄 REMPLACER ?\n\nLes anciennes questions ' + nomMode + ' de "' + categorie +
+    '" seront EFFACÉES\net remplacées par ces ' + bonnes.length + ' nouvelles.')) return;
+
+  $('btnAjouter').disabled = $('btnRemplacer').disabled = true;
+  $('btnRemplacer').textContent = '⏳ ENVOI EN COURS...';
+
+  if(remplacer){
+    const { error } = await supabase.from('questions').delete()
+      .eq('mode', mode).ilike('categorie', categorie);
+    if(error){ alert('Erreur suppression : ' + error.message); resetBoutons(); return; }
+  }
+
+  const lignes = bonnes.map(q => {
+    const choix = melanger([q.bonne, ...q.fausses]);
+    return { mode, categorie, question: q.question,
+      choix_a: choix[0], choix_b: choix[1], choix_c: choix[2], choix_d: choix[3],
+      bonne_reponse: q.bonne, created_by: moi.id };
+  });
+
+  for(let i = 0; i < lignes.length; i += 100){
+    const { error } = await supabase.from('questions').insert(lignes.slice(i, i + 100));
+    if(error){ alert('Erreur : ' + error.message); resetBoutons(); charger(); return; }
+  }
+
+  resetBoutons();
+  alert('👑 ' + lignes.length + ' question(s) en place dans le ' + nomMode +
+        ' — "' + categorie + '" !' +
+        (mauvaises.length ? '\n⚠️ Lignes ignorées : ' + mauvaises.join(', ') : ''));
+  $('zoneColle').value = ''; compter(); charger();
+};
+
+function resetBoutons(){
+  $('btnAjouter').disabled = $('btnRemplacer').disabled = false;
+  $('btnRemplacer').textContent = '🔄 RETIRER LES ANCIENNES + COLLER CELLES-CI';
+}
+
+window.toutEffacer = async () => {
+  const categorie = $('categorie').value.trim();
+  if(!categorie){ alert('Écris la catégorie à effacer.'); return; }
+  const nomMode = mode === 'quiz' ? 'QUIZ 🧠' : 'DUEL ⚔️';
+  if(!confirm('🗑️ Effacer TOUTES les questions ' + nomMode + ' de "' + categorie + '" ?')) return;
+  const { error } = await supabase.from('questions').delete()
+    .eq('mode', mode).ilike('categorie', categorie);
+  if(error){ alert('Erreur : ' + error.message); return; }
+  alert('🗑️ Effacé. Colle les nouvelles quand tu veux.');
+  charger();
+};
+
+async function charger(){
+  const { data, error } = await supabase.from('questions')
+    .select('*').order('created_at', { ascending:false }).limit(1000);
+  if(error){ $('status').textContent = 'Erreur : ' + error.message; return; }
+  questions = data || [];
+
+  $('compteur').textContent =
+    '🧠 ' + questions.filter(q => q.mode === 'quiz').length + ' Quiz • ⚔️ ' +
+    questions.filter(q => q.mode === 'duel').length + ' Duel';
+
+  // 📂 Résumé par anime
+  const groupes = {};
+  questions.forEach(q => {
+    const cle = q.mode + '|' + q.categorie;
+    groupes[cle] = (groupes[cle] || 0) + 1;
+  });
+  const entrees = Object.entries(groupes).sort();
+  $('resume').innerHTML = entrees.length
+    ? entrees.map(([cle, nb]) => {
+        const [m, cat] = cle.split('|');
+        return '<button class="chip" onclick="voirCategorie(\'' + m + '\',\'' +
+          echapper(cat).replace(/'/g, "\\'") + '\')">' +
+          (m === 'quiz' ? '🧠 ' : '⚔️ ') + echapper(cat) + ' : ' + nb + '</button>';
+      }).join('')
+    : '<p style="color:#a99bb9;font-size:13px">Rien pour le moment. Colle tes premières questions en bas 👇</p>';
+
+  afficher();
+}
+
+window.afficher = () => {
+  const mot = $('recherche').value.toLowerCase();
+  const liste = questions.filter(q =>
+    (filtre === 'tout' || q.mode === filtre) &&
+    (q.question.toLowerCase().includes(mot) || q.categorie.toLowerCase().includes(mot)));
+  if(!liste.length){
+    $('liste').innerHTML = '<p style="text-align:center;color:#a99bb9">Aucune question ici.</p>';
+    return;
+  }
+  $('liste').innerHTML = liste.slice(0, 100).map(q => {
+    const rep = [q.choix_a, q.choix_b, q.choix_c, q.choix_d].map(c =>
+      c === q.bonne_reponse ? '<b>✓ ' + echapper(c) + '</b>' : echapper(c)).join(' • ');
+    return '<div class="question-item' + (q.actif ? '' : ' inactif') + '">' +
+      '<div class="meta"><span class="tag ' + (q.mode === 'quiz' ? 'tag-quiz">🧠 QUIZ' : 'tag-duel">⚔️ DUEL') +
+      '</span><span class="tag tag-cat">' + echapper(q.categorie) + '</span></div>' +
+      '<div class="q">' + echapper(q.question) + '</div>' +
+      '<div class="rep">' + rep + '</div>' +
+      '<div class="actions">' +
+      '<button onclick="modifier(\'' + q.id + '\')">✏️ Modifier</button>' +
+      '<button onclick="basculer(\'' + q.id + '\',' + q.actif + ')">' +
+        (q.actif ? '⏸️ Désactiver' : '▶️ Activer') + '</button>' +
+      '<button class="supprimer" onclick="supprimer(\'' + q.id + '\')">🗑️ Supprimer</button>' +
+      '</div></div>';
+  }).join('') + (liste.length > 100
+    ? '<p style="text-align:center;color:#a99bb9">... et ' + (liste.length - 100) + ' autres. Utilise la recherche.</p>' : '');
+};
+
+window.basculer = async (id, actif) => {
+  await supabase.from('questions').update({ actif: !actif }).eq('id', id);
+  charger();
+};
+window.supprimer = async (id) => {
+  if(!confirm('Supprimer cette question ?')) return;
+  await supabase.from('questions').delete().eq('id', id);
+  charger();
+};
+
+async function demarrer(){
+  const { data:{ user } } = await supabase.auth.getUser();
+  if(!user){ window.location.href = 'login.html'; return; }
+  moi = user;
+  const { data: profil } = await supabase.from('profiles')
+    .select('badge').eq('id', moi.id).single();
+  if(!profil || profil.badge !== 'fondateur'){
+    $('status').innerHTML = '⛔ Accès réservé au Créateur d\'OTAWORLD.';
+    return;
+  }
+  $('status').style.display = 'none';
+  $('panneau').style.display = 'block';
+  charger();
+}
+demarrer();
+</script>
+</body>
+</html>
