@@ -1,372 +1,145 @@
+import { supabase } from '../supabase.js';
+import { getRankFromXP, getLevelFromXP, RANK_COLORS } from './config.js';
 
-import {
-    supabase,
-    isSupabaseConfigured
-} from '../supabase.js';
-
-// ==========================================
-// OTADACHI — RANKING ENGINE
-// ==========================================
-
-const $ = id => document.getElementById(id);
-
-const PAGE_SIZE = 20;
-const MAX_PLAYERS = 100;
+const podiumEl = document.getElementById('podium');
+const playerListEl = document.getElementById('playerList');
+const myPositionEl = document.getElementById('myPosition');
+const myPositionText = document.getElementById('myPositionText');
+const loadMoreBtn = document.getElementById('loadMore');
 
 let allPlayers = [];
-let visiblePlayers = PAGE_SIZE;
-let currentUserId = null;
+let visibleCount = 20;
+let myId = null;
+let filter = 'all';
 
-// ==========================================
-// RANGS
-// ==========================================
-
-function getRank(xp) {
-    if (xp >= 5000) return 'SSS';
-    if (xp >= 3000) return 'SS';
-    if (xp >= 1500) return 'S';
-    if (xp >= 1000) return 'A';
-    if (xp >= 600) return 'B';
-    if (xp >= 300) return 'C';
-    if (xp >= 200) return 'D';
-    if (xp >= 100) return 'E';
-    return 'F';
+function getInitial(name) {
+  if (!name) return '⚔';
+  return name.trim().charAt(0).toUpperCase();
 }
 
-// ==========================================
-// NIVEAU
-// ==========================================
-
-function getLevel(xp) {
-    return Math.floor(Math.max(0, xp) / 100) + 1;
+function avatarHtml(p) {
+  const photo = p.avatar_url || p.avatar || p.photo || p.photo_url;
+  if (photo) {
+    return `<img src="${photo}" style="width:100%;height:100%;object-fit:cover;border-radius:50%" alt="">`;
+  }
+  return getInitial(p.username || p.display_name || p.pseudo || 'Chasseur');
 }
 
-// ==========================================
-// FORMAT XP
-// ==========================================
-
-function formatXP(xp) {
-    return Number(xp || 0).toLocaleString('fr-FR');
+function getRankName(xp) {
+  return 'RANG ' + getRankFromXP(xp || 0);
 }
 
-// ==========================================
-// SÉCURITÉ HTML
-// ==========================================
-
-function escapeHTML(value) {
-    return String(value ?? '').replace(/[&<>"']/g, char => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#039;'
-    })[char]);
+function getFiltered() {
+  if (filter === 'all') return allPlayers;
+  if (filter === 'Nation') return allPlayers.filter(p => ['Nation','Légendaire'].includes(getRankFromXP(p.xp||0)));
+  if (filter === 'Légendaire') return allPlayers.filter(p => getRankFromXP(p.xp||0) === 'Légendaire');
+  if (filter === 'S') return allPlayers.filter(p => ['S','SS','SSS','Nation','Légendaire'].includes(getRankFromXP(p.xp||0)));
+  return allPlayers;
 }
 
-// ==========================================
-// NOM DU JOUEUR
-// ==========================================
-
-function getPlayerName(player) {
-    return player.username ||
-        player.display_name ||
-        player.full_name ||
-        'Chasseur inconnu';
+function updateLegendBox() {
+  const box = document.getElementById('legendBox');
+  if (box) box.style.display = (filter === 'Nation' || filter === 'Légendaire') ? 'block' : 'none';
 }
 
-// ==========================================
-// INITIALISATION
-// ==========================================
+function renderPodium(players) {
+  updateLegendBox();
+  if (!players || players.length === 0) { podiumEl.innerHTML = ''; return; }
+  const order = [];
+  if (players[1]) order.push({ p: players[1], pos: 2, medal: '🥈' });
+  if (players[0]) order.push({ p: players[0], pos: 1, medal: '🥇' });
+  if (players[2]) order.push({ p: players[2], pos: 3, medal: '🥉' });
+  podiumEl.innerHTML = order.map(({ p, pos, medal }) => {
+    const name = p.username || p.display_name || p.pseudo || 'Chasseur';
+    const isMe = p.id === myId ? ' (TOI)' : '';
+    const rank = getRankFromXP(p.xp || 0);
+    const color = RANK_COLORS[rank] || '#fff';
+    return `
+      <div class="podium-card ${pos === 1 ? 'first' : ''}" style="${pos===1?'border-color:'+color:''}">
+        <div class="medal">${medal}</div>
+        <div class="avatar" style="overflow:hidden">${avatarHtml(p)}</div>
+        <div class="player-name">${name}${isMe}</div>
+        <div class="player-xp">${p.xp || 0} XP</div>
+        <div class="position" style="color:${color}">${pos === 1 ? '👑 CHAMPION' : pos + 'ÈME PLACE'} • ${rank}</div>
+      </div>`;
+  }).join('');
+}
 
-async function initializeRanking() {
-
-    const list = $('playerList');
-
-    if (!isSupabaseConfigured || !supabase) {
-        list.innerHTML = `
-            <div class="error">
-                Supabase n'est pas configuré.
-            </div>
-        `;
-        return;
+function renderList() {
+  updateLegendBox();
+  const filtered = getFiltered();
+  const rest = filtered.slice(3);
+  const toShow = rest.slice(0, visibleCount);
+  if (loadMoreBtn) loadMoreBtn.hidden = true;
+  if (toShow.length === 0) {
+    if (filtered.length > 0 && filtered.length <= 3) {
+      playerListEl.innerHTML = '<div class="empty">Le reste du classement arrive bientôt, My Lord !</div>';
+    } else {
+      playerListEl.innerHTML = '<div class="empty">Aucun chasseur dans cette catégorie pour l’instant.<br>Sois le premier !</div>';
     }
-
-    list.innerHTML = `
-        <div class="loading">
-            Connexion à la guilde...
+    return;
+  }
+  playerListEl.innerHTML = toShow.map((p, i) => {
+    const name = p.username || p.display_name || p.pseudo || 'Chasseur';
+    const isMe = p.id === myId;
+    const rank = getRankFromXP(p.xp || 0);
+    const color = RANK_COLORS[rank] || '#fff';
+    const realPos = i + 4;
+    return `
+      <div class="player" style="${isMe ? 'border-color:#ff9b49;background:#251339' : ''}">
+        <div class="rank-number">${realPos}</div>
+        <div class="player-avatar" style="overflow:hidden">${avatarHtml(p)}</div>
+        <div class="player-info">
+          <strong>${name} ${isMe ? '<span class="rank-badge">TOI</span>' : ''}</strong>
+          <small>${p.race || 'Humain'} • <span style="color:${color};font-weight:bold">${getRankName(p.xp || 0)}</span></small>
         </div>
-    `;
-
-    try {
-
-        const { data: authData } = await supabase.auth.getUser();
-
-        currentUserId = authData?.user?.id || null;
-
-        // Récupération des profils publics.
-        const { data, error } = await supabase
-            .from('profiles')
-            .select('id, username, display_name, full_name, xp, race')
-            .order('xp', { ascending: false })
-            .limit(MAX_PLAYERS);
-
-        if (error) throw error;
-
-        allPlayers = data || [];
-
-        // Tri de sécurité côté client.
-        allPlayers.sort((a, b) => {
-            return Number(b.xp || 0) - Number(a.xp || 0);
-        });
-
-        visiblePlayers = PAGE_SIZE;
-
-        displayPodium();
-        displayPlayers();
-        displayMyPosition();
-
-    } catch (error) {
-
-        console.error('Ranking error:', error);
-
-        list.innerHTML = `
-            <div class="error">
-                Impossible de charger le classement.<br><br>
-                ${escapeHTML(error.message)}
-            </div>
-        `;
-
-    }
-
+        <div class="player-xp-box">
+          <strong>${p.xp || 0} XP</strong>
+          <small>NIVEAU ${getLevelFromXP(p.xp || 0)}</small>
+        </div>
+      </div>`;
+  }).join('');
+  if (loadMoreBtn) loadMoreBtn.hidden = visibleCount >= rest.length;
 }
 
-// ==========================================
-// PODIUM
-// ==========================================
-
-function displayPodium() {
-
-    const podium = $('podium');
-
-    if (!podium) return;
-
-    podium.innerHTML = '';
-
-    if (allPlayers.length === 0) {
-        podium.innerHTML = `
-            <div class="empty" style="grid-column:1/-1">
-                Aucun chasseur classé pour le moment.
-            </div>
-        `;
-        return;
-    }
-
-    const first = allPlayers[0];
-    const second = allPlayers[1];
-    const third = allPlayers[2];
-
-    const positions = [
-        {
-            player: second,
-            medal: '🥈',
-            position: 2,
-            className: ''
-        },
-        {
-            player: first,
-            medal: '🥇',
-            position: 1,
-            className: 'first'
-        },
-        {
-            player: third,
-            medal: '🥉',
-            position: 3,
-            className: ''
-        }
-    ];
-
-    positions.forEach(item => {
-
-        if (!item.player) return;
-
-        const player = item.player;
-        const name = getPlayerName(player);
-        const xp = Number(player.xp || 0);
-
-        const card = document.createElement('div');
-
-        card.className = `podium-card ${item.className}`;
-
-        card.innerHTML = `
-            <div class="medal">${item.medal}</div>
-
-            <div class="avatar">
-                ${escapeHTML(name.charAt(0).toUpperCase())}
-            </div>
-
-            <div class="player-name">
-                ${escapeHTML(name)}
-            </div>
-
-            <div class="player-xp">
-                ${formatXP(xp)} XP
-            </div>
-
-            <div class="position">
-                ${item.position}e PLACE
-            </div>
-        `;
-
-        podium.appendChild(card);
-
-    });
-
+function renderMyPosition() {
+  if (!myId) return;
+  const idx = allPlayers.findIndex(p => p.id === myId);
+  if (idx === -1) {
+    myPositionEl.style.display = 'block';
+    myPositionText.textContent = 'Pas encore classé — Fais un Quiz pour gagner de l’XP !';
+    return;
+  }
+  const me = allPlayers[idx];
+  myPositionEl.style.display = 'block';
+  myPositionText.textContent = `#${idx + 1} — ${me.username || me.pseudo || 'Chasseur'} • ${me.xp || 0} XP • ${getRankName(me.xp || 0)} • NIVEAU ${getLevelFromXP(me.xp || 0)}`;
 }
 
-// ==========================================
-// LISTE DES JOUEURS
-// ==========================================
-
-function displayPlayers() {
-
-    const list = $('playerList');
-
-    if (!list) return;
-
-    list.innerHTML = '';
-
-    const players = allPlayers.slice(0, visiblePlayers);
-
-    if (players.length === 0) {
-        list.innerHTML = `
-            <div class="empty">
-                Aucun chasseur dans le classement.
-            </div>
-        `;
-        return;
-    }
-
-    players.forEach((player, index) => {
-
-        const position = index + 1;
-        const name = getPlayerName(player);
-        const xp = Number(player.xp || 0);
-        const rank = getRank(xp);
-        const level = getLevel(xp);
-        const race = player.race || 'Non définie';
-
-        const isMe = player.id === currentUserId;
-
-        const item = document.createElement('article');
-
-        item.className = 'player';
-
-        if (isMe) {
-            item.style.borderColor = '#a45dff';
-            item.style.background = '#21152f';
-        }
-
-        item.innerHTML = `
-            <div class="rank-number">
-                #${position}
-            </div>
-
-            <div class="player-avatar">
-                ${escapeHTML(name.charAt(0).toUpperCase())}
-            </div>
-
-            <div class="player-info">
-                <strong>
-                    ${escapeHTML(name)}
-                    ${isMe ? ' (TOI)' : ''}
-                    <span class="rank-badge">
-                        ${rank}
-                    </span>
-                </strong>
-
-                <small>
-                    ${escapeHTML(race)} · Niveau ${level}
-                </small>
-            </div>
-
-            <div class="player-xp-box">
-                <strong>${formatXP(xp)} XP</strong>
-                <small>EXPÉRIENCE</small>
-            </div>
-        `;
-
-        list.appendChild(item);
-
-    });
-
-    const loadMore = $('loadMore');
-
-    if (loadMore) {
-        loadMore.hidden = visiblePlayers >= allPlayers.length;
-    }
-
+async function load() {
+  try {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (user) myId = user.id;
+    const { data, error } = await supabase.from('profiles').select('*').order('xp', { ascending: false }).limit(100);
+    if (error) { playerListEl.innerHTML = `<div class="error">Erreur: ${error.message}</div>`; return; }
+    allPlayers = data || [];
+    renderPodium(getFiltered());
+    renderList();
+    renderMyPosition();
+  } catch (err) {
+    playerListEl.innerHTML = `<div class="error">Erreur: ${err.message}</div>`;
+  }
 }
 
-// ==========================================
-// POSITION PERSONNELLE
-// ==========================================
-
-function displayMyPosition() {
-
-    const box = $('myPosition');
-    const text = $('myPositionText');
-
-    if (!box || !text || !currentUserId) return;
-
-    const index = allPlayers.findIndex(
-        player => player.id === currentUserId
-    );
-
-    if (index === -1) {
-        box.style.display = 'block';
-        text.textContent =
-            'Ton profil ne figure pas encore dans le Top 100.';
-        return;
-    }
-
-    const player = allPlayers[index];
-
-    box.style.display = 'block';
-
-    text.textContent =
-        `#${index + 1} · ${formatXP(player.xp)} XP · Rang ${getRank(Number(player.xp || 0))}`;
-
-}
-
-// ==========================================
-// AFFICHER PLUS
-// ==========================================
-
-function loadMorePlayers() {
-
-    visiblePlayers += PAGE_SIZE;
-
-    if (visiblePlayers > MAX_PLAYERS) {
-        visiblePlayers = MAX_PLAYERS;
-    }
-
-    displayPlayers();
-
-}
-
-// ==========================================
-// ÉVÉNEMENTS
-// ==========================================
-
-document.addEventListener('DOMContentLoaded', () => {
-
-    const button = $('loadMore');
-
-    if (button) {
-        button.addEventListener('click', loadMorePlayers);
-    }
-
-    initializeRanking();
-
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    filter = btn.dataset.f || 'all';
+    visibleCount = 20;
+    renderPodium(getFiltered());
+    renderList();
+  });
 });
+
+if (loadMoreBtn) loadMoreBtn.addEventListener('click', () => { visibleCount += 20; renderList(); });
+load();
