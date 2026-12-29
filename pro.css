@@ -1,0 +1,17 @@
+:root{--o-line:#3b2a58}
+body{font-family:'Rajdhani',system-ui,sans-serif!important;line-height:1.5}
+h1,h2,h3,.logo{font-family:'Orbitron',system-ui,sans-serif;text-wrap:balance}
+a,button,input,select,textarea{font-family:inherit}
+button,.primary-btn,.secondary-btn{min-height:44px}
+:focus-visible{outline:2px solid #ffb15c;outline-offset:3px}
+button:disabled{opacity:.55;cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.o-wrap{max-width:900px;margin:auto;padding:24px 16px 60px}
+.o-top{display:flex;justify-content:space-between;gap:12px;padding:16px;border-bottom:1px solid var(--o-line)}
+.o-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.o-item{background:#130d21;border:1px solid var(--o-line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.o-item img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.o-item .primary-btn{margin-top:auto;text-align:center;border:0;cursor:pointer}
+.o-price{color:#ffb15c;font-weight:700;font-size:22px}
+.o-field{display:block;width:100%;margin:8px 0;padding:12px;background:#0b0815;border:1px solid var(--o-line);border-radius:8px;color:#fff}
+progress{width:100%;accent-color:#a45dff}

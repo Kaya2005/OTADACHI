@@ -1,0 +1,11 @@
+{
+  "name": "OTAWORLD",
+  "short_name": "OTAWORLD",
+  "start_url": "/pages/dashboard.html",
+  "display": "standalone",
+  "background_color": "#080611",
+  "theme_color": "#080611",
+  "icons": [
+    { "src": "/assets/races/dragon.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any" }
+  ]
+}

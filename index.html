@@ -4,278 +4,166 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080611">
-    <meta name="description" content="OTADACHI - Guilde des Chasseurs Otaku RDC. Le système ne dort jamais.">
-    <title>OTADACHI — Le système ne dort jamais</title>
-
+    <meta name="description" content="OTAWORLD - Guilde des Chasseurs Otaku RDC. Le système ne dort jamais.">
+    <title>OTAWORLD — Le système ne dort jamais</title>
     <link rel="stylesheet" href="style.css">
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        system: '#090713',
-                        violet: '#9B5CFF',
-                        orange: '#FF8A24'
-                    }
-                }
-            }
-        };
-    </script>
+    <link rel="prefetch" href="pages/dashboard.html">
+    <link rel="prefetch" href="pages/profil.html">
+    <style>
+      .user-card{display:none;background:linear-gradient(145deg,#1a1030,#100b1b);border:1px solid #633d8a;border-radius:14px;padding:20px;text-align:center;box-shadow:0 0 30px #8c42ff22}
+      .user-avatar{width:100px;height:100px;margin:0 auto 12px;border-radius:50%;border:3px solid #a45dff;background:#29163d;display:grid;place-items:center;font-size:40px;overflow:hidden}
+      .user-avatar img{width:100%;height:100%;object-fit:cover}
+    </style>
+<link rel="stylesheet" href="pro.css">
 </head>
-
 <body>
-
     <div class="system-grid"></div>
-
     <header class="navbar">
-        <a href="index.html" class="logo">
-            ⚔ OTADACHI
-        </a>
-
+        <a href="index.html" class="logo">⚔ OTAWORLD</a>
         <nav>
             <a href="#univers">Univers</a>
             <a href="#races">Races</a>
             <a href="#rangs">Rangs</a>
             <a href="#anime">Animes</a>
+            <a href="pages/boutique.html">Boutique</a>
         </nav>
-
-        <div class="nav-buttons">
+        <div class="nav-buttons" id="navButtons">
             <a href="pages/login.html" class="login-btn">CONNEXION</a>
             <a href="pages/register.html" class="join-btn">REJOINDRE</a>
         </div>
     </header>
-
     <main>
-
         <section class="hero">
-
             <div class="hero-content">
-
-                <div class="system-label">
-                    <span class="online-dot"></span>
-                    SYSTÈME OTADACHI ACTIVÉ
+                <div class="system-label"><span class="online-dot"></span>SYSTÈME OTAWORLD ACTIVÉ</div>
+                <p class="hero-small">GUILDE DES CHASSEURS OTAKU — RDC</p>
+                <div id="userCard" class="user-card">
+                    <div class="user-avatar" id="avatar">⚔</div>
+                    <div id="name" style="font-size:22px;font-weight:bold">Chasseur</div>
+                    <div id="rank" style="display:inline-block;margin-top:10px;padding:7px 20px;border-radius:5px;background:#44236a;color:#d6b3ff;font-weight:bold">RANG E</div>
+                    <div id="xp" style="color:#ff9b49;font-size:20px;font-weight:bold;margin-top:10px">0 XP</div>
+                    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px">
+                      <div style="background:#0b0814;border:1px solid #38264c;padding:10px;border-radius:8px"><small style="color:#a99bb9;font-size:10px">NIVEAU</small><strong id="level" style="display:block;color:#c18aff">1</strong></div>
+                      <div style="background:#0b0814;border:1px solid #38264c;padding:10px;border-radius:8px"><small style="color:#a99bb9;font-size:10px">PLACE</small><strong id="place" style="display:block;color:#c18aff">#--</strong></div>
+                      <div style="background:#0b0814;border:1px solid #38264c;padding:10px;border-radius:8px"><small style="color:#a99bb9;font-size:10px">ROYAUME</small><strong id="kingdom" style="display:block;color:#c18aff;font-size:11px">---</strong></div>
+                    </div>
+                    <a href="pages/dashboard.html" class="primary-btn" style="display:block;margin-top:16px">ENTRER DANS LE SYSTÈME ⚔</a>
                 </div>
-
-                <p class="hero-small">
-                    GUILDE DES CHASSEURS OTAKU — RDC
-                </p>
-
-                <h1>
-                    LE SYSTÈME<br>
-                    <span>S'ÉVEILLE.</span>
-                </h1>
-
-                <p class="hero-description">
-                    Bienvenue dans OTADACHI, la guilde où les
-                    passionnés d'animes deviennent des chasseurs
-                    légendaires.
-                </p>
-
-                <div class="hero-actions">
-                    <a href="pages/register.html" class="primary-btn">
-                        ⚔ REJOINDRE LA GUILDE
-                    </a>
-
-                    <a href="pages/login.html" class="secondary-btn">
-                        CONNEXION
-                    </a>
+                <div id="guestHero">
+                    <h1>LE SYSTÈME<br><span>S'ÉVEILLE.</span></h1>
+                    <p class="hero-description">Bienvenue dans OTAWORLD, la guilde où les passionnés d'animes deviennent des chasseurs légendaires.</p>
+                    <div class="hero-actions">
+                        <a href="pages/register.html" class="primary-btn">⚔ REJOINDRE LA GUILDE</a>
+                        <a href="pages/login.html" class="secondary-btn">CONNEXION</a>
+                    </div>
                 </div>
-
                 <div class="hero-status">
-                    <div>
-                        <span class="status-number" id="hunterCount">---</span>
-                        <span class="status-label">CHASSEURS</span>
-                    </div>
-
-                    <div>
-                        <span class="status-number">05</span>
-                        <span class="status-label">ROYAUMES</span>
-                    </div>
-
-                    <div>
-                        <span class="status-number">09</span>
-                        <span class="status-label">RANGS</span>
-                    </div>
+                    <div><span class="status-number" id="hunterCount">---</span><span class="status-label">CHASSEURS</span></div>
+                    <div><span class="status-number">08</span><span class="status-label">ROYAUMES</span></div>
+                    <div><span class="status-number">10</span><span class="status-label">RANGS</span></div>
                 </div>
-
             </div>
-
             <div class="hero-visual">
-                <div class="magic-circle">
-                    <div class="circle-inner">
-                        <span>⚔</span>
-                        <strong>OTADACHI</strong>
-                        <small>HUNTER SYSTEM</small>
-                    </div>
-                </div>
-
-                <div class="floating-card">
-                    <span>◈ NOTIFICATION DU SYSTÈME</span>
-                    <p>Un nouveau monde vous attend...</p>
-                </div>
+                <div class="magic-circle"><div class="circle-inner"><span>⚔</span><strong>OTAWORLD</strong><small>HUNTER SYSTEM</small></div></div>
+                <div class="floating-card"><span>◈ NOTIFICATION DU SYSTÈME</span><p>Un nouveau monde vous attend...</p></div>
             </div>
-
         </section>
-
         <section class="section" id="univers">
-
-            <div class="section-heading">
-                <span class="section-tag">01 — LE MONDE</span>
-                <h2>ENTRE DANS <span>LE SYSTÈME</span></h2>
-                <p>
-                    Un univers. Cinq peuples. Une seule guilde.
-                    Ton aventure commence ici.
-                </p>
-            </div>
-
+            <div class="section-heading"><span class="section-tag">01 — LE MONDE</span><h2>ENTRE DANS <span>LE SYSTÈME</span></h2><p>Un univers. Huit peuples. Une seule guilde. Ton aventure commence ici.</p></div>
             <div class="feature-grid">
-
-                <article class="feature-card">
-                    <div class="feature-icon">⚔️</div>
-                    <h3>DEVENEZ CHASSEUR</h3>
-                    <p>
-                        Crée ton identité, passe ton éveil et
-                        découvre ton potentiel.
-                    </p>
-                </article>
-
-                <article class="feature-card">
-                    <div class="feature-icon">🔮</div>
-                    <h3>GAGNE DE L'XP</h3>
-                    <p>
-                        Participe aux quiz et aux missions
-                        pour devenir plus puissant.
-                    </p>
-                </article>
-
-                <article class="feature-card">
-                    <div class="feature-icon">🏆</div>
-                    <h3>DOMINE LE CLASSEMENT</h3>
-                    <p>
-                        Affronte les autres chasseurs et
-                        deviens une légende.
-                    </p>
-                </article>
-
+                <article class="feature-card"><div class="feature-icon">⚔️</div><h3>DEVENEZ CHASSEUR</h3><p>Crée ton identité, passe ton éveil et découvre ton potentiel.</p></article>
+                <article class="feature-card"><div class="feature-icon">🔮</div><h3>GAGNE DE L'XP</h3><p>Participe aux quiz et aux missions pour devenir plus puissant.</p></article>
+                <article class="feature-card"><div class="feature-icon">🏆</div><h3>DOMINE LE CLASSEMENT</h3><p>Affronte les autres chasseurs et deviens une légende.</p></article>
             </div>
-
         </section>
-
         <section class="section" id="races">
-
-            <div class="section-heading">
-                <span class="section-tag">02 — LES PEUPLES</span>
-                <h2>LES CINQ <span>RACES</span></h2>
-                <p>Choisis ton peuple. Écris ton histoire.</p>
-            </div>
-
+            <div class="section-heading"><span class="section-tag">02 — LES PEUPLES</span><h2>LES HUIT <span>RACES</span></h2><p>Choisis ton peuple. Écris ton histoire.</p></div>
             <div class="race-grid">
-
-                <article class="race-card human">
-                    <div class="race-symbol">🧑</div>
-                    <h3>HUMAIN</h3>
-                    <p>Royaume des Humains</p>
-                    <span>FORCE DE VOLONTÉ</span>
-                </article>
-
-                <article class="race-card elf">
-                    <div class="race-symbol">🧝</div>
-                    <h3>ELFE</h3>
-                    <p>Royaume des Elfes</p>
-                    <span>ESPRIT ANCESTRAL</span>
-                </article>
-
-                <article class="race-card demon">
-                    <div class="race-symbol">😈</div>
-                    <h3>DÉMON</h3>
-                    <p>Royaume des Démons</p>
-                    <span>PUISSANCE OBSCURE</span>
-                </article>
-
-                <article class="race-card beast">
-                    <div class="race-symbol">🐺</div>
-                    <h3>SEMI-HUMAIN</h3>
-                    <p>Royaume des Semi-humains</p>
-                    <span>INSTINCT SAUVAGE</span>
-                </article>
-
-                <article class="race-card vampire">
-                    <div class="race-symbol">🧛</div>
-                    <h3>VAMPIRE</h3>
-                    <p>Royaume des Vampires</p>
-                    <span>SANG ANCESTRAL</span>
-                </article>
-
+                <article class="race-card human"><div class="race-symbol">🧑</div><h3>HUMAIN</h3><p>Royaume des Humains</p><span>FORCE DE VOLONTÉ</span></article>
+                <article class="race-card elf"><div class="race-symbol">🧝</div><h3>ELFE</h3><p>Royaume des Elfes</p><span>ESPRIT ANCESTRAL</span></article>
+                <article class="race-card demon"><div class="race-symbol">😈</div><h3>DÉMON</h3><p>Royaume des Démons</p><span>PUISSANCE OBSCURE</span></article>
+                <article class="race-card vampire"><div class="race-symbol">🧛</div><h3>VAMPIRE</h3><p>Royaume des Vampires</p><span>SANG ANCESTRAL</span></article>
+                <article class="race-card"><div class="race-symbol">😇</div><h3>ANGE</h3><p>Royaume des Anges</p><span>LUMIÈRE DIVINE</span></article>
+                <article class="race-card"><div class="race-symbol">👻</div><h3>ESPRIT</h3><p>Royaume des Esprits</p><span>ÂME ÉTERNELLE</span></article>
+                <article class="race-card"><div class="race-symbol">🐉</div><h3>DRAGON</h3><p>Royaume des Dragons</p><span>SOUFFLE ANCESTRAL</span></article>
+                <article class="race-card"><div class="race-symbol">🤖</div><h3>CYBORG</h3><p>Royaume des Machines</p><span>LOGIQUE ABSOLUE</span></article>
             </div>
-
         </section>
-
         <section class="section" id="rangs">
-
-            <div class="section-heading">
-                <span class="section-tag">03 — HIÉRARCHIE</span>
-                <h2>LES RANGS DES <span>CHASSEURS</span></h2>
-                <p>Chaque expérience te rapproche de la légende.</p>
-            </div>
-
-            <div class="rank-grid">
-                <div class="rank-item">F</div>
-                <div class="rank-item">E</div>
-                <div class="rank-item">D</div>
-                <div class="rank-item">C</div>
-                <div class="rank-item">B</div>
-                <div class="rank-item">A</div>
-                <div class="rank-item special">S</div>
-                <div class="rank-item special">SS</div>
-                <div class="rank-item legendary">SSS</div>
-            </div>
-
+            <div class="section-heading"><span class="section-tag">03 — HIÉRARCHIE</span><h2>LES RANGS DES <span>CHASSEURS</span></h2><p>Chaque expérience te rapproche de la légende.</p></div>
+            <div class="rank-grid"><div class="rank-item">E</div><div class="rank-item">D</div><div class="rank-item">C</div><div class="rank-item">B</div><div class="rank-item">A</div><div class="rank-item special">S</div><div class="rank-item special">SS</div><div class="rank-item legendary">SSS</div><div class="rank-item legendary">NATION</div><div class="rank-item legendary">LÉGENDAIRE</div></div>
         </section>
-
         <section class="section" id="anime">
-
-            <div class="section-heading">
-                <span class="section-tag">04 — BIBLIOTHÈQUE</span>
-                <h2>UNIVERS <span>ANIME</span></h2>
-                <p>
-                    Découvre les univers qui inspirent
-                    les chasseurs.
-                </p>
-            </div>
-
-            <div class="anime-preview">
-                <div>🍥 NARUTO</div>
-                <div>🏴‍☠️ ONE PIECE</div>
-                <div>🐉 DRAGON BALL</div>
-                <div>⚔️ SOLO LEVELING</div>
-                <div>👁 JUJUTSU KAISEN</div>
-            </div>
-
-            <a href="pages/anime.html" class="primary-btn">
-                EXPLORER LE CATALOGUE
-            </a>
-
+            <div class="section-heading"><span class="section-tag">04 — BIBLIOTHÈQUE</span><h2>UNIVERS <span>ANIME</span></h2><p>Découvre les univers qui inspirent les chasseurs.</p></div>
+            <div class="anime-preview"><div>🍥 NARUTO</div><div>🏴‍☠️ ONE PIECE</div><div>🐉 DRAGON BALL</div><div>⚔️ SOLO LEVELING</div><div>👁 JUJUTSU KAISEN</div></div>
+            <a href="pages/animes.html" class="primary-btn">EXPLORER LE CATALOGUE</a>
         </section>
-
+        <section class="section"><div class="section-heading"><h2>QUÊTES ET <span>BOUTIQUE</span></h2><p>Relève cinq quêtes chaque jour et découvre les articles de la communauté.</p></div><a href="pages/quetes.html" class="primary-btn">VOIR LES QUÊTES</a> <a href="pages/boutique.html" class="secondary-btn">VISITER LA BOUTIQUE</a></section>
         <section class="final-cta">
             <span class="section-tag">LE MOMENT EST VENU</span>
             <h2>TON ÉVEIL <span>COMMENCE MAINTENANT.</span></h2>
             <p>La guilde attend son prochain chasseur légendaire.</p>
-            <a href="register.html" class="primary-btn">
-                CRÉER MON IDENTITÉ DE CHASSEUR ⚔
-            </a>
+            <a href="pages/register.html" class="primary-btn">CRÉER MON IDENTITÉ DE CHASSEUR ⚔</a>
         </section>
-
     </main>
+    <footer><div class="footer-logo">⚔ OTAWORLD</div><p>GUILDE DES CHASSEURS OTAKU — RDC</p><p>LE SYSTÈME NE DORT JAMAIS.</p><small>© 2026 OTAWORLD. Tous droits réservés.</small></footer>
 
-    <footer>
-        <div class="footer-logo">⚔ OTADACHI</div>
-        <p>GUILDE DES CHASSEURS OTAKU — RDC</p>
-        <p>LE SYSTÈME NE DORT JAMAIS.</p>
-        <small>© 2026 OTADACHI. Tous droits réservés.</small>
-    </footer>
+<script src="js/raphael.js"></script>
+<script type="module">
+import { supabase } from './supabase.js';
+import { getRankFromXP, getLevelFromXP, RANK_COLORS } from './js/config.js';
 
+const $ = id => document.getElementById(id);
+function getKingdom(race){
+  const map = { humain:'Humains', elfe:'Elfes', demon:'Démons', vampire:'Vampires', ange:'Anges', esprit:'Esprits', dragon:'Dragons', cyborg:'Machines' };
+  return map[race] || 'Humains';
+}
+function afficher(prof, place, count){
+  if(count != null) $('hunterCount').textContent = String(count).padStart(2,'0');
+  if(!prof) return;
+  $('guestHero').style.display='none';
+  $('userCard').style.display='block';
+  const name = prof.username || 'Chasseur';
+  const xp = Number(prof.xp || 0);
+  const rank = getRankFromXP(xp);
+  if(prof.avatar_url) $('avatar').innerHTML = `<img src="${prof.avatar_url}">`;
+  $('name').textContent = 'Bienvenue, ' + name + ' 👑';
+  $('rank').textContent = 'RANG ' + rank;
+  $('rank').style.background = RANK_COLORS[rank];
+  $('xp').textContent = xp + ' XP';
+  $('level').textContent = getLevelFromXP(xp);
+  $('kingdom').textContent = getKingdom(prof.race || 'humain');
+  $('place').textContent = place ? '#' + place : '#--';
+  $('navButtons').innerHTML = `<a href="pages/profil.html" style="display:flex;align-items:center;gap:8px;color:white;font-size:12px;font-weight:bold"><span style="width:32px;height:32px;border-radius:50%;overflow:hidden;border:2px solid #a45dff;display:grid;place-items:center;background:#29163d">${prof.avatar_url ? `<img src="${prof.avatar_url}" style="width:100%;height:100%;object-fit:cover">` : '⚔'}</span>${name}</a>`;
+  if(!sessionStorage.getItem('raphael_bienvenue')){
+    sessionStorage.setItem('raphael_bienvenue','1');
+    document.addEventListener('pointerdown', () => parlerRaphael('bienvenue'), { once:true });
+  }
+}
+// 1. BOUM : affichage instantané depuis la mémoire
+try {
+  const cache = JSON.parse(localStorage.getItem('otaworld_home') || 'null');
+  if(cache) afficher(cache.prof, cache.place, cache.count);
+} catch(e){}
+// 2. Mise à jour en arrière-plan, tout en parallèle
+async function load(){
+  const { data:{session} } = await supabase.auth.getSession();
+  const user = session?.user;
+  const countReq = supabase.from('profiles').select('*',{count:'exact',head:true});
+  if(!user){ const {count} = await countReq; if(count!=null) $('hunterCount').textContent = String(count).padStart(2,'0'); return; }
+  const [{count}, {data:prof}, {data:all}] = await Promise.all([
+    countReq,
+    supabase.from('profiles').select('*').eq('id',user.id).single(),
+    supabase.from('profiles').select('id').order('xp',{ascending:false}).limit(100)
+  ]);
+  if(!prof) return;
+  const idx = (all||[]).findIndex(p => p.id === user.id);
+  const place = idx === -1 ? null : idx + 1;
+  afficher(prof, place, count);
+  localStorage.setItem('otaworld_home', JSON.stringify({prof, place, count}));
+  localStorage.setItem('otaworld_profile', JSON.stringify(prof));
+}
+load();
+</script>
 </body>
 </html>
