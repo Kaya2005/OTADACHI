@@ -37,8 +37,8 @@ function boite() {
   if (el) return el;
   el = document.createElement("div");
   el.id = "raphael";
-  el.style.cssText = "position:fixed;left:12px;right:12px;bottom:18px;z-index:9999;max-width:520px;margin:auto;background:#0d0a1a;border:1px solid #6d28d9;border-radius:14px;padding:14px 16px;color:#f5efff;box-shadow:0 0 25px #6d28d966;display:none;font-family:Arial,sans-serif";
-  el.innerHTML = `<div style="color:#c084fc;font-size:11px;font-weight:bold;letter-spacing:2px;margin-bottom:5px">🤖 RAPHAËL</div><div id="raphaelTexte" style="font-size:15px;line-height:1.55"></div>`;
+  el.style.cssText = "position:fixed;left:12px;right:12px;bottom:18px;z-index:9999;max-width:520px;margin:auto;background:#121214;border:1px solid #c93622;border-radius:4px;padding:14px 16px;color:#f1ece1;box-shadow:0 0 25px #6d28d966;display:none;font-family:'Source Sans 3',sans-serif";
+  el.innerHTML = `<div style="color:#cbc5b9;font-size:11px;font-weight:bold;letter-spacing:2px;margin-bottom:5px">🤖 RAPHAËL</div><div id="raphaelTexte" style="font-size:15px;line-height:1.55"></div>`;
   el.onclick = () => {
     el.style.display = "none";
     if (audioActuel) { audioActuel.pause(); audioActuel = null; }

@@ -1,0 +1,15 @@
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;height:100dvh;background:#0b141a!important}
+.topbar{display:flex;gap:12px;align-items:center;padding:10px 14px;background:#202c33!important}
+#messages{flex:1;overflow-y:auto;padding:12px!important;margin:0!important;display:flex;flex-direction:column;gap:4px}
+.day-label{align-self:center;background:#182229;padding:4px 10px;border-radius:6px;font-size:12px;color:#aebac1}
+.message{align-self:flex-start;max-width:82%;margin:0!important}
+.message.mine{align-self:flex-end}
+.message-author{font-size:12px;color:#e0a526}
+.mine .message-author{display:none}
+.bubble{background:#202c33!important;border:0!important;border-radius:8px!important;padding:7px 10px!important;color:#e9edef!important;white-space:pre-wrap;overflow-wrap:anywhere}
+.mine .bubble{background:#005c4b!important}
+.message-meta{font-size:11px;color:#aebac1;text-align:right;white-space:normal}
+#messageForm{position:static!important;display:flex;gap:8px;padding:8px!important;margin:0!important;background:#202c33!important}
+#messageInput{flex:1;resize:none;background:#2a3942!important;border:0!important;border-radius:22px!important;padding:11px 16px;color:#fff;font-size:16px}
+#sendButton{width:46px;height:46px;border:0;border-radius:50%!important;background:#00a884;color:#fff}
