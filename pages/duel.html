@@ -3,70 +3,70 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080611">
+<meta name="theme-color" content="#121214">
 <title>Duel — OTAWORLD</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#080611;color:#f5efff;font-family:Arial,sans-serif;min-height:100vh}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 4%;border-bottom:1px solid #4a1f2b;background:#160a12;position:sticky;top:0;z-index:5}
+body{background:#121214;color:#f1ece1;font-family:'Source Sans 3',sans-serif;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 4%;border-bottom:1px solid #2a2a2f;background:#121214;position:sticky;top:0;z-index:5}
 .logo{color:#ff8a8a;font-weight:bold;font-size:19px;text-decoration:none}
-.back{background:#2b0f14;color:#ffb3b3;border:1px solid #7a2b2b;padding:9px 13px;border-radius:5px;font-size:11px;text-decoration:none}
+.back{background:#2b0f14;color:#ffb3b3;border:1px solid #7a2b2b;padding:9px 13px;border-radius:4px;font-size:11px;text-decoration:none}
 main{max-width:700px;margin:auto;padding:18px 13px 40px}
 h1{font-size:22px;margin-bottom:4px}
-.intro{color:#a99db9;font-size:13px;margin-bottom:16px;line-height:1.6}
-h2{color:#ff9c4b;font-size:12px;letter-spacing:2px;margin:20px 0 12px}
-.chasseur{display:flex;align-items:center;gap:12px;background:#120d20;border:1px solid #392750;border-radius:12px;padding:12px;margin-bottom:9px}
-.ava{width:46px;height:46px;border-radius:50%;background:#25143c;display:grid;place-items:center;font-weight:bold;overflow:hidden;flex-shrink:0}
+.intro{color:#8d8980;font-size:13px;margin-bottom:16px;line-height:1.6}
+h2{color:#e0a526;font-size:12px;letter-spacing:2px;margin:20px 0 12px}
+.chasseur{display:flex;align-items:center;gap:12px;background:#121214;border:1px solid #2a2a2f;border-radius:4px;padding:12px;margin-bottom:9px}
+.ava{width:46px;height:46px;border-radius:50%;background:#1d1d21;display:grid;place-items:center;font-weight:bold;overflow:hidden;flex-shrink:0}
 .ava img{width:100%;height:100%;object-fit:cover}
 .chasseur .infos{flex:1;min-width:0}
 .chasseur .nom{font-weight:bold;overflow-wrap:anywhere}
-.chasseur .sous{color:#a99db9;font-size:12px;margin-top:2px}
-.btn{background:linear-gradient(110deg,#b71c1c,#ff5252);color:#fff;border:0;padding:11px 14px;border-radius:9px;font-weight:bold;font-size:12px;cursor:pointer;flex-shrink:0}
-.btn.vert{background:linear-gradient(110deg,#1b7a43,#25d366)}
-.btn.gris{background:#26152f;color:#a99db9;border:1px solid #392750}
-.vide{text-align:center;color:#a99db9;background:#120d20;border:1px solid #392750;border-radius:12px;padding:22px;font-size:13px;line-height:1.7}
+.chasseur .sous{color:#8d8980;font-size:12px;margin-top:2px}
+.btn{background:linear-gradient(#b71c1c,#b71c1c);color:#fff;border:0;padding:11px 14px;border-radius:4px;font-weight:bold;font-size:12px;cursor:pointer;flex-shrink:0}
+.btn.vert{background:linear-gradient(#1b7a43,#1b7a43)}
+.btn.gris{background:#1d1d21;color:#8d8980;border:1px solid #2a2a2f}
+.vide{text-align:center;color:#8d8980;background:#121214;border:1px solid #2a2a2f;border-radius:4px;padding:22px;font-size:13px;line-height:1.7}
 .modal{display:none;position:fixed;inset:0;background:#000c;z-index:99;align-items:flex-end}
-.boite{background:#160a12;width:100%;max-width:600px;margin:auto;border-radius:18px 18px 0 0;padding:18px;max-height:88dvh;overflow-y:auto}
-.boite h3{margin-bottom:4px}.boite p{color:#a99db9;font-size:13px;margin-bottom:14px}
+.boite{background:#121214;width:100%;max-width:600px;margin:auto;border-radius:4px 18px 0 0;padding:18px;max-height:88dvh;overflow-y:auto}
+.boite h3{margin-bottom:4px}.boite p{color:#8d8980;font-size:13px;margin-bottom:14px}
 .animes{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.animes button{background:#25143c;border:1px solid #4a2b6b;color:#fff;padding:15px 8px;border-radius:11px;font-weight:bold;font-size:14px;cursor:pointer}
+.animes button{background:#1d1d21;border:1px solid #47454d;color:#fff;padding:15px 8px;border-radius:4px;font-weight:bold;font-size:14px;cursor:pointer}
 .animes button.cat{grid-column:1/-1;font-size:16px;padding:17px 8px}
-.fermer{width:100%;margin-top:12px;background:#26152f;border:1px solid #392750;color:#a99db9;padding:13px;border-radius:10px;font-weight:bold;cursor:pointer}
+.fermer{width:100%;margin-top:12px;background:#1d1d21;border:1px solid #2a2a2f;color:#8d8980;padding:13px;border-radius:4px;font-weight:bold;cursor:pointer}
 #arene{display:none}
-.versus{display:flex;align-items:center;gap:10px;background:#160a12;border:1px solid #7a2b2b;border-radius:14px;padding:14px;margin-bottom:14px}
+.versus{display:flex;align-items:center;gap:10px;background:#121214;border:1px solid #7a2b2b;border-radius:4px;padding:14px;margin-bottom:14px}
 .joueur{flex:1;text-align:center;min-width:0}
 .joueur .ava{margin:0 auto 7px;width:56px;height:56px;font-size:20px}
 .joueur .nom{font-weight:bold;font-size:14px;overflow-wrap:anywhere}
-.joueur .score{font-size:34px;font-weight:900;color:#f5b301;line-height:1.1}
+.joueur .score{font-size:34px;font-weight:900;color:#e0a526;line-height:1.1}
 .vs{font-size:22px;font-weight:900;color:#ff5252}
 #compte{text-align:center;font-size:64px;font-weight:900;color:#ff5252;padding:34px 0}
-#questionBoite{display:none;background:#120d20;border:1px solid #392750;border-radius:14px;padding:18px}
-#qNum{color:#ff9c4b;font-size:12px;font-weight:bold;letter-spacing:1px}
-#chrono{height:8px;background:#30213f;border-radius:20px;overflow:hidden;margin:11px 0 16px}
-#chrono div{height:100%;background:linear-gradient(90deg,#ff5252,#f5b301);width:100%}
+#questionBoite{display:none;background:#121214;border:1px solid #2a2a2f;border-radius:4px;padding:18px}
+#qNum{color:#e0a526;font-size:12px;font-weight:bold;letter-spacing:1px}
+#chrono{height:8px;background:#2a2a2f;border-radius:4px;overflow:hidden;margin:11px 0 16px}
+#chrono div{height:100%;background:linear-gradient(#ff5252,#ff5252);width:100%}
 #qTexte{font-size:19px;font-weight:bold;line-height:1.45;margin-bottom:16px}
-.reponse{display:block;width:100%;text-align:left;background:#25143c;border:1px solid #4a2b6b;color:#fff;padding:15px;border-radius:11px;font-size:15px;font-weight:bold;margin-bottom:9px;cursor:pointer}
+.reponse{display:block;width:100%;text-align:left;background:#1d1d21;border:1px solid #47454d;color:#fff;padding:15px;border-radius:4px;font-size:15px;font-weight:bold;margin-bottom:9px;cursor:pointer}
 .reponse:disabled{opacity:.45}
 .reponse.bonne{background:#14532d;border-color:#25d366;opacity:1}
 .reponse.mauvaise{background:#5b1414;border-color:#ff5252;opacity:1}
 #qMessage{text-align:center;font-weight:bold;font-size:15px;min-height:22px;margin-top:8px;line-height:1.5}
-#resultat{display:none;text-align:center;background:#160a12;border:1px solid #7a2b2b;border-radius:14px;padding:28px 18px}
+#resultat{display:none;text-align:center;background:#121214;border:1px solid #7a2b2b;border-radius:4px;padding:28px 18px}
 #resultat .trophee{font-size:58px}#resultat h3{font-size:23px;margin:10px 0}
-#resultat p{color:#a99db9;line-height:1.7;margin-bottom:18px}
-#resultat a{display:inline-block;background:linear-gradient(110deg,#b71c1c,#ff5252);color:#fff;text-decoration:none;font-weight:bold;padding:14px 24px;border-radius:10px}
+#resultat p{color:#8d8980;line-height:1.7;margin-bottom:18px}
+#resultat a{display:inline-block;background:linear-gradient(#b71c1c,#b71c1c);color:#fff;text-decoration:none;font-weight:bold;padding:14px 24px;border-radius:4px}
 </style>
 <link rel="stylesheet" href="../pro.css">
 </head>
 <body>
-<header><a href="../index.html" class="logo">⚔️ DUEL</a><a href="dashboard.html" class="back">← RETOUR</a></header>
+<header><a href="../index.html" class="logo">DUEL</a><a href="dashboard.html" class="back">← RETOUR</a></header>
 <main>
 <div id="salon">
-<h1>⚔️ Arène des Duels</h1>
+<h1>Arène des Duels</h1>
 <p class="intro">Provoque un chasseur, choisis une catégorie et un anime : 10 questions en même temps, le plus rapide gagne.<br>🏅 Tu ne peux provoquer qu'un chasseur du <b>même rang que toi</b>.<br>✅ Bonne réponse <b>+10 XP</b> • ❌ Mauvaise <b>-5 XP</b> et bloqué 5 secondes, même sur la question suivante.<br>💀 Perdu = revanche dans <b>2 heures</b>. Pas d'égalité : 5-5 = <b>mort subite</b>.<br>💀 XP à 0 = récupération <b>5 heures</b>.</p>
-<h2>📩 DÉFIS REÇUS</h2><div id="recus"><div class="vide">⏳ Chargement...</div></div>
-<h2>⚔️ MES DUELS EN COURS</h2><div id="encours"><div class="vide">⏳ Chargement...</div></div>
-<h2>👥 PROVOQUER UN CHASSEUR</h2><div id="chasseurs"><div class="vide">⏳ Chargement...</div></div>
-<h2>💰 MON BILAN XP EN DUEL</h2><div id="bilan"><div class="vide">⏳ Chargement...</div></div>
+<h2>DÉFIS REÇUS</h2><div id="recus"><div class="vide">⏳ Chargement...</div></div>
+<h2>MES DUELS EN COURS</h2><div id="encours"><div class="vide">⏳ Chargement...</div></div>
+<h2>PROVOQUER UN CHASSEUR</h2><div id="chasseurs"><div class="vide">⏳ Chargement...</div></div>
+<h2>MON BILAN XP EN DUEL</h2><div id="bilan"><div class="vide">⏳ Chargement...</div></div>
 </div>
 <div id="arene">
 <div class="versus">
@@ -77,11 +77,11 @@ h2{color:#ff9c4b;font-size:12px;letter-spacing:2px;margin:20px 0 12px}
 <p class="intro" id="areneAnime" style="text-align:center"></p>
 <div id="compte">⏳</div>
 <div id="questionBoite"><div id="qNum"></div><div id="chrono"><div></div></div><div id="qTexte"></div><div id="qReponses"></div><div id="qMessage"></div></div>
-<div id="resultat"><div class="trophee" id="rTrophee">🏆</div><h3 id="rTitre"></h3><p id="rTexte"></p><a href="duel.html">⚔️ RETOUR À L'ARÈNE</a></div>
+<div id="resultat"><div class="trophee" id="rTrophee">🏆</div><h3 id="rTitre"></h3><p id="rTexte"></p><a href="duel.html">RETOUR À L'ARÈNE</a></div>
 </div>
 </main>
 <div class="modal" id="modal"><div class="boite">
-<h3 id="modalTitre">⚔️ Choisir la catégorie</h3><p id="modalTexte"></p>
+<h3 id="modalTitre">Choisir la catégorie</h3><p id="modalTexte"></p>
 <div class="animes" id="animes"></div>
 <button class="fermer" id="modalFermer">Annuler</button>
 </div></div>
@@ -105,7 +105,7 @@ if(xp>=300)return 'C';
 if(xp>=100)return 'D';
 return 'E';
 }
-const RANK_COLORS={E:'#9ca3af',D:'#22c55e',C:'#3b82f6',B:'#a855f7',A:'#f59e0b',S:'#facc15',SS:'#f97316',SSS:'#ef4444',Nation:'#00ffff','Légendaire':'#ff00ff'};
+const RANK_COLORS={E:'#9ca3af',D:'#22c55e',C:'#3b82f6',B:'#c93622',A:'#e0a526',S:'#e0a526',SS:'#e0a526',SSS:'#ef4444',Nation:'#00ffff','Légendaire':'#c93622'};
 
 /* 🧠 QUESTIONS — [question,[A,B,C,D],bonne réponse 0-3] */
 const BANQUE={
@@ -226,14 +226,14 @@ const rang=getRankFromXP(p.xp||0);
 const memeRang=rang===rangMoi;
 return '<div class="chasseur"><div class="ava">'+avaHtml(p.id)+'</div><div class="infos"><div class="nom">'+echapper(p.username||'Chasseur')+'</div><div class="sous">⚡ '+(p.xp||0)+' XP • Rang <b style="color:'+(RANK_COLORS[rang]||'#fff')+'">'+rang+'</b></div></div>'
 +(memeRang
-?'<button class="btn" onclick="provoquer(\''+p.id+'\')">⚔️ PROVOQUER</button>'
-:'<button class="btn gris" disabled>🔒 RANG '+rang+'</button>')
+?'<button class="btn" onclick="provoquer(\''+p.id+'\')">PROVOQUER</button>'
+:'<button class="btn gris" disabled>RANG '+rang+'</button>')
 +'</div>';}).join(''):'<div class="vide">Aucun autre chasseur.</div>';}
 window.provoquer=id=>{
 const rangCible=getRankFromXP(profils[id]?.xp||0);
 if(rangCible!==monRang()){alert('🔒 RANG DIFFÉRENT\nTu es rang '+monRang()+', '+nom(id)+' est rang '+rangCible+'.\nTu ne peux provoquer qu\'un chasseur de ton rang, chasseur.');return;}
 cible=id;$('modalTitre').textContent='⚔️ Choisir la catégorie';$('modalTexte').textContent='Tu provoques '+nom(id)+' (rang '+rangCible+'). Choisis la catégorie :';
-$('animes').innerHTML=Object.keys(BANQUE).map(cat=>'<button class="cat" onclick="choisirCategorie(\''+cat+'\')">'+cat+' <small style="color:#a99db9">('+Object.keys(BANQUE[cat]).length+' animes)</small></button>').join('');
+$('animes').innerHTML=Object.keys(BANQUE).map(cat=>'<button class="cat" onclick="choisirCategorie(\''+cat+'\')">'+cat+' <small style="color:#8d8980">('+Object.keys(BANQUE[cat]).length+' animes)</small></button>').join('');
 $('modal').style.display='flex';};
 window.choisirCategorie=cat=>{const liste=Object.keys(BANQUE[cat]);if(!liste.length){alert(cat+' : bientôt disponible 🔥');return;}
 $('modalTitre').textContent=cat;$('modalTexte').textContent='Choisis l\'anime du duel contre '+nom(cible)+' :';

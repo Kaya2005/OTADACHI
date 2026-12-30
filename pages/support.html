@@ -3,56 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080611">
+<meta name="theme-color" content="#121214">
 <title>Support — OTAWORLD</title>
 <link rel="stylesheet" href="../style.css">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080611;color:#f5efff;font-family:Arial,sans-serif;min-height:100vh;padding-bottom:70px}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 4%;border-bottom:1px solid #352249;background:#100a1c;position:sticky;top:0;z-index:5}
-.logo{color:#bd83ff;font-weight:bold;font-size:19px;text-decoration:none}
-.retour{background:#26152f;color:#d3a5ff;border:1px solid #64354e;padding:9px 13px;border-radius:5px;font-size:11px;text-decoration:none}
+body{margin:0;background:#121214;color:#f1ece1;font-family:'Source Sans 3',sans-serif;min-height:100vh;padding-bottom:70px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 4%;border-bottom:1px solid #2a2a2f;background:#121214;position:sticky;top:0;z-index:5}
+.logo{color:#cbc5b9;font-weight:bold;font-size:19px;text-decoration:none}
+.retour{background:#1d1d21;color:#cbc5b9;border:1px solid #47454d;padding:9px 13px;border-radius:4px;font-size:11px;text-decoration:none}
 main{max-width:600px;margin:auto;padding:18px 16px}
 h1{font-size:21px;margin:0 0 6px}
-.intro{color:#a99db9;font-size:14px;line-height:1.6;margin:0 0 18px}
-textarea{width:100%;background:#0b0814;border:1px solid #392750;color:#f5efff;border-radius:12px;padding:15px;font-size:15px;font-family:Arial,sans-serif;resize:vertical;min-height:140px;line-height:1.55}
-.btn{width:100%;margin-top:12px;background:linear-gradient(110deg,#7135d6,#a45dff);color:#fff;border:0;padding:15px;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
+.intro{color:#8d8980;font-size:14px;line-height:1.6;margin:0 0 18px}
+textarea{width:100%;background:#121214;border:1px solid #2a2a2f;color:#f1ece1;border-radius:4px;padding:15px;font-size:15px;font-family:'Source Sans 3',sans-serif;resize:vertical;min-height:140px;line-height:1.55}
+.btn{width:100%;margin-top:12px;background:linear-gradient(#c93622,#c93622);color:#fff;border:0;padding:15px;border-radius:4px;font-weight:bold;font-size:16px;cursor:pointer}
 .btn:disabled{opacity:.5}
-.section-title{color:#ff9c4b;font-size:12px;letter-spacing:2px;margin:28px 0 12px}
-.ticket{background:#120d20;border:1px solid #2a1c3d;border-radius:12px;padding:15px;margin-bottom:12px}
+.section-title{color:#e0a526;font-size:12px;letter-spacing:2px;margin:28px 0 12px}
+.ticket{background:#121214;border:1px solid #2a2a2f;border-radius:4px;padding:15px;margin-bottom:12px}
 .ticket-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
-.statut{font-size:11px;font-weight:bold;padding:4px 10px;border-radius:20px}
-.statut-ouvert{background:#3a1626;color:#ff8b8b}
-.statut-en_cours{background:#3a2a10;color:#ff9b49}
+.statut{font-size:11px;font-weight:bold;padding:4px 10px;border-radius:4px}
+.statut-ouvert{background:#1d1d21;color:#ff8b8b}
+.statut-en_cours{background:#3a2a10;color:#e0a526}
 .statut-resolu{background:#12351f;color:#4ade80}
-.date{color:#a99db9;font-size:11px}
+.date{color:#8d8980;font-size:11px}
 .probleme{font-size:14px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap}
-.reponse{background:#0b0814;border:1px solid #392750;border-left:3px solid #f5b301;border-radius:8px;padding:12px 14px;margin-top:12px;font-size:14px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap}
-.reponse b{color:#f5b301;display:block;margin-bottom:4px;font-size:12px;letter-spacing:1px}
-.vide{text-align:center;color:#a99db9;padding:26px 15px;font-size:13px;line-height:1.7}
-#status{text-align:center;color:#a99db9;font-size:12px;padding:14px}
-.nav-bas{position:fixed;bottom:0;left:0;right:0;background:#100a1c;border-top:1px solid #352249;display:flex;z-index:10}
-.nav-bas a{flex:1;text-align:center;padding:9px 0 7px;color:#a99db9;text-decoration:none;font-size:10px}
+.reponse{background:#121214;border:1px solid #2a2a2f;border-left:3px solid #e0a526;border-radius:4px;padding:12px 14px;margin-top:12px;font-size:14px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap}
+.reponse b{color:#e0a526;display:block;margin-bottom:4px;font-size:12px;letter-spacing:1px}
+.vide{text-align:center;color:#8d8980;padding:26px 15px;font-size:13px;line-height:1.7}
+#status{text-align:center;color:#8d8980;font-size:12px;padding:14px}
+.nav-bas{position:fixed;bottom:0;left:0;right:0;background:#121214;border-top:1px solid #2a2a2f;display:flex;z-index:10}
+.nav-bas a{flex:1;text-align:center;padding:9px 0 7px;color:#8d8980;text-decoration:none;font-size:10px}
 .nav-bas a span{display:block;font-size:21px;margin-bottom:2px}
-.nav-bas a.actif{color:#bd83ff}
-.nav-bas a.plus span{background:linear-gradient(110deg,#7135d6,#a45dff);color:#fff;width:42px;height:42px;line-height:42px;border-radius:50%;margin:-18px auto 2px;font-size:24px;box-shadow:0 4px 14px #7135d688}
+.nav-bas a.actif{color:#cbc5b9}
+.nav-bas a.plus span{background:linear-gradient(#c93622,#c93622);color:#fff;width:42px;height:42px;line-height:42px;border-radius:50%;margin:-18px auto 2px;font-size:24px;box-shadow:0 4px 14px #7135d688}
 </style>
 <link rel="stylesheet" href="../pro.css">
 </head>
 <body>
 <header>
-<a href="../index.html" class="logo">⚔ OTAWORLD</a>
+<a href="../index.html" class="logo">OTAWORLD</a>
 <a href="dashboard.html" class="retour">← RETOUR</a>
 </header>
 <main>
-<h1>🛠️ Support</h1>
+<h1>Support</h1>
 <p class="intro">Un bug ? Un problème avec ton compte ? Quelqu'un qui triche ?
 Écris ton problème ici, le Créateur le lira et te répondra. 👑</p>
 
 <textarea id="probleme" placeholder="Écris ton problème ici...&#10;&#10;Exemple : My Lord, quand je publie ma vidéo elle ne s'affiche pas dans le Fil."></textarea>
-<button class="btn" id="envoyer">📩 Envoyer au Créateur</button>
+<button class="btn" id="envoyer">Envoyer au Créateur</button>
 
-<h2 class="section-title">📬 MES MESSAGES</h2>
+<h2 class="section-title">MES MESSAGES</h2>
 <div id="tickets"></div>
 <div id="status">CHARGEMENT...</div>
 </main>

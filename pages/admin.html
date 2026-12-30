@@ -5,23 +5,23 @@
 <title>Admin | OTAWORLD</title>
 <style>
 *{box-sizing:border-box}
-:root{--fond:#090611;--carte:#14101f;--carte2:#0f0a1a;--bord:#2e2145;--texte:#f4efff;--gris:#a99ab9;--violet:#a45dff;--or:#f5b301;--rouge:#ff4444;--vert:#22c55e;--orange:#ff9b48}
-body{margin:0;background:var(--fond);color:var(--texte);font-family:Arial,sans-serif}
+:root{--fond:#121214;--carte:#121214;--carte2:#121214;--bord:#2a2a2f;--texte:#f1ece1;--gris:#8d8980;--violet:#cbc5b9;--or:#e0a526;--rouge:#ff4444;--vert:#22c55e;--orange:#e0a526}
+body{margin:0;background:var(--fond);color:var(--texte);font-family:'Source Sans 3',sans-serif}
 .c{max-width:820px;margin:auto;padding:0 14px 40px}
 h1{font-size:20px;margin:0}
 h3{font-size:15px;margin:0 0 4px;letter-spacing:.5px}
 .sous{font-size:12px;color:var(--gris);line-height:1.6;margin:0 0 12px}
-input,select,textarea{width:100%;padding:12px;margin:6px 0;background:var(--carte2);border:1px solid var(--bord);color:#fff;border-radius:9px;font-family:Arial;font-size:14px;outline:none}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;background:var(--carte2);border:1px solid var(--bord);color:#fff;border-radius:4px;font-family:'Source Sans 3',sans-serif;font-size:14px;outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--violet)}
-button{padding:11px 14px;background:linear-gradient(130deg,#7135d6,#a45dff);border:none;color:#fff;border-radius:9px;font-weight:bold;cursor:pointer;margin:4px 0;font-size:13px}
+button{padding:11px 14px;background:linear-gradient(#c93622,#c93622);border:none;color:#fff;border-radius:4px;font-weight:bold;cursor:pointer;margin:4px 0;font-size:13px}
 .danger{background:#3a1218;color:#ff8b8b;border:1px solid #5a2430}
 .green{background:var(--vert);color:#000}
 label{font-size:11px;color:var(--orange);letter-spacing:1.5px;font-weight:bold;display:block;margin-top:14px}
-table{width:100%;font-size:12px;border-collapse:collapse}td,th{border-bottom:1px solid #241836;padding:8px;text-align:left}
+table{width:100%;font-size:12px;border-collapse:collapse}td,th{border-bottom:1px solid #1d1d21;padding:8px;text-align:left}
 .sceau{display:inline-block;vertical-align:-3px}
 
 /* 🔐 Écran verrouillé */
-.lock{max-width:400px;margin:70px auto;text-align:center;background:var(--carte);border:1px solid var(--rouge);border-radius:18px;padding:28px 24px}
+.lock{max-width:400px;margin:70px auto;text-align:center;background:var(--carte);border:1px solid var(--rouge);border-radius:4px;padding:28px 24px}
 .lock h1{color:var(--rouge);font-size:22px;margin-bottom:8px}
 
 /* 👑 Barre du haut */
@@ -35,11 +35,11 @@ table{width:100%;font-size:12px;border-collapse:collapse}td,th{border-bottom:1px
 /* 🧭 Navigation */
 .nav{display:flex;gap:7px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
-.nav a{flex-shrink:0;text-decoration:none;color:#d3a5ff;background:var(--carte2);border:1px solid var(--bord);padding:9px 13px;border-radius:20px;font-size:12px;font-weight:bold}
+.nav a{flex-shrink:0;text-decoration:none;color:#cbc5b9;background:var(--carte2);border:1px solid var(--bord);padding:9px 13px;border-radius:4px;font-size:12px;font-weight:bold}
 
 /* 🗂️ Sections */
 .section-titre{font-size:11px;letter-spacing:2.5px;color:var(--gris);font-weight:bold;margin:26px 0 10px}
-.card{background:var(--carte);border:1px solid var(--bord);border-radius:16px;padding:18px;margin:0 0 14px;scroll-margin-top:130px}
+.card{background:var(--carte);border:1px solid var(--bord);border-radius:4px;padding:18px;margin:0 0 14px;scroll-margin-top:130px}
 .grille{display:grid;grid-template-columns:1fr;gap:14px}
 @media(min-width:640px){.grille{grid-template-columns:1fr 1fr}.grille .card{margin:0}}
 #stats{font-size:14px;line-height:1.8;margin:0}
@@ -50,35 +50,35 @@ table{width:100%;font-size:12px;border-collapse:collapse}td,th{border-bottom:1px
 /* 🧠 Tableau des questions */
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0}
 .mode-btn{padding:15px;border:1px solid var(--bord);background:var(--carte2);color:var(--gris);font-size:15px}
-.mode-btn.actif-quiz{border-color:var(--violet);background:#2a1545;color:#fff}
+.mode-btn.actif-quiz{border-color:var(--violet);background:#2a2a2f;color:#fff}
 .mode-btn.actif-duel{border-color:var(--orange);background:#2a1a10;color:#fff}
-.format{background:var(--carte2);border:1px dashed #69458b;border-radius:9px;padding:11px;font-size:12px;color:var(--gris);line-height:1.7;margin:6px 0}
+.format{background:var(--carte2);border:1px dashed #8d8980;border-radius:4px;padding:11px;font-size:12px;color:var(--gris);line-height:1.7;margin:6px 0}
 .format b{color:var(--vert)}
 .btn-large{width:100%;padding:14px;font-size:14px}
-.btn-or{background:linear-gradient(110deg,#b8860b,#f5b301);color:#000}
+.btn-or{background:linear-gradient(#b8860b,#b8860b);color:#000}
 .btn-effacer{background:#2a1015;color:#ff8b8b;border:1px solid #5a2430}
-.chip{padding:9px 12px;border-radius:20px;border:1px solid var(--bord);background:var(--carte2);color:#d3a5ff;font-size:12px;margin:0 6px 8px 0}
-.question-item{background:var(--carte2);border:1px solid #241836;border-radius:11px;padding:13px;margin-bottom:9px}
-.tag{display:inline-block;padding:3px 9px;border-radius:20px;font-weight:bold;font-size:11px;margin-right:6px}
-.tag-quiz{background:#2a1545;color:#c18aff}.tag-duel{background:#2a1a10;color:var(--orange)}
+.chip{padding:9px 12px;border-radius:4px;border:1px solid var(--bord);background:var(--carte2);color:#cbc5b9;font-size:12px;margin:0 6px 8px 0}
+.question-item{background:var(--carte2);border:1px solid #1d1d21;border-radius:4px;padding:13px;margin-bottom:9px}
+.tag{display:inline-block;padding:3px 9px;border-radius:4px;font-weight:bold;font-size:11px;margin-right:6px}
+.tag-quiz{background:#2a2a2f;color:#cbc5b9}.tag-duel{background:#2a1a10;color:var(--orange)}
 .tag-cat{background:var(--carte);color:var(--gris);border:1px solid var(--bord)}
 .q-texte{font-weight:bold;font-size:14px;line-height:1.5;margin-top:6px}
 .q-rep{color:var(--gris);font-size:12px;margin-top:5px;line-height:1.6}
 .q-rep b{color:var(--vert)}
 .q-actions{display:flex;gap:7px;margin-top:11px}
-.q-actions button{flex:1;padding:9px;font-size:12px;background:var(--carte);border:1px solid var(--bord);color:#d3a5ff}
+.q-actions button{flex:1;padding:9px;font-size:12px;background:var(--carte);border:1px solid var(--bord);color:#cbc5b9}
 .q-actions .supprimer{color:#ff8b8b;border-color:#5a2430}
 .inactif{opacity:.45}
 
 /* 🏷️ Tag @ */
 .tag-zone{position:relative}
-#suggestionsTag{display:none;position:absolute;left:0;right:0;top:100%;z-index:60;background:#1a1229;border:1px solid var(--violet);border-radius:11px;overflow:hidden;box-shadow:0 12px 30px #000a}
-#suggestionsTag button{display:flex;align-items:center;gap:10px;width:100%;margin:0;padding:12px;background:none;border-bottom:1px solid #241836;border-radius:0;text-align:left;font-size:14px}
+#suggestionsTag{display:none;position:absolute;left:0;right:0;top:100%;z-index:60;background:#1d1d21;border:1px solid var(--violet);border-radius:4px;overflow:hidden;box-shadow:0 12px 30px #000a}
+#suggestionsTag button{display:flex;align-items:center;gap:10px;width:100%;margin:0;padding:12px;background:none;border-bottom:1px solid #1d1d21;border-radius:0;text-align:left;font-size:14px}
 #suggestionsTag button:last-child{border-bottom:none}
-#suggestionsTag .ava-tag{width:32px;height:32px;border-radius:50%;background:#2a1545;display:grid;place-items:center;overflow:hidden;flex-shrink:0;font-size:13px}
+#suggestionsTag .ava-tag{width:32px;height:32px;border-radius:50%;background:#2a2a2f;display:grid;place-items:center;overflow:hidden;flex-shrink:0;font-size:13px}
 #suggestionsTag .ava-tag img{width:100%;height:100%;object-fit:cover}
 #suggestionsTag small{color:var(--gris);font-weight:normal}
-.retour{display:block;text-align:center;color:#c18aff;margin:22px;font-size:13px;text-decoration:none}
+.retour{display:block;text-align:center;color:#cbc5b9;margin:22px;font-size:13px;text-decoration:none}
 </style>
 <link rel="stylesheet" href="../pro.css">
 </head>
@@ -86,12 +86,12 @@ table{width:100%;font-size:12px;border-collapse:collapse}td,th{border-bottom:1px
 
 <!-- 🔐 VERROU -->
 <div id="lockScreen" class="lock">
-<h1>🔐 ZONE INTERDITE</h1>
+<h1>ZONE INTERDITE</h1>
 <p class="sous">Seul le Roi Momo entre ici.<br>Entre ton code secret.</p>
 <input id="secretInput" type="password" placeholder="Ton code secret..." style="text-align:center;font-size:18px;letter-spacing:3px">
-<button id="unlockBtn" style="width:100%;margin-top:10px">⚔️ DÉVERROUILLER</button>
+<button id="unlockBtn" style="width:100%;margin-top:10px">DÉVERROUILLER</button>
 <p id="lockMsg" style="color:#ff4444;font-size:12px"></p>
-<a href="dashboard.html" style="color:#c18aff;font-size:12px">← Retour Dashboard</a>
+<a href="dashboard.html" style="color:#cbc5b9;font-size:12px">← Retour Dashboard</a>
 </div>
 
 <div id="adminContent" style="display:none">
@@ -103,43 +103,43 @@ table{width:100%;font-size:12px;border-collapse:collapse}td,th{border-bottom:1px
 <div class="titre">👑 ADMIN <span>OTAWORLD</span></div>
 <div id="status">✅ Code correct. Bienvenue, Roi Momo.</div>
 </div>
-<button id="logoutAdminBtn" class="danger">🔒 Verrouiller</button>
+<button id="logoutAdminBtn" class="danger">Verrouiller</button>
 </div>
 <nav class="nav">
-<a href="#sec-stats">📊 Stats</a>
-<a href="#sec-chasseurs">👥 Chasseurs</a>
-<a href="#sec-badges">🏅 Badges</a>
-<a href="#sec-support">🛠️ Support</a>
-<a href="#sec-xp">⚡ Donner XP</a>
-<a href="#sec-quiz">🎮 Quiz</a>
-<a href="#sec-question">❓ Question</a>
-<a href="#carteTableau">🧠⚔️ Tableau</a>
+<a href="#sec-stats">Stats</a>
+<a href="#sec-chasseurs">Chasseurs</a>
+<a href="#sec-badges">Badges</a>
+<a href="#sec-support">Support</a>
+<a href="#sec-xp">Donner XP</a>
+<a href="#sec-quiz">Quiz</a>
+<a href="#sec-question">Question</a>
+<a href="#carteTableau">Tableau</a>
 </nav>
 </div>
 
 <!-- 📊 VUE D'ENSEMBLE -->
 <div class="section-titre">📊 VUE D'ENSEMBLE</div>
-<div class="card" id="sec-stats"><h3>📊 STATISTIQUES</h3><p id="stats">...</p></div>
-<div class="card" id="sec-chasseurs"><h3>👥 CHASSEURS</h3><p class="sous">Tous les comptes du royaume.</p><div id="users"></div></div>
+<div class="card" id="sec-stats"><h3>STATISTIQUES</h3><p id="stats">...</p></div>
+<div class="card" id="sec-chasseurs"><h3>CHASSEURS</h3><p class="sous">Tous les comptes du royaume.</p><div id="users"></div></div>
 
 <!-- 👑 GESTION DES CHASSEURS -->
 <div class="section-titre">👑 GESTION DES CHASSEURS</div>
 
-<div class="card" id="sec-xp"><h3>⚡ DONNER XP</h3>
+<div class="card" id="sec-xp"><h3>DONNER XP</h3>
 <p class="sous">Tape <b>@</b> pour taguer un chasseur, clique sur son nom, puis donne l'XP. Nombre négatif = retirer.</p>
 <div class="tag-zone">
 <input id="targetUser" placeholder="@Pseudo du chasseur" autocomplete="off">
 <div id="suggestionsTag"></div>
 </div>
 <input id="xpAmount" type="number" placeholder="XP à ajouter (ex : 100, ou -50)">
-<button id="giveXpBtn" class="btn-large">⚡ DONNER XP</button>
+<button id="giveXpBtn" class="btn-large">DONNER XP</button>
 <p id="xpMsg" style="font-size:12px;text-align:center"></p>
 </div>
 
-<div class="card" id="sec-badges"><h3>🏅 BADGES DES CHASSEURS</h3>
+<div class="card" id="sec-badges"><h3>BADGES DES CHASSEURS</h3>
 <div class="badges-legende">
-<span><span class="sceau"><svg viewBox="0 0 24 24" width="17" height="17"><path fill="#f5b301" d="M12 1.7l2.5 2 3.2-.3 1.1 3 3 1.1-.3 3.2 2 2.5-2 2.5.3 3.2-3 1.1-1.1 3-3.2-.3-2.5 2-2.5-2-3.2.3-1.1-3-3-1.1.3-3.2-2-2.5 2-2.5-.3-3.2 3-1.1 1.1-3 3.2.3z"/><path fill="#fff" d="M10.6 15.6l-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span> Fondateur</span>
-<span><span class="sceau"><svg viewBox="0 0 24 24" width="17" height="17"><path fill="#a45dff" d="M12 1.7l2.5 2 3.2-.3 1.1 3 3 1.1-.3 3.2 2 2.5-2 2.5.3 3.2-3 1.1-1.1 3-3.2-.3-2.5 2-2.5-2-3.2.3-1.1-3-3-1.1.3-3.2-2-2.5 2-2.5-.3-3.2 3-1.1 1.1-3 3.2.3z"/><path fill="#fff" d="M10.6 15.6l-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span> Équipe</span>
+<span><span class="sceau"><svg viewBox="0 0 24 24" width="17" height="17"><path fill="#e0a526" d="M12 1.7l2.5 2 3.2-.3 1.1 3 3 1.1-.3 3.2 2 2.5-2 2.5.3 3.2-3 1.1-1.1 3-3.2-.3-2.5 2-2.5-2-3.2.3-1.1-3-3-1.1.3-3.2-2-2.5 2-2.5-.3-3.2 3-1.1 1.1-3 3.2.3z"/><path fill="#fff" d="M10.6 15.6l-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span> Fondateur</span>
+<span><span class="sceau"><svg viewBox="0 0 24 24" width="17" height="17"><path fill="#cbc5b9" d="M12 1.7l2.5 2 3.2-.3 1.1 3 3 1.1-.3 3.2 2 2.5-2 2.5.3 3.2-3 1.1-1.1 3-3.2-.3-2.5 2-2.5-2-3.2.3-1.1-3-3-1.1.3-3.2-2-2.5 2-2.5-.3-3.2 3-1.1 1.1-3 3.2.3z"/><path fill="#fff" d="M10.6 15.6l-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span> Équipe</span>
 <span><span class="sceau"><svg viewBox="0 0 24 24" width="17" height="17"><path fill="#0095f6" d="M12 1.7l2.5 2 3.2-.3 1.1 3 3 1.1-.3 3.2 2 2.5-2 2.5.3 3.2-3 1.1-1.1 3-3.2-.3-2.5 2-2.5-2-3.2.3-1.1-3-3-1.1.3-3.2-2-2.5 2-2.5-.3-3.2 3-1.1 1.1-3 3.2.3z"/><path fill="#fff" d="M10.6 15.6l-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span> Pro</span>
 </div>
 <p class="sous">Donne ou retire à qui tu veux, My Lord.</p>
@@ -148,7 +148,7 @@ table{width:100%;font-size:12px;border-collapse:collapse}td,th{border-bottom:1px
 <div id="chasseursBadge"><p class="sous">Chargement des chasseurs...</p></div>
 </div>
 
-<div class="card" id="sec-support"><h3>🛠️ SUPPORT — PROBLÈMES DES CHASSEURS</h3>
+<div class="card" id="sec-support"><h3>SUPPORT — PROBLÈMES DES CHASSEURS</h3>
 <p class="sous">🔴 Ouvert • 🟠 En cours • 🟢 Résolu. Écris ta réponse, le chasseur la verra sur sa page Support.</p>
 <div id="ticketsSupport"><p class="sous">Chargement des tickets...</p></div>
 </div>
@@ -157,16 +157,16 @@ table{width:100%;font-size:12px;border-collapse:collapse}td,th{border-bottom:1px
 <div class="section-titre">🧠 CONTENU — QUIZ & QUESTIONS</div>
 
 <div class="grille">
-<div class="card" id="sec-quiz"><h3>🎮 CRÉER UN QUIZ</h3>
+<div class="card" id="sec-quiz"><h3>CRÉER UN QUIZ</h3>
 <p class="sous">Un nouveau quiz pour les chasseurs.</p>
 <input id="quizTitle" placeholder="Titre : ex Quiz Naruto">
 <input id="quizDesc" placeholder="Description">
 <select id="quizDiff"><option>Facile</option><option>Moyen</option><option>Difficile</option><option>Légendaire</option></select>
-<button id="createQuizBtn" class="btn-large">➕ CRÉER LE QUIZ</button>
+<button id="createQuizBtn" class="btn-large">CRÉER LE QUIZ</button>
 <div id="quizList"></div>
 </div>
 
-<div class="card" id="sec-question"><h3>❓ AJOUTER UNE QUESTION</h3>
+<div class="card" id="sec-question"><h3>AJOUTER UNE QUESTION</h3>
 <p class="sous">Choisis l'anime parmi les 200. Si un joueur l'avait terminé ✅, il se débloquera en 🔥 NOUVELLES QUESTIONS.</p>
 <label>01 — ANIME DE LA QUESTION</label>
 <select id="animeSelect"><option value="">-- Choisis un anime (200) --</option></select>
@@ -178,22 +178,22 @@ table{width:100%;font-size:12px;border-collapse:collapse}td,th{border-bottom:1px
 <input id="q2" placeholder="Réponse 2">
 <input id="q3" placeholder="Réponse 3">
 <input id="q4" placeholder="Réponse 4">
-<button id="addQBtn" class="green btn-large">➕ AJOUTER QUESTION</button>
+<button id="addQBtn" class="green btn-large">AJOUTER QUESTION</button>
 <p id="qMsg" style="font-size:12px;color:#22c55e"></p>
 </div>
 </div>
 
 <!-- 🧠⚔️ TABLEAU DES QUESTIONS -->
 <div class="card" id="carteTableau" style="margin-top:14px">
-<h3 id="titreTableau">🧠⚔️ TABLEAU QUIZ & DUEL — COLLER EN MASSE</h3>
+<h3 id="titreTableau">TABLEAU QUIZ & DUEL — COLLER EN MASSE</h3>
 <p class="sous">Colle 10, 50, 100 questions d'un coup. Vois les anciennes avec leurs réponses, retire-les, colle les nouvelles. Les chasseurs ne tomberont pas toujours sur les mêmes.</p>
-<p id="compteurQuestions" style="text-align:center;color:#f5b301;font-weight:bold;font-size:13px">Chargement...</p>
+<p id="compteurQuestions" style="text-align:center;color:#e0a526;font-weight:bold;font-size:13px">Chargement...</p>
 <div id="resumeQuestions"></div>
 
 <label>01 — ELLES VONT OÙ ?</label>
 <div class="modes">
-<button type="button" class="mode-btn actif-quiz" id="modeQuizBtn" onclick="choisirModeQ('quiz')">🧠 QUIZ</button>
-<button type="button" class="mode-btn" id="modeDuelBtn" onclick="choisirModeQ('duel')">⚔️ DUEL</button>
+<button type="button" class="mode-btn actif-quiz" id="modeQuizBtn" onclick="choisirModeQ('quiz')">QUIZ</button>
+<button type="button" class="mode-btn" id="modeDuelBtn" onclick="choisirModeQ('duel')">DUEL</button>
 </div>
 
 <label>02 — ANIME / CATÉGORIE</label>
@@ -205,17 +205,17 @@ table{width:100%;font-size:12px;border-collapse:collapse}td,th{border-bottom:1px
 Question ? | <b>Bonne réponse</b> | Fausse 1 | Fausse 2 | Fausse 3<br>
 Ex : Qui est le père de Naruto ? | <b>Minato</b> | Jiraiya | Kakashi | Hiruzen</div>
 <textarea id="zoneColleQ" rows="10" placeholder="Colle tes 100 questions ici..." oninput="compterQ()"></textarea>
-<p id="compteurColleQ" style="text-align:center;font-weight:bold;color:#f5b301;font-size:14px">0 question détectée</p>
+<p id="compteurColleQ" style="text-align:center;font-weight:bold;color:#e0a526;font-size:14px">0 question détectée</p>
 
-<button class="btn-large" id="btnAjouterQ" onclick="envoyerQ(false)">➕ AJOUTER AUX ANCIENNES</button>
-<button class="btn-large btn-or" id="btnRemplacerQ" onclick="envoyerQ(true)">🔄 RETIRER LES ANCIENNES + COLLER CELLES-CI</button>
-<button class="btn-large btn-effacer" onclick="toutEffacerQ()">🗑️ TOUT EFFACER (ce mode + cette catégorie)</button>
+<button class="btn-large" id="btnAjouterQ" onclick="envoyerQ(false)">AJOUTER AUX ANCIENNES</button>
+<button class="btn-large btn-or" id="btnRemplacerQ" onclick="envoyerQ(true)">RETIRER LES ANCIENNES + COLLER CELLES-CI</button>
+<button class="btn-large btn-effacer" onclick="toutEffacerQ()">TOUT EFFACER (ce mode + cette catégorie)</button>
 
 <label>📜 LES ANCIENNES QUESTIONS ET LEURS RÉPONSES</label>
 <div class="modes" style="grid-template-columns:1fr 1fr 1fr">
 <button type="button" class="mode-btn actif-quiz" id="filtreToutQ" onclick="filtrerQ('tout')">Tout</button>
-<button type="button" class="mode-btn" id="filtreQuizQ" onclick="filtrerQ('quiz')">🧠 Quiz</button>
-<button type="button" class="mode-btn" id="filtreDuelQ" onclick="filtrerQ('duel')">⚔️ Duel</button>
+<button type="button" class="mode-btn" id="filtreQuizQ" onclick="filtrerQ('quiz')">Quiz</button>
+<button type="button" class="mode-btn" id="filtreDuelQ" onclick="filtrerQ('duel')">Duel</button>
 </div>
 <input id="rechercheQ" placeholder="🔍 Rechercher un anime ou une question..." oninput="afficherQ()">
 <div id="listeQuestions" style="margin-top:10px"></div>
@@ -274,8 +274,8 @@ $('giveXpBtn').addEventListener('click', async (e) => {
   const montant = parseInt($('xpAmount').value, 10);
   const code = $('secretInput').value;
   const msg = $('xpMsg');
-  if (!pseudo) { msg.textContent = '⚠️ Tape @ et choisis un chasseur.'; msg.style.color = '#ff9b48'; return; }
-  if (!montant) { msg.textContent = '⚠️ Écris un montant d\'XP.'; msg.style.color = '#ff9b48'; return; }
+  if (!pseudo) { msg.textContent = '⚠️ Tape @ et choisis un chasseur.'; msg.style.color = '#e0a526'; return; }
+  if (!montant) { msg.textContent = '⚠️ Écris un montant d\'XP.'; msg.style.color = '#e0a526'; return; }
   $('giveXpBtn').disabled = true;
   $('giveXpBtn').textContent = '⏳ ENVOI...';
   const { data, error } = await supabase.rpc('admin_donner_xp', {
@@ -342,7 +342,7 @@ window.compterQ = () => {
   const { bonnes, mauvaises } = lireColleQ();
   $('compteurColleQ').textContent = '✅ ' + bonnes.length + ' question(s) prête(s)' +
     (mauvaises.length ? ' • ⚠️ lignes ignorées : ' + mauvaises.join(', ') : '');
-  $('compteurColleQ').style.color = bonnes.length ? '#22c55e' : '#f5b301';
+  $('compteurColleQ').style.color = bonnes.length ? '#22c55e' : '#e0a526';
 };
 
 window.modifierQ = (id) => {
@@ -463,9 +463,9 @@ async function chargerQ(){
         const [m, cat] = cle.split('|');
         return '<button class="chip" onclick="voirCategorieQ(\'' + m + '\',\'' +
           echapperQ(cat).replace(/'/g, "\\'") + '\')">' +
-          (m === 'quiz' ? '🧠 ' : '⚔️ ') + echapperQ(cat) + ' : ' + nb + '</button>';
+          (m === 'quiz' ? '' : '') + echapperQ(cat) + ' : ' + nb + '</button>';
       }).join('')
-    : '<p style="color:#a99ab9;font-size:12px">Rien pour le moment. Colle tes premières questions 👇</p>';
+    : '<p style="color:#8d8980;font-size:12px">Rien pour le moment. Colle tes premières questions 👇</p>';
   afficherQ();
 }
 
@@ -476,7 +476,7 @@ window.afficherQ = () => {
     (q.question.toLowerCase().includes(mot) || q.categorie.toLowerCase().includes(mot)));
   if(!liste.length){
     $('listeQuestions').innerHTML =
-      '<p style="text-align:center;color:#a99ab9;font-size:12px">Aucune question ici.</p>';
+      '<p style="text-align:center;color:#8d8980;font-size:12px">Aucune question ici.</p>';
     return;
   }
   $('listeQuestions').innerHTML = liste.slice(0, 100).map(q => {
@@ -488,13 +488,13 @@ window.afficherQ = () => {
       '<div class="q-texte">' + echapperQ(q.question) + '</div>' +
       '<div class="q-rep">' + rep + '</div>' +
       '<div class="q-actions">' +
-      '<button onclick="modifierQ(\'' + q.id + '\')">✏️ Modifier</button>' +
+      '<button onclick="modifierQ(\'' + q.id + '\')">Modifier</button>' +
       '<button onclick="basculerQ(\'' + q.id + '\',' + q.actif + ')">' +
         (q.actif ? '⏸️ Désactiver' : '▶️ Activer') + '</button>' +
-      '<button class="supprimer" onclick="supprimerQ(\'' + q.id + '\')">🗑️ Supprimer</button>' +
+      '<button class="supprimer" onclick="supprimerQ(\'' + q.id + '\')">Supprimer</button>' +
       '</div></div>';
   }).join('') + (liste.length > 100
-    ? '<p style="text-align:center;color:#a99ab9;font-size:12px">... et ' +
+    ? '<p style="text-align:center;color:#8d8980;font-size:12px">... et ' +
       (liste.length - 100) + ' autres. Utilise la recherche.</p>' : '');
 };
 

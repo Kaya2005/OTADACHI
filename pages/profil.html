@@ -3,61 +3,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080611">
+<meta name="theme-color" content="#121214">
 <title>Profil du chasseur — OTAWORLD</title>
 <link rel="stylesheet" href="../style.css">
 <link rel="prefetch" href="dashboard.html">
 <link rel="prefetch" href="classement.html">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080611;color:#f5efff;font-family:Arial,sans-serif}
+body{margin:0;background:#121214;color:#f1ece1;font-family:'Source Sans 3',sans-serif}
 a{text-decoration:none}
-header{padding:16px 5%;display:flex;justify-content:space-between;align-items:center;background:#110b1d;border-bottom:1px solid #39264f}
-.logo{color:#bd83ff;font-weight:bold;font-size:18px}
-.back{color:#c6b5dc;font-size:12px}
+header{padding:16px 5%;display:flex;justify-content:space-between;align-items:center;background:#121214;border-bottom:1px solid #2a2a2f}
+.logo{color:#cbc5b9;font-weight:bold;font-size:18px}
+.back{color:#cbc5b9;font-size:12px}
 main{max-width:650px;margin:auto;padding:22px 15px}
 .heading{text-align:center;margin-bottom:22px}
-.heading small{color:#ff9b49;letter-spacing:2px;font-size:10px}
+.heading small{color:#e0a526;letter-spacing:2px;font-size:10px}
 .heading h1{font-size:23px;margin:10px 0}
-.heading p{color:#a99bb9;font-size:12px}
-.profile-card{background:linear-gradient(145deg,#1a1030,#100b1b);border:1px solid #633d8a;border-radius:12px;overflow:hidden;box-shadow:0 0 30px #8c42ff16}
-.cover{height:145px;background:radial-gradient(ellipse at 50% 0%,#7135d655,transparent 70%),linear-gradient(120deg,#1b1030,#10091c);border-bottom:1px solid #633d8a;background-size:cover;background-position:center;position:relative}
-.cover label{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.65);padding:7px 10px;border-radius:20px;font-size:11px;font-weight:bold;cursor:pointer;border:1px solid #69458b}
+.heading p{color:#8d8980;font-size:12px}
+.profile-card{background:linear-gradient(#1d1d21,#1d1d21);border:1px solid #8d8980;border-radius:4px;overflow:hidden;box-shadow:0 0 30px #8c42ff16}
+.cover{height:145px;background:radial-gradient(ellipse at 50% 0%,#7135d655,transparent 70%),linear-gradient(#1d1d21,#1d1d21);border-bottom:1px solid #8d8980;background-size:cover;background-position:center;position:relative}
+.cover label{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.65);padding:7px 10px;border-radius:4px;font-size:11px;font-weight:bold;cursor:pointer;border:1px solid #8d8980}
 .cover input{display:none}
 .profile-content{padding:0 18px 22px;text-align:center}
 .avatar-wrapper{width:100px;height:100px;margin:-50px auto 12px;position:relative;z-index:2}
-.avatar{width:100%;height:100%;display:grid;place-items:center;border:3px solid #a45dff;border-radius:50%;background:#29163d;font-size:40px;box-shadow:0 0 25px #9b5cff55;overflow:hidden}
+.avatar{width:100%;height:100%;display:grid;place-items:center;border:3px solid #cbc5b9;border-radius:50%;background:#2a2a2f;font-size:40px;box-shadow:0 0 25px #9b5cff55;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover}
 .avatar-actions{display:flex;flex-direction:column;gap:8px;max-width:230px;margin:0 auto 17px}
-.avatar-actions button,.avatar-actions label{padding:11px;border:1px solid #69458b;border-radius:5px;background:#211333;color:#d4b3ff;font-size:10px;font-weight:bold;cursor:pointer;text-align:center}
+.avatar-actions button,.avatar-actions label{padding:11px;border:1px solid #8d8980;border-radius:4px;background:#1d1d21;color:#f1ece1;font-size:10px;font-weight:bold;cursor:pointer;text-align:center}
 .avatar-actions input{display:none}
 .name{font-size:22px;font-weight:bold;overflow-wrap:anywhere}
-.id{color:#93849f;font-size:10px;margin-top:7px;overflow-wrap:anywhere}
-.rank{display:inline-block;margin-top:13px;padding:7px 20px;border-radius:5px;background:#44236a;color:#d6b3ff;font-weight:bold;font-size:13px}
+.id{color:#8d8980;font-size:10px;margin-top:7px;overflow-wrap:anywhere}
+.rank{display:inline-block;margin-top:13px;padding:7px 20px;border-radius:4px;background:#47454d;color:#f1ece1;font-weight:bold;font-size:13px}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
-.stat{background:#0b0814;border:1px solid #38264c;padding:15px;border-radius:8px;text-align:left}
-.stat small{color:#a99bb9;font-size:10px}
+.stat{background:#121214;border:1px solid #2a2a2f;padding:15px;border-radius:4px;text-align:left}
+.stat small{color:#8d8980;font-size:10px}
 .stat strong{display:block;font-size:20px;margin-top:8px;overflow-wrap:anywhere}
-.purple{color:#c18aff}.orange{color:#ff9b49}
-.section{margin-top:18px;background:#120d20;border:1px solid #392750;border-radius:10px;padding:19px}
-.section h2{color:#ff9b49;font-size:12px;letter-spacing:2px;margin:0 0 18px}
-.info{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #30203e;font-size:12px}
+.purple{color:#cbc5b9}.orange{color:#e0a526}
+.section{margin-top:18px;background:#121214;border:1px solid #2a2a2f;border-radius:4px;padding:19px}
+.section h2{color:#e0a526;font-size:12px;letter-spacing:2px;margin:0 0 18px}
+.info{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #2a2a2f;font-size:12px}
 .info:last-child{border:0}
-.info span{color:#a99bb9}
+.info span{color:#8d8980}
 .info strong{text-align:right;overflow-wrap:anywhere;max-width:65%}
-.progress{height:8px;background:#30213f;border-radius:20px;overflow:hidden;margin-top:12px}
-.progress div{height:100%;width:0%;background:linear-gradient(90deg,#7135d6,#c18aff);transition:width .5s ease}
-.button{display:block;width:100%;padding:13px;margin-top:12px;text-align:center;border-radius:5px;font-size:11px;font-weight:bold;border:0;cursor:pointer}
-.primary{background:linear-gradient(110deg,#7135d6,#a45dff);color:white}
-.secondary{border:1px solid #69458b;color:#d4b3ff;background:transparent}
-.edit-input{width:100%;padding:13px;background:#090613;color:white;border:1px solid #69458b;border-radius:5px;outline:none;font-size:13px}
-.edit-input:focus{border-color:#bd83ff;box-shadow:0 0 10px #8c42ff33}
-.hint{color:#93849f;font-size:10px;line-height:1.5;margin-top:9px}
+.progress{height:8px;background:#2a2a2f;border-radius:4px;overflow:hidden;margin-top:12px}
+.progress div{height:100%;width:0%;background:linear-gradient(#c93622,#c93622);transition:width .5s ease}
+.button{display:block;width:100%;padding:13px;margin-top:12px;text-align:center;border-radius:4px;font-size:11px;font-weight:bold;border:0;cursor:pointer}
+.primary{background:linear-gradient(#c93622,#c93622);color:white}
+.secondary{border:1px solid #8d8980;color:#f1ece1;background:transparent}
+.edit-input{width:100%;padding:13px;background:#121214;color:white;border:1px solid #8d8980;border-radius:4px;outline:none;font-size:13px}
+.edit-input:focus{border-color:#cbc5b9;box-shadow:0 0 10px #8c42ff33}
+.hint{color:#8d8980;font-size:10px;line-height:1.5;margin-top:9px}
 .status{text-align:center;color:#aaa;font-size:12px;margin:20px 0;overflow-wrap:anywhere}
-.pill{display:inline-block;background:#211333;border:1px solid #69458b;padding:6px 10px;border-radius:20px;font-size:11px;margin:0 6px 6px 0}
-.awakening-banner{display:none;margin-top:14px;background:linear-gradient(110deg,#7135d6,#ff6a00);padding:13px;border-radius:8px;font-weight:bold;font-size:13px}
+.pill{display:inline-block;background:#1d1d21;border:1px solid #8d8980;padding:6px 10px;border-radius:4px;font-size:11px;margin:0 6px 6px 0}
+.awakening-banner{display:none;margin-top:14px;background:linear-gradient(#c93622,#c93622);padding:13px;border-radius:4px;font-weight:bold;font-size:13px}
 .awakening-banner a{color:#fff;text-decoration:underline}
-.bio-texte{font-size:13px;line-height:1.6;color:#d9cfee;overflow-wrap:anywhere}
+.bio-texte{font-size:13px;line-height:1.6;color:#f1ece1;overflow-wrap:anywhere}
 footer{text-align:center;color:#756b87;padding:25px;font-size:10px}
 @media(max-width:380px){main{padding:18px 11px}.heading h1{font-size:21px}.section{padding:15px}.stat{padding:12px}.cover{height:125px}}
 </style>
@@ -65,7 +65,7 @@ footer{text-align:center;color:#756b87;padding:25px;font-size:10px}
 </head>
 <body>
 <header>
-<a href="../index.html" class="logo">⚔ OTAWORLD</a>
+<a href="../index.html" class="logo">OTAWORLD</a>
 <a href="dashboard.html" class="back">← TABLEAU DE BORD</a>
 </header>
 <main>
@@ -104,7 +104,7 @@ footer{text-align:center;color:#756b87;padding:25px;font-size:10px}
 </section>
 
 <section class="section">
-<h2>⚔ PROGRESSION</h2>
+<h2>PROGRESSION</h2>
 <div class="info"><span>Rang actuel</span><strong id="rankInfo">E</strong></div>
 <div class="info"><span>Race</span><strong id="race">Non éveillé</strong></div>
 <div class="info"><span>XP totale</span><strong id="xpInfo">0 XP</strong></div>
@@ -114,30 +114,30 @@ footer{text-align:center;color:#756b87;padding:25px;font-size:10px}
 </section>
 
 <section class="section">
-<h2>🏯 IDENTITÉ TERRITORIALE</h2>
+<h2>IDENTITÉ TERRITORIALE</h2>
 <div class="info"><span>Royaume</span><strong id="kingdom">---</strong></div>
 <div class="info"><span>Points du royaume</span><strong id="kingdomPoints">0</strong></div>
 <div class="info"><span>Date d'inscription</span><strong id="createdAt">---</strong></div>
 </section>
 
 <section class="section">
-<h2>📝 BIOGRAPHIE</h2>
+<h2>BIOGRAPHIE</h2>
 <p class="bio-texte" id="bioTexte" style="display:none"></p>
 <div id="bioEdition">
 <textarea id="bioInput" class="edit-input" rows="3" placeholder="Raconte ton histoire de chasseur..."></textarea>
-<button class="button primary" id="saveBio">💾 SAUVEGARDER MA BIO</button>
+<button class="button primary" id="saveBio">SAUVEGARDER MA BIO</button>
 <p class="hint">🔒 XP • Niveau • Rang • Récompenses = contrôlés par le SYSTÈME. Tu ne peux pas les modifier.</p>
 </div>
 </section>
 
 <section class="section">
-<h2>🏆 TITRES & BADGES</h2>
+<h2>TITRES & BADGES</h2>
 <div id="titles"><span class="pill">Chasseur débutant</span></div>
 <div id="badges" style="margin-top:8px"><span class="pill">⭐ Éveil à venir</span></div>
 </section>
 
 <section class="section" id="sectionPseudo">
-<h2>✏️ MODIFIER MON PSEUDO</h2>
+<h2>MODIFIER MON PSEUDO</h2>
 <form id="editProfileForm">
 <input type="text" id="editUsername" class="edit-input" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" placeholder="Nouveau pseudo" autocomplete="off" required>
 <p class="hint">Ton pseudo doit contenir entre 3 et 20 caractères. Lettres, chiffres et _ uniquement.</p>
@@ -146,7 +146,7 @@ footer{text-align:center;color:#756b87;padding:25px;font-size:10px}
 </section>
 
 <section class="section" id="sectionCompte">
-<h2>📜 INFORMATIONS DU COMPTE</h2>
+<h2>INFORMATIONS DU COMPTE</h2>
 <div class="info"><span>Adresse email</span><strong id="email">---</strong></div>
 <div class="info"><span>Identifiant</span><strong id="fullId">---</strong></div>
 </section>

@@ -3,82 +3,82 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080611">
+<meta name="theme-color" content="#121214">
 <title>Profil — OTAWORLD</title>
 <link rel="stylesheet" href="../style.css">
 <link rel="prefetch" href="fil.html">
 <link rel="prefetch" href="dashboard.html">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080611;color:#f5efff;font-family:Arial,sans-serif;min-height:100vh;padding-bottom:70px}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 4%;border-bottom:1px solid #352249;background:#100a1c;position:sticky;top:0;z-index:5}
-.logo{color:#bd83ff;font-weight:bold;font-size:19px;text-decoration:none}
-.retour{background:#26152f;color:#d3a5ff;border:1px solid #64354e;padding:9px 13px;border-radius:5px;font-size:11px;text-decoration:none}
+body{margin:0;background:#121214;color:#f1ece1;font-family:'Source Sans 3',sans-serif;min-height:100vh;padding-bottom:70px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 4%;border-bottom:1px solid #2a2a2f;background:#121214;position:sticky;top:0;z-index:5}
+.logo{color:#cbc5b9;font-weight:bold;font-size:19px;text-decoration:none}
+.retour{background:#1d1d21;color:#cbc5b9;border:1px solid #47454d;padding:9px 13px;border-radius:4px;font-size:11px;text-decoration:none}
 main{max-width:600px;margin:auto}
-.entete{text-align:center;padding:28px 16px 20px;border-bottom:8px solid #0d0918}
-.avatar{width:96px;height:96px;margin:auto;border-radius:50%;background:#25143c;border:3px solid #a45dff;display:grid;place-items:center;font-size:42px;overflow:hidden}
+.entete{text-align:center;padding:28px 16px 20px;border-bottom:8px solid #121214}
+.avatar{width:96px;height:96px;margin:auto;border-radius:50%;background:#1d1d21;border:3px solid #cbc5b9;display:grid;place-items:center;font-size:42px;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover}
 .pseudo{font-size:21px;font-weight:bold;margin-top:14px}
 .badge{display:inline-block;vertical-align:-3px;margin-left:2px}
 .badge svg{width:20px;height:20px;display:block}
 .legende .badge svg,.commentaire .badge svg{width:14px;height:14px}
 .titre-badge{font-size:12px;font-weight:bold;margin-top:6px}
-.titre-fondateur{color:#f5b301}
-.titre-equipe{color:#bd83ff}
+.titre-fondateur{color:#e0a526}
+.titre-equipe{color:#cbc5b9}
 .titre-pro{color:#0095f6}
-.infos{color:#a99db9;font-size:13px;margin-top:5px}
+.infos{color:#8d8980;font-size:13px;margin-top:5px}
 .stats{display:flex;justify-content:center;gap:38px;margin:20px 0}
 .stat{text-align:center}
 .stat strong{display:block;font-size:19px}
-.stat small{color:#a99db9;font-size:11px}
-.btn-suivre{background:#ff9b49;color:#000;border:0;padding:12px 44px;border-radius:8px;font-weight:bold;font-size:15px;cursor:pointer}
-.btn-suivre.abonne{background:#26152f;color:#a99db9;border:1px solid #392750}
-.btn-message{display:inline-block;background:#26152f;color:#d3a5ff;border:1px solid #64354e;padding:12px 22px;border-radius:8px;font-weight:bold;font-size:15px;text-decoration:none;margin-left:8px}
-.btn-admin{display:inline-block;background:linear-gradient(110deg,#b8860b,#f5b301);color:#000;padding:12px 26px;border-radius:8px;font-weight:bold;font-size:15px;text-decoration:none}
-.btn-jeu{display:inline-block;margin-top:14px;color:#bd83ff;font-size:13px;text-decoration:none}
-.demande-zone{margin:18px 16px 4px;background:#120d20;border:1px solid #2a1c3d;border-radius:12px;padding:16px;text-align:left}
+.stat small{color:#8d8980;font-size:11px}
+.btn-suivre{background:#e0a526;color:#000;border:0;padding:12px 44px;border-radius:4px;font-weight:bold;font-size:15px;cursor:pointer}
+.btn-suivre.abonne{background:#1d1d21;color:#8d8980;border:1px solid #2a2a2f}
+.btn-message{display:inline-block;background:#1d1d21;color:#cbc5b9;border:1px solid #47454d;padding:12px 22px;border-radius:4px;font-weight:bold;font-size:15px;text-decoration:none;margin-left:8px}
+.btn-admin{display:inline-block;background:linear-gradient(#b8860b,#b8860b);color:#000;padding:12px 26px;border-radius:4px;font-weight:bold;font-size:15px;text-decoration:none}
+.btn-jeu{display:inline-block;margin-top:14px;color:#cbc5b9;font-size:13px;text-decoration:none}
+.demande-zone{margin:18px 16px 4px;background:#121214;border:1px solid #2a2a2f;border-radius:4px;padding:16px;text-align:left}
 .demande-zone h3{margin:0 0 8px;font-size:15px}
-.demande-zone p{color:#a99db9;font-size:13px;line-height:1.6;margin:0 0 12px}
-.demande-zone textarea{width:100%;background:#0b0814;border:1px solid #392750;color:#f5efff;border-radius:8px;padding:12px;font-size:14px;font-family:Arial,sans-serif;resize:vertical}
-.demande-zone button{width:100%;margin-top:10px;background:#0095f6;color:#fff;border:0;padding:13px;border-radius:8px;font-weight:bold;font-size:14px;cursor:pointer}
-.section-title{color:#ff9c4b;font-size:12px;letter-spacing:2px;padding:16px 14px 10px;margin:0}
+.demande-zone p{color:#8d8980;font-size:13px;line-height:1.6;margin:0 0 12px}
+.demande-zone textarea{width:100%;background:#121214;border:1px solid #2a2a2f;color:#f1ece1;border-radius:4px;padding:12px;font-size:14px;font-family:'Source Sans 3',sans-serif;resize:vertical}
+.demande-zone button{width:100%;margin-top:10px;background:#0095f6;color:#fff;border:0;padding:13px;border-radius:4px;font-weight:bold;font-size:14px;cursor:pointer}
+.section-title{color:#e0a526;font-size:12px;letter-spacing:2px;padding:16px 14px 10px;margin:0}
 .grille{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
-.case{position:relative;aspect-ratio:3/4;background:#171025;overflow:hidden;cursor:pointer;border:0;padding:0;color:#fff}
+.case{position:relative;aspect-ratio:3/4;background:#1d1d21;overflow:hidden;cursor:pointer;border:0;padding:0;color:#fff}
 .case img,.case video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.case .debat-case{display:grid;place-items:center;height:100%;text-align:center;padding:8px;font-size:13px;font-weight:bold;color:#ff9b49;pointer-events:none}
+.case .debat-case{display:grid;place-items:center;height:100%;text-align:center;padding:8px;font-size:13px;font-weight:bold;color:#e0a526;pointer-events:none}
 .case .likes{position:absolute;bottom:6px;left:8px;font-size:12px;font-weight:bold;text-shadow:0 1px 4px #000}
-#status{text-align:center;color:#a99db9;font-size:12px;padding:16px}
-#visionneuse{display:none;position:fixed;inset:0;background:#080611;z-index:50;overflow-y:auto;padding-bottom:30px}
-#fermerPub{position:sticky;top:0;display:block;width:100%;text-align:left;background:#100a1c;border:0;border-bottom:1px solid #352249;color:#fff;font-size:16px;font-weight:bold;padding:16px;cursor:pointer;z-index:2}
+#status{text-align:center;color:#8d8980;font-size:12px;padding:16px}
+#visionneuse{display:none;position:fixed;inset:0;background:#121214;z-index:50;overflow-y:auto;padding-bottom:30px}
+#fermerPub{position:sticky;top:0;display:block;width:100%;text-align:left;background:#121214;border:0;border-bottom:1px solid #2a2a2f;color:#fff;font-size:16px;font-weight:bold;padding:16px;cursor:pointer;z-index:2}
 .pub-media{width:100%;display:block;max-height:72vh;object-fit:contain;background:#000}
 .versus{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px}
-.choix{background:#171025;border:1px solid #392750;color:#fff;padding:22px 10px;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer;text-align:center}
-.choix small{display:block;color:#ff9b49;margin-top:8px;font-size:13px}
-.choix.vote{border-color:#ff9b49;background:#2a1a10}
-.compteurs{display:flex;gap:16px;padding:11px 14px 4px;color:#a99db9;font-size:13px}
-.actions{display:flex;border-top:1px solid #2a1c3d;margin:8px 14px 0;padding:4px 0}
-.action{flex:1;background:none;border:0;color:#a99db9;font-size:14px;font-weight:bold;cursor:pointer;padding:10px 0;border-radius:8px}
+.choix{background:#1d1d21;border:1px solid #2a2a2f;color:#fff;padding:22px 10px;border-radius:4px;font-weight:bold;font-size:16px;cursor:pointer;text-align:center}
+.choix small{display:block;color:#e0a526;margin-top:8px;font-size:13px}
+.choix.vote{border-color:#e0a526;background:#2a1a10}
+.compteurs{display:flex;gap:16px;padding:11px 14px 4px;color:#8d8980;font-size:13px}
+.actions{display:flex;border-top:1px solid #2a2a2f;margin:8px 14px 0;padding:4px 0}
+.action{flex:1;background:none;border:0;color:#8d8980;font-size:14px;font-weight:bold;cursor:pointer;padding:10px 0;border-radius:4px}
 .action.like-actif{color:#ff4d6d}
 .legende{padding:6px 14px 14px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
 .legende .titre-pub{font-weight:bold;display:block;margin-bottom:3px}
 .supprimer{color:#ff8b8b;font-size:12px;background:none;border:0;cursor:pointer;padding:0 14px 12px}
-.commentaires{padding:12px 14px;border-top:1px solid #2a1c3d;margin:0 14px}
+.commentaires{padding:12px 14px;border-top:1px solid #2a2a2f;margin:0 14px}
 .commentaire{font-size:13px;line-height:1.5;margin:0 0 9px;overflow-wrap:anywhere}
-.commentaire b{color:#d3a5ff}
+.commentaire b{color:#cbc5b9}
 .com-form{display:flex;gap:8px;margin-top:10px}
-.com-form input{margin:0;flex:1;background:#0b0814;border:1px solid #392750;color:#f5efff;border-radius:8px;padding:12px;font-size:14px;font-family:Arial,sans-serif}
-.com-form button{background:#7135d6;color:#fff;border:0;padding:0 16px;border-radius:8px;font-weight:bold;cursor:pointer}
-.nav-bas{position:fixed;bottom:0;left:0;right:0;background:#100a1c;border-top:1px solid #352249;display:flex;z-index:10}
-.nav-bas a{flex:1;text-align:center;padding:9px 0 7px;color:#a99db9;text-decoration:none;font-size:10px}
+.com-form input{margin:0;flex:1;background:#121214;border:1px solid #2a2a2f;color:#f1ece1;border-radius:4px;padding:12px;font-size:14px;font-family:'Source Sans 3',sans-serif}
+.com-form button{background:#c93622;color:#fff;border:0;padding:0 16px;border-radius:4px;font-weight:bold;cursor:pointer}
+.nav-bas{position:fixed;bottom:0;left:0;right:0;background:#121214;border-top:1px solid #2a2a2f;display:flex;z-index:10}
+.nav-bas a{flex:1;text-align:center;padding:9px 0 7px;color:#8d8980;text-decoration:none;font-size:10px}
 .nav-bas a span{display:block;font-size:21px;margin-bottom:2px}
-.nav-bas a.actif{color:#bd83ff}
-.nav-bas a.plus span{background:linear-gradient(110deg,#7135d6,#a45dff);color:#fff;width:42px;height:42px;line-height:42px;border-radius:50%;margin:-18px auto 2px;font-size:24px;box-shadow:0 4px 14px #7135d688}
+.nav-bas a.actif{color:#cbc5b9}
+.nav-bas a.plus span{background:linear-gradient(#c93622,#c93622);color:#fff;width:42px;height:42px;line-height:42px;border-radius:50%;margin:-18px auto 2px;font-size:24px;box-shadow:0 4px 14px #7135d688}
 </style>
 <link rel="stylesheet" href="../pro.css">
 </head>
 <body>
 <header>
-<a href="../index.html" class="logo">⚔ OTAWORLD</a>
+<a href="../index.html" class="logo">OTAWORLD</a>
 <a href="fil.html" class="retour">← FIL</a>
 </header>
 <main>
@@ -94,9 +94,9 @@ main{max-width:600px;margin:auto}
   </div>
   <div id="zoneBouton"></div>
   <div id="zoneDemande"></div>
-  <a class="btn-jeu" id="lienChasseur" href="profil.html">⚔️ Voir le profil de chasseur (jeu)</a>
+  <a class="btn-jeu" id="lienChasseur" href="profil.html">Voir le profil de chasseur (jeu)</a>
 </section>
-<h2 class="section-title">📱 PUBLICATIONS</h2>
+<h2 class="section-title">PUBLICATIONS</h2>
 <div class="grille" id="grille"></div>
 <div id="status"></div>
 </main>
@@ -134,8 +134,8 @@ function sceau(couleur, titre){
 }
 function badge(p){
   if(!p) return '';
-  if(p.badge === 'fondateur') return sceau('#f5b301', '👑 Créateur d\'OTAWORLD');
-  if(p.badge === 'equipe') return sceau('#a45dff', '⚔️ Équipe OTAWORLD');
+  if(p.badge === 'fondateur') return sceau('#e0a526', '👑 Créateur d\'OTAWORLD');
+  if(p.badge === 'equipe') return sceau('#cbc5b9', '⚔️ Équipe OTAWORLD');
   if(p.badge === 'pro' || p.verified) return sceau('#0095f6', 'Compte professionnel vérifié');
   return '';
 }
@@ -172,11 +172,11 @@ function afficherBouton(){
     $('zoneBouton').innerHTML =
       '<button class="btn-suivre' + (jeSuis ? ' abonne' : '') + '" onclick="suivre()">' +
       (jeSuis ? 'Abonné' : "S'abonner") + '</button>' +
-      '<a class="btn-message" href="messages.html?id=' + cibleId + '">💬 Message</a>';
+      '<a class="btn-message" href="messages.html?id=' + cibleId + '">Message</a>';
     $('zoneDemande').innerHTML = '';
   } else {
     $('zoneBouton').innerHTML = profilCible.badge === 'fondateur'
-      ? '<a class="btn-admin" href="admin-badges.html">👑 Admin des Badges</a>' : '';
+      ? '<a class="btn-admin" href="admin-badges.html">Admin des Badges</a>' : '';
   }
 }
 function afficherGrille(){
@@ -258,19 +258,19 @@ async function afficherDemandeBadge(nbAbonnes){
 
   if(demande && demande.statut === 'en_attente'){
     $('zoneDemande').innerHTML = '<div class="demande-zone">' +
-      '<h3>📩 Demande de badge envoyée</h3>' +
+      '<h3>Demande de badge envoyée</h3>' +
       '<p>Le Créateur examine ta demande. Tu verras le badge apparaître sur ton profil si elle est acceptée.</p></div>';
     return;
   }
   if(nbAbonnes >= 100){
     $('zoneDemande').innerHTML = '<div class="demande-zone">' +
-      '<h3>🏅 Demander le badge professionnel</h3>' +
+      '<h3>Demander le badge professionnel</h3>' +
       '<p>Tu as ' + nbAbonnes + ' abonnés. Écris un message au Créateur pour expliquer pourquoi tu mérites le badge.</p>' +
       '<textarea id="messageDemande" rows="3" placeholder="Bonjour My Lord, je suis créateur de..."></textarea>' +
-      '<button onclick="demanderBadge()">📩 Envoyer ma demande</button></div>';
+      '<button onclick="demanderBadge()">Envoyer ma demande</button></div>';
   } else {
     $('zoneDemande').innerHTML = '<div class="demande-zone">' +
-      '<h3>🏅 Badge professionnel</h3>' +
+      '<h3>Badge professionnel</h3>' +
       '<p>Atteins <b>100 abonnés</b> pour pouvoir demander le badge. ' +
       'Tu en as ' + nbAbonnes + ', encore ' + (100 - nbAbonnes) + ' à conquérir, chasseur. ⚔️</p></div>';
   }
@@ -291,7 +291,7 @@ window.ouvrirPub = async (id) => {
   if(!pubOuverte) return;
   $('visionneuse').style.display = 'block';
   $('visionneuse').scrollTop = 0;
-  $('contenuPub').innerHTML = '<p style="text-align:center;color:#a99db9;padding:30px">Chargement...</p>';
+  $('contenuPub').innerHTML = '<p style="text-align:center;color:#8d8980;padding:30px">Chargement...</p>';
   const [{ data: likes }, { data: coms }, { data: votes }] = await Promise.all([
     supabase.from('publication_likes').select('user_id').eq('publication_id', id),
     supabase.from('publication_commentaires')
@@ -338,8 +338,8 @@ function afficherPub(){
     '<span>💬 ' + pubComs.length + ' commentaires</span></div>' +
     '<div class="actions">' +
     '<button class="action' + (jeLike ? ' like-actif' : '') + '" onclick="liker()">' +
-      (jeLike ? '❤️ J\'aime' : '🤍 J\'aime') + '</button>' +
-    '<button class="action" onclick="document.getElementById(\'inputCom\').focus()">💬 Commenter</button>' +
+      (jeLike ? 'J\'aime' : 'J\'aime') + '</button>' +
+    '<button class="action" onclick="document.getElementById(\'inputCom\').focus()">Commenter</button>' +
     '<button class="action" onclick="partager()">↗️ Partager</button></div>' +
     ((!pub.titre && !pub.contenu) ? '' :
       '<div class="legende">' +
@@ -347,7 +347,7 @@ function afficherPub(){
       '<b>' + echapper(profilCible.username || 'Chasseur') + badge(profilCible) + '</b> ' +
       echapper(pub.contenu || '') + '</div>') +
     (pub.user_id === moi.id
-      ? '<button class="supprimer" onclick="supprimerPub()">🗑️ Supprimer ma publication</button>' : '') +
+      ? '<button class="supprimer" onclick="supprimerPub()">Supprimer ma publication</button>' : '') +
     '<div class="commentaires">' +
     pubComs.map(c =>
       '<p class="commentaire"><b>' + echapper((c.profiles || {}).username || 'Chasseur') +

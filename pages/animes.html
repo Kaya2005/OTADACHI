@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090611">
+<meta name="theme-color" content="#121214">
 <title>Animes — OTAWORLD</title>
 <link rel="preconnect" href="https://api.jikan.moe">
 <link rel="preconnect" href="https://cdn.myanimelist.net">
@@ -11,66 +11,66 @@
 <link rel="prefetch" href="fil.html">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#090611;color:#fff;font-family:Arial,sans-serif;min-height:100vh;padding-bottom:70px}
-header{background:#100b1c;border-bottom:1px solid #39234f;padding:14px 4%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
-.logo{color:#bd83ff;font-size:19px;font-weight:bold;text-decoration:none}
-.back{background:#26152f;color:#d3a5ff;border:1px solid #64354e;padding:9px 13px;border-radius:5px;font-size:11px;text-decoration:none}
+body{background:#121214;color:#fff;font-family:'Source Sans 3',sans-serif;min-height:100vh;padding-bottom:70px}
+header{background:#121214;border-bottom:1px solid #2a2a2f;padding:14px 4%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+.logo{color:#cbc5b9;font-size:19px;font-weight:bold;text-decoration:none}
+.back{background:#1d1d21;color:#cbc5b9;border:1px solid #47454d;padding:9px 13px;border-radius:4px;font-size:11px;text-decoration:none}
 main{max-width:700px;margin:auto;padding:16px 12px}
 h1{font-size:21px;margin-bottom:4px}
-.intro{color:#a99db9;font-size:13px;margin-bottom:14px}
+.intro{color:#8d8980;font-size:13px;margin-bottom:14px}
 .recherche{display:flex;gap:8px;margin-bottom:12px}
-.recherche input{flex:1;min-width:0;background:#120d20;border:1px solid #392750;color:#fff;border-radius:10px;padding:13px 14px;font-size:15px;outline:none}
-.recherche input:focus{border-color:#a45dff}
-.recherche button{background:linear-gradient(110deg,#7135d6,#a45dff);color:#fff;border:0;padding:0 18px;border-radius:10px;font-size:18px;cursor:pointer}
+.recherche input{flex:1;min-width:0;background:#121214;border:1px solid #2a2a2f;color:#fff;border-radius:4px;padding:13px 14px;font-size:15px;outline:none}
+.recherche input:focus{border-color:#cbc5b9}
+.recherche button{background:linear-gradient(#c93622,#c93622);color:#fff;border:0;padding:0 18px;border-radius:4px;font-size:18px;cursor:pointer}
 .onglets{display:flex;gap:8px;margin-bottom:12px}
-.onglet{flex:1;background:#171025;border:1px solid #392750;color:#a99db9;padding:11px 4px;border-radius:10px;font-size:12.5px;font-weight:bold;cursor:pointer}
-.onglet.actif{background:linear-gradient(110deg,#7135d6,#a45dff);color:#fff;border-color:#a45dff}
+.onglet{flex:1;background:#1d1d21;border:1px solid #2a2a2f;color:#8d8980;padding:11px 4px;border-radius:4px;font-size:12.5px;font-weight:bold;cursor:pointer}
+.onglet.actif{background:linear-gradient(#c93622,#c93622);color:#fff;border-color:#cbc5b9}
 .categories{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}
 .categories::-webkit-scrollbar{display:none}
-.categorie{flex-shrink:0;background:#171025;border:1px solid #392750;color:#d3a5ff;padding:9px 16px;border-radius:20px;font-size:13px;font-weight:bold;cursor:pointer}
-.categorie.actif{background:#f5b301;color:#000;border-color:#f5b301}
-.carte{position:relative;height:168px;border-radius:14px;overflow:hidden;margin-bottom:12px;cursor:pointer;background:#171025;border:1px solid #2a1c3d}
+.categorie{flex-shrink:0;background:#1d1d21;border:1px solid #2a2a2f;color:#cbc5b9;padding:9px 16px;border-radius:4px;font-size:13px;font-weight:bold;cursor:pointer}
+.categorie.actif{background:#e0a526;color:#000;border-color:#e0a526}
+.carte{position:relative;height:168px;border-radius:4px;overflow:hidden;margin-bottom:12px;cursor:pointer;background:#1d1d21;border:1px solid #2a2a2f}
 .carte img.fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}
-.carte .voile{position:absolute;inset:0;background:linear-gradient(90deg,#000d 0%,#0008 45%,#0003 75%,#000a 100%)}
+.carte .voile{position:absolute;inset:0;background:linear-gradient(#000d,#000d)}
 .carte .gauche{position:absolute;left:14px;bottom:13px;right:150px}
 .carte .titre{font-size:19px;font-weight:900;line-height:1.2;text-shadow:0 2px 8px #000;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.carte .pilule{display:inline-flex;margin-top:9px;background:#fff;color:#111;border-radius:20px;overflow:hidden;font-size:11px;font-weight:bold}
+.carte .pilule{display:inline-flex;margin-top:9px;background:#fff;color:#111;border-radius:4px;overflow:hidden;font-size:11px;font-weight:bold}
 .carte .pilule span{padding:5px 11px}
 .carte .pilule span+span{background:#111;color:#fff}
 .carte .droite{position:absolute;right:14px;top:12px;text-align:center}
-.carte .rang{width:30px;height:30px;margin:0 auto 4px;border:2px solid #f5b301;color:#f5b301;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:bold;background:#0009}
+.carte .rang{width:30px;height:30px;margin:0 auto 4px;border:2px solid #e0a526;color:#e0a526;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:bold;background:#0009}
 .carte .note{font-size:52px;font-weight:900;line-height:1;text-shadow:0 2px 10px #000}
-.carte .note small{font-size:15px;color:#d8cdea}
-.carte .etoile{color:#f5b301;font-size:17px;vertical-align:22px;margin-right:2px}
-.carte .votes{display:inline-block;margin-top:5px;border:1.5px solid #fff;border-radius:20px;padding:4px 12px;font-size:11px;font-weight:bold;background:#0007}
-#status{text-align:center;color:#a99db9;font-size:13px;padding:26px;line-height:1.7}
-#plus{width:100%;background:#171025;border:1px solid #392750;color:#d3a5ff;padding:14px;border-radius:10px;font-weight:bold;font-size:14px;cursor:pointer;display:none}
+.carte .note small{font-size:15px;color:#f1ece1}
+.carte .etoile{color:#e0a526;font-size:17px;vertical-align:22px;margin-right:2px}
+.carte .votes{display:inline-block;margin-top:5px;border:1.5px solid #fff;border-radius:4px;padding:4px 12px;font-size:11px;font-weight:bold;background:#0007}
+#status{text-align:center;color:#8d8980;font-size:13px;padding:26px;line-height:1.7}
+#plus{width:100%;background:#1d1d21;border:1px solid #2a2a2f;color:#cbc5b9;padding:14px;border-radius:4px;font-weight:bold;font-size:14px;cursor:pointer;display:none}
 .modal{display:none;position:fixed;inset:0;background:#000c;z-index:99;align-items:flex-end}
-.modal-boite{background:#120d20;width:100%;max-width:600px;margin:auto;border-radius:18px 18px 0 0;max-height:88dvh;overflow-y:auto}
+.modal-boite{background:#121214;width:100%;max-width:600px;margin:auto;border-radius:4px 18px 0 0;max-height:88dvh;overflow-y:auto}
 .modal-boite img.banniere{width:100%;height:210px;object-fit:cover;object-position:center 25%}
 .modal-corps{padding:16px}
 .modal-corps h2{font-size:20px;margin-bottom:8px}
 .infos{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
-.infos span{background:#25143c;color:#d3a5ff;padding:6px 11px;border-radius:20px;font-size:12px;font-weight:bold}
-.synopsis{color:#d8cdea;font-size:14px;line-height:1.65}
-.vu{width:100%;margin-top:16px;background:linear-gradient(110deg,#7135d6,#a45dff);color:#fff;border:0;padding:14px;border-radius:10px;font-weight:bold;font-size:15px;cursor:pointer}
+.infos span{background:#1d1d21;color:#cbc5b9;padding:6px 11px;border-radius:4px;font-size:12px;font-weight:bold}
+.synopsis{color:#f1ece1;font-size:14px;line-height:1.65}
+.vu{width:100%;margin-top:16px;background:linear-gradient(#c93622,#c93622);color:#fff;border:0;padding:14px;border-radius:4px;font-weight:bold;font-size:15px;cursor:pointer}
 .vu:disabled{opacity:.55}
-.fermer{width:100%;margin-top:9px;background:#171025;border:1px solid #392750;color:#d3a5ff;padding:13px;border-radius:10px;font-weight:bold;font-size:14px;cursor:pointer}
-.nav-bas{position:fixed;bottom:0;left:0;right:0;background:#100a1c;border-top:1px solid #352249;display:flex;z-index:10}
-.nav-bas a{flex:1;text-align:center;padding:9px 0 7px;color:#a99db9;text-decoration:none;font-size:10px}
+.fermer{width:100%;margin-top:9px;background:#1d1d21;border:1px solid #2a2a2f;color:#cbc5b9;padding:13px;border-radius:4px;font-weight:bold;font-size:14px;cursor:pointer}
+.nav-bas{position:fixed;bottom:0;left:0;right:0;background:#121214;border-top:1px solid #2a2a2f;display:flex;z-index:10}
+.nav-bas a{flex:1;text-align:center;padding:9px 0 7px;color:#8d8980;text-decoration:none;font-size:10px}
 .nav-bas a span{display:block;font-size:21px;margin-bottom:2px}
-.nav-bas a.actif{color:#bd83ff}
-.nav-bas a.plus span{background:linear-gradient(110deg,#7135d6,#a45dff);color:#fff;width:42px;height:42px;line-height:42px;border-radius:50%;margin:-18px auto 2px;font-size:24px;box-shadow:0 4px 14px #7135d688}
+.nav-bas a.actif{color:#cbc5b9}
+.nav-bas a.plus span{background:linear-gradient(#c93622,#c93622);color:#fff;width:42px;height:42px;line-height:42px;border-radius:50%;margin:-18px auto 2px;font-size:24px;box-shadow:0 4px 14px #7135d688}
 </style>
 <link rel="stylesheet" href="../pro.css">
 </head>
 <body>
 <header>
-<a href="../index.html" class="logo">⚔ OTAWORLD</a>
+<a href="../index.html" class="logo">OTAWORLD</a>
 <a href="dashboard.html" class="back">← RETOUR</a>
 </header>
 <main>
-<h1>🎬 Animes</h1>
+<h1>Animes</h1>
 <p class="intro">Les vrais animes, les vraies notes. Données MyAnimeList en direct. ⭐</p>
 
 <div class="recherche">
@@ -79,9 +79,9 @@ h1{font-size:21px;margin-bottom:4px}
 </div>
 
 <div class="onglets">
-<button class="onglet actif" data-mode="top">🏆 TOP MONDIAL</button>
-<button class="onglet" data-mode="saison">🔥 SAISON EN COURS</button>
-<button class="onglet" data-mode="populaire">👑 PLUS POPULAIRES</button>
+<button class="onglet actif" data-mode="top">TOP MONDIAL</button>
+<button class="onglet" data-mode="saison">SAISON EN COURS</button>
+<button class="onglet" data-mode="populaire">PLUS POPULAIRES</button>
 </div>
 
 <div class="categories" id="categories"></div>
@@ -98,7 +98,7 @@ h1{font-size:21px;margin-bottom:4px}
 <h2 id="mTitre"></h2>
 <div class="infos" id="mInfos"></div>
 <p class="synopsis" id="mSynopsis"></p>
-<button class="vu" id="mVu">✅ MARQUER COMME VU — +10 XP</button>
+<button class="vu" id="mVu">MARQUER COMME VU — +10 XP</button>
 <button class="fermer" id="mFermer">Fermer</button>
 </div>
 </div>

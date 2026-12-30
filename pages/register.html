@@ -3,42 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080611">
+<meta name="theme-color" content="#121214">
 <title>Inscription — OTAWORLD</title>
 <link rel="stylesheet" href="../style.css">
 <style>
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; overflow-x: hidden; background: radial-gradient(ellipse at 50% 10%, #24103e 0%, transparent 55%), #080611; color: #f5efff !important; font-family: Arial, sans-serif; }
+body { margin: 0; min-height: 100vh; overflow-x: hidden; background: radial-gradient(ellipse at 50% 10%, #1d1d21 0%, transparent 55%), #121214; color: #f1ece1 !important; font-family:'Source Sans 3',sans-serif; }
 a { text-decoration: none; }
-.register-header { padding: 15px 5%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #302044; }
-.logo { color: #c18aff !important; font-size: 18px; font-weight: bold; }
-.back-link { color: #c7b4e7 !important; font-size: 13px; }
+.register-header { padding: 15px 5%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #2a2a2f; }
+.logo { color: #cbc5b9 !important; font-size: 18px; font-weight: bold; }
+.back-link { color: #cbc5b9 !important; font-size: 13px; }
 .register-container { width: 100%; max-width: 650px; margin: auto; padding: 30px 15px 45px; }
 .register-heading { text-align: center; margin-bottom: 25px; }
-.register-emblem { width: 60px; height: 60px; display: grid; place-items: center; margin: auto auto 14px; border: 1px solid #a45dff; border-radius: 50%; color: #ff963c; font-size: 27px; box-shadow: 0 0 20px #8d42d944; }
+.register-emblem { width: 60px; height: 60px; display: grid; place-items: center; margin: auto auto 14px; border: 1px solid #cbc5b9; border-radius: 50%; color: #e0a526; font-size: 27px; box-shadow: 0 0 20px #8d42d944; }
 .register-heading h1 { color: white !important; font-size: 23px; margin: 0 0 9px; }
-.register-heading h1 span { color: #b879ff !important; }
-.register-heading p { color: #b9adc9 !important; font-size: 13px; margin: 0; }
-.register-card { background: rgba(17,12,31,.96); border: 1px solid #39264f; border-radius: 10px; padding: 22px 18px; box-shadow: 0 10px 35px #0005; }
-.step-title { color: #ff9b48 !important; font-size: 12px; letter-spacing: 2px; margin: 8px 0 19px; }
+.register-heading h1 span { color: #cbc5b9 !important; }
+.register-heading p { color: #cbc5b9 !important; font-size: 13px; margin: 0; }
+.register-card { background: rgba(18,18,20,.96); border: 1px solid #2a2a2f; border-radius:4px; padding: 22px 18px; box-shadow: 0 10px 35px #0005; }
+.step-title { color: #e0a526 !important; font-size: 12px; letter-spacing: 2px; margin: 8px 0 19px; }
 .form-group { margin-bottom: 16px; min-width: 0; }
-.form-group label { display: block; color: #d5c5ec !important; font-size: 11px; font-weight: bold; letter-spacing: 1px; margin-bottom: 7px; }
-.form-group input { display: block; width: 100%; min-width: 0; height: 43px; padding: 0 12px; background: #090613; border: 1px solid #39294f; border-radius: 5px; color: white !important; font-size: 13px; outline: none; }
-.form-group input:focus { border-color: #a45dff; box-shadow: 0 0 10px #a45dff33; }
+.form-group label { display: block; color: #cbc5b9 !important; font-size: 11px; font-weight: bold; letter-spacing: 1px; margin-bottom: 7px; }
+.form-group input { display: block; width: 100%; min-width: 0; height: 43px; padding: 0 12px; background: #121214; border: 1px solid #2a2a2f; border-radius:4px; color: white !important; font-size: 13px; outline: none; }
+.form-group input:focus { border-color: #cbc5b9; box-shadow: 0 0 10px #a45dff33; }
 .form-group input::placeholder { color: #82768f; }
 .password-box { position: relative; width: 100%; }
 .password-box input { padding-right: 65px; }
-.show-password { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: #bd8aff; font-size: 10px; cursor: pointer; }
-.eveil-box { padding: 16px 12px; margin-bottom: 18px; background: #171023; border: 1px dashed #a45dff; border-radius: 7px; text-align: center; color: #c8b8df !important; font-size: 12px; line-height: 1.6; }
+.show-password { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: #cbc5b9; font-size: 10px; cursor: pointer; }
+.eveil-box { padding: 16px 12px; margin-bottom: 18px; background: #1d1d21; border: 1px dashed #cbc5b9; border-radius:4px; text-align: center; color: #cbc5b9 !important; font-size: 12px; line-height: 1.6; }
 .eveil-box b { color: white !important; font-size: 12px; letter-spacing: 1px; }
-.eveil-races { color: #ff9b48 !important; font-weight: bold; margin-top: 8px; display: block; }
-.register-submit { width: 100%; min-height: 46px; padding: 12px; background: linear-gradient(110deg,#7135d6,#a45dff); color: white !important; border: 1px solid #bc91ff; border-radius: 5px; font-size: 11px; font-weight: bold; letter-spacing: 1px; cursor: pointer; box-shadow: 0 0 17px #9b5cff35; }
+.eveil-races { color: #e0a526 !important; font-weight: bold; margin-top: 8px; display: block; }
+.register-submit { width: 100%; min-height: 46px; padding: 12px; background: linear-gradient(#c93622,#c93622); color: white !important; border: 1px solid #cbc5b9; border-radius:4px; font-size: 11px; font-weight: bold; letter-spacing: 1px; cursor: pointer; box-shadow: 0 0 17px #9b5cff35; }
 .register-submit:disabled { opacity: .6; }
-.register-message { display: none; margin-top: 14px; padding: 12px; border-radius: 5px; font-size: 12px; line-height: 1.5; }
+.register-message { display: none; margin-top: 14px; padding: 12px; border-radius:4px; font-size: 12px; line-height: 1.5; }
 .register-message.error { display: block; color: #ff8585; background: #ff32321a; border: 1px solid #ff505044; }
 .register-message.success { display: block; color: #71ffb0; background: #32ff961a; border: 1px solid #32ff9644; }
-.login-link { text-align: center; color: #a99cb9 !important; font-size: 12px; margin-top: 18px; }
-.login-link a { color: #bd8aff !important; font-weight: bold; }
+.login-link { text-align: center; color: #8d8980 !important; font-size: 12px; margin-top: 18px; }
+.login-link a { color: #cbc5b9 !important; font-weight: bold; }
 .system-footer { text-align: center; padding: 18px; color: #81738f !important; font-size: 10px; letter-spacing: 1px; }
 @media(max-width:360px) { .register-container { padding-left: 10px; padding-right: 10px; } .register-card { padding: 17px 12px; } }
 </style>
@@ -46,7 +46,7 @@ a { text-decoration: none; }
 </head>
 <body>
 <header class="register-header">
-    <a href="../index.html" class="logo">⚔ OTAWORLD</a>
+    <a href="../index.html" class="logo">OTAWORLD</a>
     <a href="../index.html" class="back-link">← RETOUR</a>
 </header>
 <main class="register-container">
@@ -87,7 +87,7 @@ a { text-decoration: none; }
                 C'est lui qui te donnera ta vraie Race.
                 <span class="eveil-races">Humain • Elfe • Démon • Vampire<br>Ange • Esprit • Dragon • Cyborg</span>
             </div>
-            <button type="submit" class="register-submit" id="registerButton">CRÉER MON IDENTITÉ ⚔</button>
+            <button type="submit" class="register-submit" id="registerButton">CRÉER MON IDENTITÉ</button>
             <div id="registerMessage" class="register-message" role="status" aria-live="polite"></div>
         </form>
         <div class="login-link">Déjà membre ? <a href="login.html">Se connecter</a></div>

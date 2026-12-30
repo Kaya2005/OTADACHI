@@ -3,63 +3,63 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080611">
+<meta name="theme-color" content="#121214">
 <title>Admin Badges — OTAWORLD</title>
 <link rel="stylesheet" href="../style.css">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080611;color:#f5efff;font-family:Arial,sans-serif;min-height:100vh;padding-bottom:70px}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 4%;border-bottom:1px solid #352249;background:#100a1c;position:sticky;top:0;z-index:5}
-.logo{color:#bd83ff;font-weight:bold;font-size:19px;text-decoration:none}
-.retour{background:#26152f;color:#d3a5ff;border:1px solid #64354e;padding:9px 13px;border-radius:5px;font-size:11px;text-decoration:none}
+body{margin:0;background:#121214;color:#f1ece1;font-family:'Source Sans 3',sans-serif;min-height:100vh;padding-bottom:70px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 4%;border-bottom:1px solid #2a2a2f;background:#121214;position:sticky;top:0;z-index:5}
+.logo{color:#cbc5b9;font-weight:bold;font-size:19px;text-decoration:none}
+.retour{background:#1d1d21;color:#cbc5b9;border:1px solid #47454d;padding:9px 13px;border-radius:4px;font-size:11px;text-decoration:none}
 main{max-width:600px;margin:auto}
 h1{font-size:20px;padding:18px 16px 4px;margin:0}
-.section-title{color:#ff9c4b;font-size:12px;letter-spacing:2px;padding:22px 16px 8px;margin:0}
+.section-title{color:#e0a526;font-size:12px;letter-spacing:2px;padding:22px 16px 8px;margin:0}
 .recherche{padding:12px 16px 0}
-.recherche input{width:100%;background:#0b0814;border:1px solid #392750;color:#f5efff;border-radius:20px;padding:12px 16px;font-size:14px;font-family:Arial,sans-serif}
-.carte{background:#120d20;border:1px solid #2a1c3d;border-radius:12px;margin:10px 16px;padding:14px}
+.recherche input{width:100%;background:#121214;border:1px solid #2a2a2f;color:#f1ece1;border-radius:4px;padding:12px 16px;font-size:14px;font-family:'Source Sans 3',sans-serif}
+.carte{background:#121214;border:1px solid #2a2a2f;border-radius:4px;margin:10px 16px;padding:14px}
 .ligne{display:flex;align-items:center;gap:12px}
-.avatar{width:50px;height:50px;flex-shrink:0;border-radius:50%;background:#25143c;border:2px solid #a45dff;display:grid;place-items:center;font-size:22px;overflow:hidden}
+.avatar{width:50px;height:50px;flex-shrink:0;border-radius:50%;background:#1d1d21;border:2px solid #cbc5b9;display:grid;place-items:center;font-size:22px;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover}
 .pseudo{font-weight:bold;font-size:15px}
 .badge{font-size:14px}
-.sous{color:#a99db9;font-size:12px;margin-top:3px}
-.message-demande{background:#0b0814;border:1px solid #392750;border-radius:8px;padding:11px 13px;font-size:14px;line-height:1.5;margin:12px 0;overflow-wrap:anywhere}
+.sous{color:#8d8980;font-size:12px;margin-top:3px}
+.message-demande{background:#121214;border:1px solid #2a2a2f;border-radius:4px;padding:11px 13px;font-size:14px;line-height:1.5;margin:12px 0;overflow-wrap:anywhere}
 .boutons{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.boutons button{flex:1;min-width:100px;border:0;padding:11px 8px;border-radius:8px;font-weight:bold;font-size:13px;cursor:pointer}
-.accepter{background:#ff9b49;color:#000}
-.refuser{background:#3a1626;color:#ff8b8b;border:1px solid #64354e !important}
-.equipe-btn{background:linear-gradient(110deg,#7135d6,#a45dff);color:#fff}
+.boutons button{flex:1;min-width:100px;border:0;padding:11px 8px;border-radius:4px;font-weight:bold;font-size:13px;cursor:pointer}
+.accepter{background:#e0a526;color:#000}
+.refuser{background:#1d1d21;color:#ff8b8b;border:1px solid #47454d !important}
+.equipe-btn{background:linear-gradient(#c93622,#c93622);color:#fff}
 .pro-btn{background:#123a52;color:#6ec6ff;border:1px solid #1da1f2 !important}
-.retirer{background:#26152f;color:#a99db9;border:1px solid #392750 !important}
-.vide{text-align:center;color:#a99db9;padding:26px 15px;font-size:13px;line-height:1.7}
-#status{text-align:center;color:#a99db9;font-size:12px;padding:16px}
-.nav-bas{position:fixed;bottom:0;left:0;right:0;background:#100a1c;border-top:1px solid #352249;display:flex;z-index:10}
-.nav-bas a{flex:1;text-align:center;padding:9px 0 7px;color:#a99db9;text-decoration:none;font-size:10px}
+.retirer{background:#1d1d21;color:#8d8980;border:1px solid #2a2a2f !important}
+.vide{text-align:center;color:#8d8980;padding:26px 15px;font-size:13px;line-height:1.7}
+#status{text-align:center;color:#8d8980;font-size:12px;padding:16px}
+.nav-bas{position:fixed;bottom:0;left:0;right:0;background:#121214;border-top:1px solid #2a2a2f;display:flex;z-index:10}
+.nav-bas a{flex:1;text-align:center;padding:9px 0 7px;color:#8d8980;text-decoration:none;font-size:10px}
 .nav-bas a span{display:block;font-size:21px;margin-bottom:2px}
-.nav-bas a.actif{color:#bd83ff}
-.nav-bas a.plus span{background:linear-gradient(110deg,#7135d6,#a45dff);color:#fff;width:42px;height:42px;line-height:42px;border-radius:50%;margin:-18px auto 2px;font-size:24px;box-shadow:0 4px 14px #7135d688}
+.nav-bas a.actif{color:#cbc5b9}
+.nav-bas a.plus span{background:linear-gradient(#c93622,#c93622);color:#fff;width:42px;height:42px;line-height:42px;border-radius:50%;margin:-18px auto 2px;font-size:24px;box-shadow:0 4px 14px #7135d688}
 </style>
 <link rel="stylesheet" href="../pro.css">
 </head>
 <body>
 <header>
-<a href="../index.html" class="logo">⚔ OTAWORLD</a>
+<a href="../index.html" class="logo">OTAWORLD</a>
 <a href="dashboard.html" class="retour">← RETOUR</a>
 </header>
 <main>
-<h1>👑 Admin des Badges</h1>
+<h1>Admin des Badges</h1>
 
-<h2 class="section-title">📩 DEMANDES DE BADGE ✔️ (100+ ABONNÉS)</h2>
+<h2 class="section-title">DEMANDES DE BADGE (100+ ABONNÉS)</h2>
 <div id="demandes"></div>
 
-<h2 class="section-title">🔍 GÉRER UN CHASSEUR</h2>
+<h2 class="section-title">GÉRER UN CHASSEUR</h2>
 <div class="recherche">
   <input id="recherche" placeholder="🔍 Rechercher un chasseur...">
 </div>
 <div id="resultats"></div>
 
-<h2 class="section-title">🏅 CHASSEURS AVEC BADGE</h2>
+<h2 class="section-title">CHASSEURS AVEC BADGE</h2>
 <div id="avecBadge"></div>
 
 <div id="status">CHARGEMENT...</div>
@@ -124,9 +124,9 @@ function boutonsGestion(p){
   if(p.id === moi.id)
     return '<div class="sous" style="margin-top:10px">👑 C\'est toi, le Créateur. Ton badge ne se retire pas.</div>';
   return '<div class="boutons">' +
-    '<button class="equipe-btn" onclick="donnerBadge(\'' + p.id + '\',\'equipe\')">⚔️ Équipe</button>' +
-    '<button class="pro-btn" onclick="donnerBadge(\'' + p.id + '\',\'pro\')">✔️ Pro</button>' +
-    '<button class="retirer" onclick="donnerBadge(\'' + p.id + '\',null)">✕ Retirer</button>' +
+    '<button class="equipe-btn" onclick="donnerBadge(\'' + p.id + '\',\'equipe\')">Équipe</button>' +
+    '<button class="pro-btn" onclick="donnerBadge(\'' + p.id + '\',\'pro\')">Pro</button>' +
+    '<button class="retirer" onclick="donnerBadge(\'' + p.id + '\',null)">Retirer</button>' +
     '</div>';
 }
 
@@ -148,8 +148,8 @@ async function chargerDemandes(){
       '<div class="sous" style="margin-top:10px">Demandé ' + ilYA(d.created_at) + '</div>' +
       '<div class="message-demande">💬 ' + echapper(d.message || '(aucun message)') + '</div>' +
       '<div class="boutons">' +
-      '<button class="accepter" onclick="traiterDemande(\'' + d.id + '\',\'' + d.user_id + '\',true)">✔️ Accepter</button>' +
-      '<button class="refuser" onclick="traiterDemande(\'' + d.id + '\',\'' + d.user_id + '\',false)">✕ Refuser</button>' +
+      '<button class="accepter" onclick="traiterDemande(\'' + d.id + '\',\'' + d.user_id + '\',true)">Accepter</button>' +
+      '<button class="refuser" onclick="traiterDemande(\'' + d.id + '\',\'' + d.user_id + '\',false)">Refuser</button>' +
       '</div>');
   }
   $('demandes').innerHTML = html;

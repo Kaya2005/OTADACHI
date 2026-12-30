@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#080611">
+    <meta name="theme-color" content="#121214">
 
     <title>Connexion — OTAWORLD</title>
 
@@ -15,8 +15,8 @@
             display: flex;
             flex-direction: column;
             background:
-                radial-gradient(ellipse at 50% 35%, rgba(115,55,200,.2), transparent 60%),
-                #080611;
+                radial-gradient(ellipse at 50% 35%, rgba(201,54,34,.2), transparent 60%),
+                #121214;
         }
 
         .login-header {
@@ -24,11 +24,11 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid rgba(155,92,255,.2);
+            border-bottom: 1px solid rgba(203,197,185,.2);
         }
 
         .back-link {
-            color: #b8a6d5;
+            color: #cbc5b9;
             font-weight: 600;
         }
 
@@ -44,10 +44,10 @@
             width: 100%;
             max-width: 440px;
             padding: 38px 30px;
-            background: rgba(17,12,31,.95);
-            border: 1px solid rgba(155,92,255,.35);
-            border-radius: 12px;
-            box-shadow: 0 0 50px rgba(115,55,200,.12);
+            background: rgba(18,18,20,.95);
+            border: 1px solid rgba(203,197,185,.35);
+            border-radius:4px;
+            box-shadow: 0 0 50px rgba(201,54,34,.12);
         }
 
         .login-emblem {
@@ -56,23 +56,23 @@
             margin: 0 auto 20px;
             display: grid;
             place-items: center;
-            border: 1px solid #9b5cff;
+            border: 1px solid #cbc5b9;
             border-radius: 50%;
-            color: #ff8a24;
+            color: #e0a526;
             font-size: 42px;
-            box-shadow: 0 0 30px rgba(155,92,255,.3);
+            box-shadow: 0 0 30px rgba(203,197,185,.3);
         }
 
         .login-title {
             text-align: center;
-            font-family: 'Orbitron', sans-serif;
+            font-family: 'Barlow Condensed', sans-serif;
             font-size: 23px;
             margin-bottom: 10px;
         }
 
         .login-subtitle {
             text-align: center;
-            color: #a59bb9;
+            color: #8d8980;
             margin-bottom: 32px;
         }
 
@@ -82,7 +82,7 @@
 
         .form-group label {
             display: block;
-            color: #c8b8e4;
+            color: #cbc5b9;
             font-size: 13px;
             font-weight: 700;
             letter-spacing: 1px;
@@ -92,9 +92,9 @@
         .form-group input {
             width: 100%;
             padding: 15px;
-            background: #0b0815;
-            border: 1px solid rgba(155,92,255,.3);
-            border-radius: 5px;
+            background: #121214;
+            border: 1px solid rgba(203,197,185,.3);
+            border-radius:4px;
             color: white;
             font-family: inherit;
             font-size: 16px;
@@ -102,8 +102,8 @@
         }
 
         .form-group input:focus {
-            border-color: #a45dff;
-            box-shadow: 0 0 15px rgba(155,92,255,.2);
+            border-color: #cbc5b9;
+            box-shadow: 0 0 15px rgba(203,197,185,.2);
         }
 
         .password-box {
@@ -121,7 +121,7 @@
             transform: translateY(-50%);
             border: none;
             background: transparent;
-            color: #ba9aff;
+            color: #cbc5b9;
             cursor: pointer;
             font-size: 12px;
         }
@@ -130,14 +130,14 @@
             width: 100%;
             padding: 16px;
             border: none;
-            border-radius: 5px;
-            background: linear-gradient(110deg,#7135d6,#a45dff);
+            border-radius:4px;
+            background: linear-gradient(#c93622,#c93622);
             color: white;
-            font-family: 'Orbitron',sans-serif;
+            font-family: 'Barlow Condensed',sans-serif;
             font-weight: 700;
             letter-spacing: 1px;
             cursor: pointer;
-            box-shadow: 0 0 20px rgba(155,92,255,.25);
+            box-shadow: 0 0 20px rgba(203,197,185,.25);
             margin-top: 10px;
         }
 
@@ -150,7 +150,7 @@
             display: none;
             margin-top: 18px;
             padding: 12px;
-            border-radius: 5px;
+            border-radius:4px;
             font-size: 14px;
             text-align: center;
         }
@@ -171,12 +171,12 @@
 
         .register-link {
             text-align: center;
-            color: #a59bb9;
+            color: #8d8980;
             margin-top: 25px;
         }
 
         .register-link a {
-            color: #b98aff;
+            color: #cbc5b9;
             font-weight: 700;
         }
 
@@ -204,7 +204,7 @@
 <body>
 
 <header class="login-header">
-    <a href="../index.html" class="logo">⚔ OTAWORLD</a>
+    <a href="../index.html" class="logo">OTAWORLD</a>
     <a href="../index.html" class="back-link">← RETOUR</a>
 </header>
 
@@ -250,15 +250,11 @@
                         type="button"
                         class="show-password"
                         id="togglePassword"
-                    >
-                        VOIR
-                    </button>
+                    >VOIR</button>
                 </div>
             </div>
 
-            <button type="submit" class="login-submit" id="loginButton">
-                SE CONNECTER ⚔
-            </button>
+            <button type="submit" class="login-submit" id="loginButton">SE CONNECTER</button>
 
             <div id="loginMessage" class="login-message"></div>
 

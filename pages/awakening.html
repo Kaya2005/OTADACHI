@@ -6,28 +6,28 @@
 <title>Éveil — OTAWORLD</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#0a0612;color:#fff;font-family:Arial,sans-serif;padding:16px}
+body{background:#121214;color:#fff;font-family:'Source Sans 3',sans-serif;padding:16px}
 header{display:flex;gap:12px;align-items:center;margin-bottom:20px}
-header a{color:#c18aff;font-size:26px;text-decoration:none}
+header a{color:#cbc5b9;font-size:26px;text-decoration:none}
 header b{font-size:16px}
 h1{font-size:22px;text-align:center;margin-bottom:6px}
-.sub{color:#9588a5;text-align:center;font-size:13px;margin-bottom:20px;line-height:1.5}
+.sub{color:#8d8980;text-align:center;font-size:13px;margin-bottom:20px;line-height:1.5}
 .hidden{display:none!important}
-#status{text-align:center;font-size:12px;color:#a78bfa;margin:10px 0;min-height:16px}
-.bar-wrap{background:#1d102e;height:8px;border-radius:20px;overflow:hidden;margin:12px 0}
-#bar{background:linear-gradient(90deg,#7c3aed,#ff9b49);height:100%;width:0%;transition:.3s}
-.opt{display:block;width:100%;text-align:left;background:#1d102e;border:1px solid #2a1a3d;color:#fff;padding:14px;border-radius:12px;margin-top:10px;font-size:14px}
-.opt:active{background:#7c3aed}
-#startBtn{width:100%;background:#ff9b49;color:#000;font-weight:bold;border:none;padding:15px;border-radius:12px;font-size:15px;margin-top:16px}
-#qNum{text-align:center;color:#a78bfa;font-size:12px;letter-spacing:2px;margin-bottom:8px}
+#status{text-align:center;font-size:12px;color:#cbc5b9;margin:10px 0;min-height:16px}
+.bar-wrap{background:#1d1d21;height:8px;border-radius:4px;overflow:hidden;margin:12px 0}
+#bar{background:linear-gradient(#c93622,#c93622);height:100%;width:0%;transition:.3s}
+.opt{display:block;width:100%;text-align:left;background:#1d1d21;border:1px solid #2a2a2f;color:#fff;padding:14px;border-radius:4px;margin-top:10px;font-size:14px}
+.opt:active{background:#c93622}
+#startBtn{width:100%;background:#e0a526;color:#000;font-weight:bold;border:none;padding:15px;border-radius:4px;font-size:15px;margin-top:16px}
+#qNum{text-align:center;color:#cbc5b9;font-size:12px;letter-spacing:2px;margin-bottom:8px}
 #qText{font-size:17px;text-align:center;margin-bottom:16px;line-height:1.4}
 #result{text-align:center}
 #rEmoji{font-size:70px}
 #rName{font-size:28px;margin:10px 0 4px}
-#rRarity{color:#facc15;font-size:13px;letter-spacing:2px}
-.skill{background:#130a20;border:1px solid #2a1a3d;border-radius:12px;padding:12px;margin-top:10px;text-align:left;font-size:13px}
-.skill b{color:#c18aff}
-.go{width:100%;background:#7c3aed;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:bold;margin-top:16px}
+#rRarity{color:#e0a526;font-size:13px;letter-spacing:2px}
+.skill{background:#121214;border:1px solid #2a2a2f;border-radius:4px;padding:12px;margin-top:10px;text-align:left;font-size:13px}
+.skill b{color:#cbc5b9}
+.go{width:100%;background:#c93622;color:#fff;border:none;padding:14px;border-radius:4px;font-weight:bold;margin-top:16px}
 </style>
 <link rel="stylesheet" href="../pro.css">
 </head>
@@ -36,9 +36,9 @@ h1{font-size:22px;text-align:center;margin-bottom:6px}
 <p id="status"></p>
 
 <div id="intro">
-  <h1>✨ DÉCOUVRE TA RACE</h1>
+  <h1>DÉCOUVRE TA RACE</h1>
   <p class="sub">Réponds honnêtement, ton âme va parler<br>10 questions. Une seule Race. Pas de retour.</p>
-  <button id="startBtn" onclick="startEveil()">⚔️ COMMENCER L'ÉVEIL ⚔️</button>
+  <button id="startBtn" onclick="startEveil()">COMMENCER L'ÉVEIL</button>
 </div>
 
 <div id="quiz" class="hidden">
@@ -56,8 +56,8 @@ h1{font-size:22px;text-align:center;margin-bottom:6px}
   <div class="skill"><b>⚡ Spécial :</b> <span id="rSpecial"></span></div>
   <div class="skill"><b>🔥 Ultime :</b> <span id="rUltimate"></span></div>
   <div class="skill"><b>🌟 Évolution :</b> <span id="rEvo"></span></div>
-  <button class="go" onclick="location.href='profil.html'">👤 VOIR MON PROFIL</button>
-  <button class="go" style="background:#1d102e" onclick="location.href='kingdom.html'">🗺️ MON TERRITOIRE</button>
+  <button class="go" onclick="location.href='profil.html'">VOIR MON PROFIL</button>
+  <button class="go" style="background:#1d1d21" onclick="location.href='kingdom.html'">MON TERRITOIRE</button>
 </div>
 
 <script>

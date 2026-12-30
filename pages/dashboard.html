@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080611">
+<meta name="theme-color" content="#121214">
 <title>Tableau de bord — OTAWORLD</title>
 <link rel="stylesheet" href="../style.css">
 <link rel="prefetch" href="profil.html">
@@ -15,58 +15,58 @@
 </script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080611;color:#f5efff;font-family:Arial,sans-serif;min-height:100vh}
-header{display:flex;justify-content:space-between;align-items:center;padding:16px 5%;border-bottom:1px solid #352249;background:#100a1c;position:sticky;top:0;z-index:5}
-.logo{color:#bd83ff;font-weight:bold;font-size:19px;text-decoration:none}
+body{margin:0;background:#121214;color:#f1ece1;font-family:'Source Sans 3',sans-serif;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 5%;border-bottom:1px solid #2a2a2f;background:#121214;position:sticky;top:0;z-index:5}
+.logo{color:#cbc5b9;font-weight:bold;font-size:19px;text-decoration:none}
 .header-droite{display:flex;align-items:center;gap:12px}
 .cloche{position:relative;text-decoration:none;font-size:22px;line-height:1}
 .cloche .nb{position:absolute;top:-7px;right:-9px;background:#ff4444;color:#fff;font-size:10px;font-weight:bold;min-width:18px;height:18px;line-height:18px;text-align:center;border-radius:50%;padding:0 4px;display:none}
-.logout{background:#26152f;color:#ff8b8b;border:1px solid #64354e;padding:9px 13px;border-radius:5px;font-size:11px;cursor:pointer}
+.logout{background:#1d1d21;color:#ff8b8b;border:1px solid #47454d;padding:9px 13px;border-radius:4px;font-size:11px;cursor:pointer}
 main{max-width:900px;margin:auto;padding:22px 15px}
 .welcome{margin-bottom:22px}
-.welcome small{color:#ff9c4b;letter-spacing:2px;font-size:10px}
+.welcome small{color:#e0a526;letter-spacing:2px;font-size:10px}
 h1{font-size:24px;margin:9px 0}
-.muted{color:#a99db9;font-size:13px}
-.card{background:#120d20;border:1px solid #392750;border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 8px 25px #0004}
+.muted{color:#8d8980;font-size:13px}
+.card{background:#121214;border:1px solid #2a2a2f;border-radius:4px;padding:20px;margin-bottom:18px;box-shadow:0 8px 25px #0004}
 .profile{display:flex;align-items:center;gap:16px}
-.avatar{width:65px;height:65px;flex-shrink:0;border-radius:50%;background:#25143c;border:2px solid #a45dff;display:grid;place-items:center;font-size:30px;overflow:hidden}
+.avatar{width:65px;height:65px;flex-shrink:0;border-radius:50%;background:#1d1d21;border:2px solid #cbc5b9;display:grid;place-items:center;font-size:30px;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .username{font-size:19px;font-weight:bold;overflow-wrap:anywhere}
 .badge{display:inline-block;vertical-align:-3px;margin-left:3px}
 .badge svg{width:18px;height:18px;display:block}
-.rank{display:inline-block;padding:5px 12px;margin-top:8px;background:#38204e;color:#d3a5ff;border-radius:4px;font-size:11px;font-weight:bold}
+.rank{display:inline-block;padding:5px 12px;margin-top:8px;background:#2a2a2f;color:#cbc5b9;border-radius:4px;font-size:11px;font-weight:bold}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
-.stat{background:#0b0814;border:1px solid #30203f;border-radius:8px;padding:14px}
-.stat small{color:#a99bb9;font-size:10px}
+.stat{background:#121214;border:1px solid #2a2a2f;border-radius:4px;padding:14px}
+.stat small{color:#8d8980;font-size:10px}
 .stat strong{display:block;font-size:21px;margin-top:7px}
-.purple{color:#c18aff}
-.orange{color:#ff9b49}
-.progress{height:8px;background:#30213f;border-radius:20px;overflow:hidden;margin-top:12px}
-.progress div{height:100%;width:0%;background:linear-gradient(90deg,#7438d5,#c18aff);transition:width .5s ease}
-.section-title{color:#ff9c4b;font-size:12px;letter-spacing:2px;margin-bottom:15px}
+.purple{color:#cbc5b9}
+.orange{color:#e0a526}
+.progress{height:8px;background:#2a2a2f;border-radius:4px;overflow:hidden;margin-top:12px}
+.progress div{height:100%;width:0%;background:linear-gradient(#c93622,#c93622);transition:width .5s ease}
+.section-title{color:#e0a526;font-size:12px;letter-spacing:2px;margin-bottom:15px}
 .menu{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.menu a{text-decoration:none;color:white;background:#171025;border:1px solid #392750;padding:17px 12px;border-radius:9px;transition:.2s}
+.menu a{text-decoration:none;color:white;background:#1d1d21;border:1px solid #2a2a2f;padding:17px 12px;border-radius:4px;transition:.2s}
 .menu a:active{transform:scale(.97)}
 .menu span{display:block;font-size:23px;margin-bottom:9px}
 .menu strong{font-size:12px}
-.menu small{display:block;color:#a99bb9;margin-top:5px;font-size:10px}
-.chat-link{grid-column:1/-1;display:flex;align-items:center;gap:13px;background:linear-gradient(110deg,#25143d,#171025)!important;border:1px solid #8950bd!important;box-shadow:0 0 18px #8c42ff16}
-.chat-icon{width:45px;height:45px;flex-shrink:0;display:grid!important;place-items:center;border-radius:10px;background:#392052;font-size:23px!important;margin:0!important}
+.menu small{display:block;color:#8d8980;margin-top:5px;font-size:10px}
+.chat-link{grid-column:1/-1;display:flex;align-items:center;gap:13px;background:linear-gradient(#1d1d21,#1d1d21)!important;border:1px solid #c93622!important;box-shadow:0 0 18px #8c42ff16}
+.chat-icon{width:45px;height:45px;flex-shrink:0;display:grid!important;place-items:center;border-radius:4px;background:#2a2a2f;font-size:23px!important;margin:0!important}
 .chat-info{flex:1;min-width:0}
-.chat-info strong{color:#d9baff}
+.chat-info strong{color:#f1ece1}
 .chat-info small{line-height:1.5}
-.chat-arrow{color:#bd83ff;font-size:22px!important;margin:0!important}
-.admin-link{background:linear-gradient(110deg,#2a0000,#171025)!important;border:1px solid #ff4444!important}
+.chat-arrow{color:#cbc5b9;font-size:22px!important;margin:0!important}
+.admin-link{background:linear-gradient(#2a0000,#2a0000)!important;border:1px solid #ff4444!important}
 .admin-link strong{color:#ff8888}
-.support-link{background:linear-gradient(110deg,#2a1a00,#171025)!important;border:1px solid #ff9b49!important}
-.support-link strong{color:#ffb066}
-.duel-link{background:linear-gradient(160deg,#2b0f14,#171025)!important;border:1px solid #ff5252!important;box-shadow:0 0 18px #ff525222}
+.support-link{background:linear-gradient(#2a1a00,#2a1a00)!important;border:1px solid #e0a526!important}
+.support-link strong{color:#e0a526}
+.duel-link{background:linear-gradient(#2b0f14,#2b0f14)!important;border:1px solid #ff5252!important;box-shadow:0 0 18px #ff525222}
 .duel-link strong{color:#ff8a8a}
-.notice{text-align:center;color:#a99bb9;font-size:12px;padding:20px;overflow-wrap:anywhere}
-.eveil-banner{display:none;background:linear-gradient(110deg,#7135d6,#a45dff);border:1px solid #bc91ff;border-radius:10px;padding:16px;text-align:center;margin-bottom:18px}
+.notice{text-align:center;color:#8d8980;font-size:12px;padding:20px;overflow-wrap:anywhere}
+.eveil-banner{display:none;background:linear-gradient(#c93622,#c93622);border:1px solid #cbc5b9;border-radius:4px;padding:16px;text-align:center;margin-bottom:18px}
 .eveil-banner b{display:block;font-size:14px;margin-bottom:6px}
-.eveil-banner p{font-size:12px;color:#e9d5ff;margin:0 0 12px}
-.eveil-banner a{display:inline-block;background:#ff9b49;color:#000;font-weight:bold;padding:12px 20px;border-radius:8px;font-size:13px;text-decoration:none}
+.eveil-banner p{font-size:12px;color:#f1ece1;margin:0 0 12px}
+.eveil-banner a{display:inline-block;background:#e0a526;color:#000;font-weight:bold;padding:12px 20px;border-radius:4px;font-size:13px;text-decoration:none}
 footer{text-align:center;color:#72657f;padding:25px;font-size:10px}
 @media(min-width:650px){.menu{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:repeat(4,1fr)}.chat-link{grid-column:span 2}}
 </style>
@@ -74,7 +74,7 @@ footer{text-align:center;color:#72657f;padding:25px;font-size:10px}
 </head>
 <body>
 <header>
-<a href="../index.html" class="logo">⚔ OTAWORLD</a>
+<a href="../index.html" class="logo">OTAWORLD</a>
 <div class="header-droite">
 <a href="notifications.html" class="cloche">🔔<span class="nb" id="nbNotifs"></span></a>
 <button class="logout" id="logout">DÉCONNEXION</button>
@@ -90,7 +90,7 @@ footer{text-align:center;color:#72657f;padding:25px;font-size:10px}
 <div class="eveil-banner" id="eveilBanner">
   <b>✨ TON ÉVEIL T'ATTEND, CHASSEUR !</b>
   <p>Tu n'as pas encore découvert ta Race. Fais ton Éveil pour la révéler.</p>
-  <a href="awakening.html">⚔️ FAIRE MON ÉVEIL ⚔️</a>
+  <a href="awakening.html">FAIRE MON ÉVEIL</a>
 </div>
 
 <section class="card">
@@ -120,20 +120,20 @@ footer{text-align:center;color:#72657f;padding:25px;font-size:10px}
 <section class="card">
 <h2 class="section-title">PORTAIL DES ACTIVITÉS</h2>
 <div class="menu">
-<a href="raid.html"><span>🐲</span><strong>RAID DU BOSS</strong><small>Défends ton royaume</small></a>
-<a href="carte.html"><span>🪪</span><strong>MA CARTE</strong><small>Partage ton rang</small></a>
-<a href="quetes.html"><span>🎯</span><strong>QUÊTES</strong><small>Récompenses du jour</small></a>
-<a href="boutique.html"><span>🛒</span><strong>BOUTIQUE</strong><small>Articles en vente</small></a>
-<a href="quiz.html"><span>🧠</span><strong>QUIZ</strong><small>Teste tes connaissances</small></a>
-<a href="classement.html"><span>🏆</span><strong>CLASSEMENT</strong><small>Les meilleurs chasseurs</small></a>
-<a href="duel.html" class="duel-link"><span>⚔️</span><strong>DUEL</strong><small>Provoque un chasseur</small></a>
-<a href="animes.html"><span>🎬</span><strong>ANIMES</strong><small>Catalogue anime</small></a>
-<a href="royaumes.html"><span>🏯</span><strong>ROYAUMES</strong><small>Les huit peuples</small></a>
-<a href="profil.html"><span>👤</span><strong>MON PROFIL</strong><small>Mon identité</small></a>
-<a href="kingdom.html"><span>⚔️</span><strong>MON TERRITOIRE</strong><small>Mon royaume</small></a>
-<a href="admin.html" class="admin-link"><span>👑</span><strong>ADMIN</strong><small>Zone du Roi Momo — Code secret</small></a>
-<a href="fil.html"><span>📱</span><strong>FIL DES CHASSEURS</strong><small>Edits, débats et photos anime</small></a>
-<a href="support.html" class="support-link"><span>🛠️</span><strong>SUPPORT</strong><small>Signale un problème au Roi</small></a>
+<a href="raid.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-4 8-8 9-4-1-8-4-8-9V7z"/></svg><strong>RAID DU BOSS</strong><small>Défends ton royaume</small></a>
+<a href="carte.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM7 10h4M7 14h8"/></svg><strong>MA CARTE</strong><small>Partage ton rang</small></a>
+<a href="quetes.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><strong>QUÊTES</strong><small>Récompenses du jour</small></a>
+<a href="boutique.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 016 0"/></svg><strong>BOUTIQUE</strong><small>Articles en vente</small></a>
+<a href="quiz.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg><strong>QUIZ</strong><small>Teste tes connaissances</small></a>
+<a href="classement.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg><strong>CLASSEMENT</strong><small>Les meilleurs chasseurs</small></a>
+<a href="duel.html" class="duel-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><strong>DUEL</strong><small>Provoque un chasseur</small></a>
+<a href="animes.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><strong>ANIMES</strong><small>Catalogue anime</small></a>
+<a href="royaumes.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><strong>ROYAUMES</strong><small>Les huit peuples</small></a>
+<a href="profil.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8M4 21c2-6 14-6 16 0"/></svg><strong>MON PROFIL</strong><small>Mon identité</small></a>
+<a href="kingdom.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><strong>MON TERRITOIRE</strong><small>Mon royaume</small></a>
+<a href="admin.html" class="admin-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><strong>ADMIN</strong><small>Zone du Roi Momo — Code secret</small></a>
+<a href="fil.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><strong>FIL DES CHASSEURS</strong><small>Edits, débats et photos anime</small></a>
+<a href="support.html" class="support-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><strong>SUPPORT</strong><small>Signale un problème au Roi</small></a>
 <a href="discussion.html" class="chat-link">
 <span class="chat-icon">💬</span>
 <div class="chat-info"><strong>DISCUSSION DES CHASSEURS</strong><small>Rejoins la guilde, échange avec les membres et partage ta passion.</small></div>
@@ -175,8 +175,8 @@ function sceau(couleur){
 }
 function badge(p){
   if(!p) return '';
-  if(p.badge === 'fondateur') return sceau('#f5b301');
-  if(p.badge === 'equipe') return sceau('#a45dff');
+  if(p.badge === 'fondateur') return sceau('#e0a526');
+  if(p.badge === 'equipe') return sceau('#cbc5b9');
   if(p.badge === 'pro' || p.verified) return sceau('#0095f6');
   return '';
 }
@@ -203,7 +203,7 @@ function afficher(profile){
   $('monBadge').innerHTML = badge(profile);
   const rang = getRankFromXP(xp);
   $('rank').textContent = 'RANG ' + rang;
-  $('rank').style.background = RANK_COLORS[rang] || '#38204e';
+  $('rank').style.background = RANK_COLORS[rang] || '#2a2a2f';
   $('rank').style.color = (rang==='S'||rang==='Nation') ? '#000' : '#fff';
   $('level').textContent = getLevelFromXP(xp);
   $('xp').textContent = xp + ' XP';
