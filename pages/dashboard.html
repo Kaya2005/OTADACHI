@@ -71,6 +71,19 @@ footer{text-align:center;color:#72657f;padding:25px;font-size:10px}
 @media(min-width:650px){.menu{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:repeat(4,1fr)}.chat-link{grid-column:span 2}}
 </style>
 <link rel="stylesheet" href="../pro.css">
+<style>
+.salon{background:#111b21;border:1px solid #2a3942;border-radius:14px;overflow:hidden;margin-bottom:18px}
+.salon a{text-decoration:none;color:#e9edef}
+.salon-tete{display:flex;gap:13px;align-items:center;padding:14px 16px;background:#202c33}
+.salon-photo{width:48px;height:48px;flex-shrink:0;border-radius:50%;background:#2a3942;display:grid;place-items:center;font:800 24px 'Barlow Condensed',sans-serif;overflow:hidden}
+.salon-photo img{width:100%;height:100%;object-fit:cover}
+.salon-titre{min-width:0}.salon-titre strong{display:block;font-size:18px}.salon-titre small{color:#8696a0}
+#salonMessages{padding:6px 16px}
+.apercu{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:9px 0;border-bottom:1px solid #222d34}
+.apercu b{color:#21c063}.apercu time{color:#8696a0;font-size:12px}
+.apercu span{grid-column:1/-1;color:#c5cdd1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.salon .salon-entrer{display:block;margin:12px 16px 16px;padding:13px;text-align:center;background:#21c063;color:#08130d;border-radius:24px;font-weight:700}
+</style>
 </head>
 <body>
 <header>
@@ -93,6 +106,12 @@ footer{text-align:center;color:#72657f;padding:25px;font-size:10px}
   <a href="awakening.html">FAIRE MON ÉVEIL</a>
 </div>
 
+<section class="salon" aria-label="Salon de discussion">
+<a href="discussion.html" class="salon-tete"><span class="salon-photo" id="salonPhoto">O</span>
+<span class="salon-titre"><strong id="salonNom">Salon des chasseurs</strong><small id="salonMembres">Discussion de la guilde</small></span></a>
+<div id="salonMessages"><p class="muted">Chargement des messages…</p></div>
+<a href="discussion.html" class="salon-entrer">Entrer dans le salon</a>
+</section>
 <section class="card">
 <div class="profile">
 <div class="avatar" id="avatar">⚔</div>
@@ -135,11 +154,6 @@ footer{text-align:center;color:#72657f;padding:25px;font-size:10px}
 <a href="admin.html" class="admin-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><strong>ADMIN</strong><small>Zone du Roi Momo — Code secret</small></a>
 <a href="fil.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><strong>FIL DES CHASSEURS</strong><small>Edits, débats et photos anime</small></a>
 <a href="support.html" class="support-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><strong>SUPPORT</strong><small>Signale un problème au Roi</small></a>
-<a href="discussion.html" class="chat-link">
-<span class="chat-icon">💬</span>
-<div class="chat-info"><strong>DISCUSSION DES CHASSEURS</strong><small>Rejoins la guilde, échange avec les membres et partage ta passion.</small></div>
-<span class="chat-arrow">›</span>
-</a>
 </div>
 </section>
 <div class="notice" id="status">SYSTÈME ACTIVÉ — BIENVENUE DANS LA GUILDE.</div>
@@ -302,6 +316,31 @@ $('logout').addEventListener('click', async () => {
   window.location.href = 'login.html';
 });
 loadDashboard();
+</script>
+<script type="module">
+import { supabase } from '../supabase.js';
+const $ = id => document.getElementById(id);
+const el = (tag, texte = '', classe = '') => Object.assign(document.createElement(tag), { textContent: texte, className: classe });
+const royaumes = ['humain', 'elfe', 'demon', 'vampire', 'ange', 'esprit', 'dragon', 'cyborg'];
+async function charger() {
+  const { data, error } = await supabase.from('messages').select('pseudo,text,media_type,created_at,race').order('created_at', { ascending: false }).limit(30);
+  if (error) return $('salonMessages').replaceChildren(el('p', 'Ouvre le salon pour lire les messages.', 'muted'));
+  const derniers = data.filter(m => !royaumes.includes(String(m.race).toLowerCase()) && m.text !== '__DELETED__').slice(0, 3).reverse();
+  $('salonMessages').replaceChildren(...(derniers.length ? derniers.map(m => {
+    const ligne = el('div', '', 'apercu');
+    ligne.append(el('b', m.pseudo || 'Chasseur'), el('time', new Date(m.created_at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })),
+      el('span', m.media_type ? (/audio|voice/.test(m.media_type) ? 'Message vocal' : 'Photo') : (m.text || '').replace('\u2063', '')));
+    return ligne;
+  }) : [el('p', 'Aucun message pour le moment. Lance la discussion.', 'muted')]));
+}
+const [{ data: groupe }, { count }] = await Promise.all([
+  supabase.from('groupe').select('nom,photo_url').eq('id', 1).maybeSingle(),
+  supabase.from('profiles').select('id', { count: 'exact', head: true })]);
+if (groupe) $('salonNom').textContent = groupe.nom;
+if (groupe?.photo_url) $('salonPhoto').replaceChildren(Object.assign(document.createElement('img'), { src: groupe.photo_url, alt: '' }));
+if (count) $('salonMembres').textContent = count + ' membres';
+charger();
+setInterval(() => { if (!document.hidden) charger(); }, 20000);
 </script>
 </body>
 </html>

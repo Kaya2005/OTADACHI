@@ -111,11 +111,87 @@ body.sombre .mention-item:active{background:#242f3d}
 @media(min-width:700px){body{max-width:650px;margin:auto}}
 </style>
 <link rel="stylesheet" href="../pro.css">
+<style>
+body{--fond:#efeae2;--ma-bulle:#d9fdd3;--accent:#00a884;background:var(--fond)!important;color:var(--texte)!important}
+body.sombre{--fond:#0b141a;--header:#202c33;--bulle:#202c33;--ma-bulle:#005c4b}
+header strong{color:var(--texte);font-family:'Source Sans 3',sans-serif!important}
+#sendButton,#micBtn{border-radius:50%!important}
+.pill{border-radius:25px}
+.bubble{border-radius:8px}
+#menuW{position:fixed;right:8px;top:56px;z-index:80;background:var(--header);border:1px solid #8884;min-width:230px}
+#menuW[hidden]{display:none}
+#menuW button{display:block;width:100%;text-align:left;font-size:16px;padding:12px 16px;color:var(--texte);background:none;border:0}
+#rechercheW{margin:6px 9px;padding:10px 14px;background:var(--header);color:var(--texte);border:1px solid #8884}
+#epingleW{text-align:left;padding:8px 14px;background:var(--header);color:var(--texte);border:0;border-bottom:1px solid #8884;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0}
+#reactW{display:none;position:absolute;top:64px;left:50%;transform:translateX(-50%);z-index:70;background:var(--header);border-radius:30px;padding:2px 8px;white-space:nowrap}
+#selectBar[style*="flex"]+#reactW{display:flex}
+#reactW button{font-size:26px;background:none;border:0;padding:4px 6px}
+#selectBar{gap:6px}
+.reactW{clear:both;display:inline-block;margin-top:4px;padding:1px 8px;border-radius:12px;background:#8883;font-size:13px}
+</style>
+<style>
+body,body.sombre{--accent:#21c063!important;--ma-bulle:#d9fdd3!important;--fond:#efeae2;--header:#fff;--bulle:#fff;background:var(--fond) url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27160%27%20height%3D%27160%27%20fill%3D%27none%27%20stroke%3D%27%23d9d1c4%27%20stroke-width%3D%271.5%27%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2726%27%20r%3D%2711%27/%3E%3Cpath%20d%3D%27M62%2014l5%2011%2012%201-9%208%203%2012-11-6-10%206%202-12-9-8%2012-1zM108%2020h30v20h-18l-8%208v-8h-4zM20%2070c10-14%2024%206%2010%2018-14-12-24-4-10-18zM70%2074l20%2020M90%2074L70%2094M120%2072a14%2014%200%201%200%2016%2020%2011%2011%200%200%201-16-20M14%20126h28l-4%2020H18zM70%20140q12-30%2024%200M118%20128h24v18h-24zM118%20128l12%2010%2012-10%27/%3E%3Ccircle%20cx%3D%2752%27%20cy%3D%2752%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%27104%27%20cy%3D%27110%27%20r%3D%274%27/%3E%3Ccircle%20cx%3D%2756%27%20cy%3D%27118%27%20r%3D%272%27/%3E%3C/svg%3E")!important}
+body.sombre{--ma-bulle:#144d37!important;--fond:#0b1014;--header:#0b1014;--bulle:#1f272a;--texte:#e9edef;--gris:#8d9598;--citation:#182024;--ma-citation:#103a2a;background:var(--fond) url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27160%27%20height%3D%27160%27%20fill%3D%27none%27%20stroke%3D%27%231b252b%27%20stroke-width%3D%271.5%27%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2726%27%20r%3D%2711%27/%3E%3Cpath%20d%3D%27M62%2014l5%2011%2012%201-9%208%203%2012-11-6-10%206%202-12-9-8%2012-1zM108%2020h30v20h-18l-8%208v-8h-4zM20%2070c10-14%2024%206%2010%2018-14-12-24-4-10-18zM70%2074l20%2020M90%2074L70%2094M120%2072a14%2014%200%201%200%2016%2020%2011%2011%200%200%201-16-20M14%20126h28l-4%2020H18zM70%20140q12-30%2024%200M118%20128h24v18h-24zM118%20128l12%2010%2012-10%27/%3E%3Ccircle%20cx%3D%2752%27%20cy%3D%2752%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%27104%27%20cy%3D%27110%27%20r%3D%274%27/%3E%3Ccircle%20cx%3D%2756%27%20cy%3D%27118%27%20r%3D%272%27/%3E%3C/svg%3E")!important}
+header{height:62px;box-shadow:none;border-bottom:1px solid #8883}
+header [aria-label=Rechercher],#couleurBtn{display:none!important}
+.header-info{cursor:pointer}.header-info strong{font-size:18px}
+header button,.pill button,#sendButton,#micBtn{display:grid;place-items:center}
+.w-ico{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#messages{background-color:transparent!important}
+.bubble{border-radius:12px!important;padding:6px 10px 7px}
+.message:not(.mine) .bubble{border-top-left-radius:0!important}
+.message.mine .bubble{border-top-right-radius:0!important}
+.message:not(.mine) .msg-avatar{align-self:flex-start}
+.date-chip{background:var(--bulle);color:var(--gris);border-radius:8px}
+.composer{flex-direction:row}
+.pill{border-radius:26px;padding:2px 6px}
+.pill button{color:var(--gris);min-height:48px}
+#messageInput{order:1}.pill #attachBtn{order:2}.pill #camBtn{order:3}
+#sendButton,#micBtn{color:#08130d}
+#sendButton{display:none}.composer.ecrit #sendButton{display:grid}
+#basW{position:fixed;right:12px;bottom:84px;width:42px;height:42px;border-radius:50%;border:0;background:var(--bulle);color:var(--gris);display:grid;place-items:center;z-index:40}
+#basW[hidden]{display:none}
+#infoW{position:fixed;inset:0;z-index:90;background:var(--fond);color:var(--texte);overflow-y:auto}
+#infoW[hidden]{display:none}
+#infoW nav{display:flex;border-bottom:1px solid #8883}
+#infoW nav button{flex:1;background:none;border:0;border-bottom:3px solid transparent;color:var(--gris);font-weight:700;font-size:16px;padding:14px}
+#infoW nav button.actif{color:var(--texte);border-bottom-color:var(--accent)}
+.membre{display:flex;align-items:center;gap:16px;padding:10px 18px;font-size:17px;font-weight:600}
+.membre span:first-child{width:46px;height:46px;border-radius:50%;background:#2a3942;color:#fff;display:grid;place-items:center;overflow:hidden;flex-shrink:0}
+.membre img{width:100%;height:100%;object-fit:cover}
+.membre small{margin-left:auto;background:#103629;color:#d9fdd3;border-radius:8px;padding:6px 10px}
+.medias{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px}.medias img{width:100%;aspect-ratio:1;object-fit:cover}
+</style>
+<style>
+#connectionStatus{display:none!important}
+#infoW,#profilW{text-align:center;padding-bottom:30px}
+#profilW{position:fixed;inset:0;z-index:95;background:var(--fond);color:var(--texte);overflow-y:auto}
+#profilW[hidden]{display:none}
+.ferme{position:absolute;left:10px;top:12px;background:none;border:0;color:var(--texte);font-size:28px}
+.grand{width:130px;height:130px;margin:24px auto 10px;border-radius:50%;background:#2a3942;color:#fff;display:grid;place-items:center;font-size:56px;overflow:hidden}
+.grand img,.ava img{width:100%;height:100%;object-fit:cover}
+.gris{color:var(--gris)}.desc{padding:14px 20px;margin:14px 0 0;text-align:left;border-block:1px solid #8883}
+.actions{display:flex;justify-content:center;gap:12px}
+.actions>*{background:var(--bulle);color:var(--texte);border:0;border-radius:24px;padding:13px 20px;font-weight:700;text-decoration:none;font-size:15px}
+button.membre{width:100%;background:none;border:0;color:var(--texte);text-align:left}
+.membre .ava{width:46px;height:46px;border-radius:50%;background:#2a3942;color:#fff;display:grid;place-items:center;overflow:hidden;flex-shrink:0}
+.membre span:first-child:not(.ava){width:auto;height:auto;background:none}
+.champ{width:calc(100% - 28px);margin:10px 14px;padding:11px 16px;border:0;background:var(--bulle);color:var(--texte);font-size:16px}
+#basW{font-size:26px}
+</style>
+<style>
+.ronds{display:flex;justify-content:center;gap:28px}.ronds button{background:none;border:0;color:var(--texte);font-weight:700;font-size:13px}
+.ronds i{display:grid;place-items:center;width:64px;height:48px;border-radius:24px;background:var(--bulle);margin-bottom:8px}
+.court{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.vert{background:none;border:0;color:var(--accent);font-weight:700;padding:0}
+.membre em{display:block;font-style:normal;font-size:14px;color:var(--accent)}
+.membre .ava.plus{background:var(--accent);color:#08130d;font-size:28px}
+</style>
 </head>
-<body>
+<body class="sombre">
 <header>
-<a href="dashboard.html" class="back">‹</a>
-<div class="header-avatar">⚔</div>
+<a href="dashboard.html" class="back"><svg class="w-ico" viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></a>
+<div class="header-avatar"><svg class="w-ico" viewBox="0 0 24 24"><path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7M2 20c0-7 14-7 14 0M16 4a3.5 3.5 0 010 7M18 14c3 1 4 3 4 6"/></svg></div>
 <div class="header-info"><strong>OTAWORLD — DISCUSSION</strong><small id="connectionStatus">Connexion...</small></div>
 <button class="header-menu" id="themeBtn" title="Mode sombre / clair">🌙</button>
 <button class="header-menu" id="couleurBtn" title="Couleur de mes bulles">🎨</button>
@@ -138,14 +214,14 @@ body.sombre .mention-item:active{background:#242f3d}
   <div id="replyBar"><div><b id="replyUser"></b><p id="replyText"></p></div><button id="cancelReply">✕</button></div>
   <form class="composer" id="messageForm">
     <div class="pill">
-      <button type="button" id="emojiBtn">😊</button>
+      <button type="button" id="emojiBtn"><svg class="w-ico" viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18M8 14q4 4 8 0M9 9h.01M15 9h.01"/></svg></button>
+      <button type="button" id="stickerBtn"><svg class="w-ico" viewBox="0 0 24 24"><path d="M14 3H7a4 4 0 00-4 4v10a4 4 0 004 4h10a4 4 0 004-4v-7zM14 3v4a3 3 0 003 3h4"/></svg></button>
       <textarea id="messageInput" placeholder="Message" rows="1" maxlength="2000"></textarea>
-      <button type="button" id="attachBtn">📎</button>
-      <button type="button" id="stickerBtn">📷</button>
+      <button type="button" id="attachBtn"><svg class="w-ico" viewBox="0 0 24 24"><path d="M20 11l-8 8a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8"/></svg></button><button type="button" id="camBtn" aria-label="Appareil photo"><svg class="w-ico" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v12H3zM12 17a4 4 0 100-8 4 4 0 000 8"/></svg></button>
     </div>
     <input type="file" id="photoInput" accept="image/*" hidden>
-    <button type="button" id="micBtn">🎤</button>
-    <button type="submit" id="sendButton" aria-label="Envoyer">➤</button>
+    <button type="button" id="micBtn"><svg class="w-ico" viewBox="0 0 24 24"><path d="M12 15a3 3 0 003-3V6a3 3 0 00-6 0v6a3 3 0 003 3M5 11c0 10 14 10 14 0M12 19v3"/></svg></button>
+    <button type="submit" id="sendButton" aria-label="Envoyer"><svg class="w-ico" viewBox="0 0 24 24"><path d="M4 4l17 8-17 8 3-8zM7 12h8"/></svg></button>
   </form>
   <div id="emojiPicker"></div>
   <div id="stickerPicker"></div>
@@ -172,7 +248,386 @@ body.sombre .mention-item:active{background:#242f3d}
   </div>
 </div></div>
 
-<script type="module" src="../js/discussion.js?v=5"></script>
+<script type="module">
+import { supabase } from '../supabase.js';
+let myPseudo='Chasseur', myUserId=null, replyTo=null, allPseudos=[], avatarMap={}, avatarById={}, badgeById={}, mentionIds=[], currentMentionIndex=0;
+let messagesCache=[], dernierTemps=null;
+let lastSeen = localStorage.getItem('otaworld_last_seen') || new Date(0).toISOString();
+let readMentions = new Set(JSON.parse(localStorage.getItem('otaworld_read_mentions')||'[]'));
+let deletedForMe = new Set(JSON.parse(localStorage.getItem('otaworld_deleted_me')||'[]'));
+let selectedId=null, selectedData=null;
+let currentVoice=null, currentBtn=null;
+const messagesEl=document.getElementById('messages'), input=document.getElementById('messageInput'), form=document.getElementById('messageForm'), status=document.getElementById('connectionStatus'), mentionBox=document.getElementById('mentionBox'), mentionFab=document.getElementById('mentionFab'), mentionBadge=document.getElementById('mentionBadge'), unreadPill=document.getElementById('unreadPill'), unreadCount=document.getElementById('unreadCount');
+const COLS='id,user_id,pseudo,text,media_type,media_url,reply_to_user,reply_to_msg,created_at';
+function saveReadMentions(){ localStorage.setItem('otaworld_read_mentions', JSON.stringify([...readMentions])); }
+function getPseudoColor(pseudo){ const c=['#e0a526','#c93622','#00897b','#1e88e5','#c93622','#c49002','#e0a526','#00838f','#43a047','#c93622']; let h=0; for(let i=0;i<pseudo.length;i++) h+=pseudo.charCodeAt(i); return c[h%c.length]; }
+function formatMsg(text){ const d=document.createElement('div'); d.textContent=text||''; return d.innerHTML.replace(/@([A-Za-z0-9_À-ÿ]+)/g,'<span class="tag">@$1</span>'); }
+function fmtTime(s){ if(!s || !isFinite(s) || isNaN(s)) return '0:00'; s=Math.floor(s); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+function sceau(couleur){ return ' <span class="badge"><svg viewBox="0 0 24 24"><path fill="'+couleur+'" d="M12 1.7l2.5 2 3.2-.3 1.1 3 3 1.1-.3 3.2 2 2.5-2 2.5.3 3.2-3 1.1-1.1 3-3.2-.3-2.5 2-2.5-2-3.2.3-1.1-3-3-1.1.3-3.2-2-2.5 2-2.5-.3-3.2 3-1.1 1.1-3 3.2.3z"/><path fill="#fff" d="M10.6 15.6l-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>'; }
+function badgeHtml(p){ if(!p) return ''; if(p.badge==='fondateur') return sceau('#e0a526'); if(p.badge==='equipe') return sceau('#cbc5b9'); if(p.badge==='pro'||p.verified) return sceau('#0095f6'); return ''; }
+function libelleDate(d){
+  const jour = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const diff = Math.round((jour(new Date()) - jour(d)) / 86400000);
+  if(diff === 0) return "Aujourd'hui";
+  if(diff === 1) return 'Hier';
+  return d.toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' });
+}
+function estEnBas(){ return messagesEl.scrollHeight-messagesEl.scrollTop-messagesEl.clientHeight<120; }
+function allerEnBas(){ messagesEl.scrollTop=messagesEl.scrollHeight; }
+function sauverMessages(){
+  try{ localStorage.setItem('otaworld_messages', JSON.stringify(messagesCache.slice(-50))); }catch(e){}
+}
+function majMentions(){
+  if(mentionIds.length>0){ mentionFab.style.display='block'; mentionBadge.textContent=mentionIds.length; }
+  else mentionFab.style.display='none';
+}
+
+/* ---- Construction d'UNE bulle ---- */
+function creerBulle(m){
+  const pseudo=m.pseudo||'Chasseur';
+  const isMine=m.user_id===myUserId||pseudo===myPseudo;
+  const div=document.createElement('div');
+  div.className='message'+(isMine?' mine':'');
+  div.id='msg-'+m.id;
+  const date=new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  const isDeleted=m.text==='__DELETED__';
+  let quote='';
+  if(m.reply_to_user) quote=`<div class="reply-quote"><b>~ ${formatMsg(m.reply_to_user)}</b><p></p></div>`;
+  const avatarUrl=avatarById[m.user_id]||avatarMap[pseudo];
+  const avatarHtml=avatarUrl
+    ? `<div class="msg-avatar" data-uid="${m.user_id||''}"><img src="${avatarUrl}" loading="lazy"></div>`
+    : `<div class="msg-avatar" data-uid="${m.user_id||''}">${pseudo.charAt(0).toUpperCase()}</div>`;
+  div.innerHTML=`${avatarHtml}<div class="msg-content"><div class="bubble"><div class="message-author" style="color:${getPseudoColor(pseudo)}">~ ${pseudo}${badgeHtml(badgeById[m.user_id])}</div>${quote}<span class="body"></span><span class="message-meta">${date} ${isMine?'<span class="ticks">✓✓</span>':''}</span></div></div>`;
+  if(m.reply_to_user&&!isDeleted) div.querySelector('.reply-quote p').textContent=m.reply_to_msg||'';
+  const corps=div.querySelector('.body');
+  if(isDeleted){
+    corps.innerHTML=`<span style="color:#8696a0;font-style:italic">🚫 ${isMine?'Vous avez supprimé ce message':'Ce message a été supprimé'}</span>`;
+  } else {
+    const texte=m.text||'';
+    if(!m.media_type && texte.length>450){
+      corps.innerHTML=formatMsg(texte.slice(0,450))+'... <span class="voir-plus">Voir plus</span>';
+      corps.querySelector('.voir-plus').onclick=(e)=>{ e.stopPropagation(); corps.innerHTML=formatMsg(texte); };
+    } else {
+      corps.innerHTML=formatMsg(texte);
+    }
+    if(m.media_type==='image'&&m.media_url)
+      corps.innerHTML+=`<img src="${m.media_url}" class="chat-img" loading="lazy" onclick="event.stopPropagation();window.open('${m.media_url}','_blank')">`;
+    if(m.media_type==='audio'&&m.media_url){
+      const bars=Array.from({length:32},()=>Math.floor(6+Math.random()*24)).map(h=>`<i style="height:${h}px"></i>`).join('');
+      corps.innerHTML+=`<div class="voice-row"><button class="voice-play" onclick="event.stopPropagation();window.playVoice(this)">▶</button><div class="voice-bars">${bars}</div><span class="voice-time">0:00</span><button class="voice-speed" onclick="event.stopPropagation();window.changeSpeed(this)">1x</button><div class="voice-ava">${avatarUrl?`<img src="${avatarUrl}">`:pseudo.charAt(0).toUpperCase()}<span class="voice-mic">🎤</span></div></div><audio class="voice-audio" src="${m.media_url}" preload="none" style="display:none"></audio>`;
+    }
+    if(m.media_type==='sticker') corps.innerHTML=`<span style="font-size:55px">${m.text}</span>`;
+  }
+  if(m.text&&m.text.includes('@'+myPseudo)&&!isMine&&!readMentions.has(m.id)){
+    if(!mentionIds.includes(m.id)) mentionIds.push(m.id);
+    div.querySelector('.bubble').style.outline='2px solid #25d366';
+  }
+  let pressTimer=null;
+  div.addEventListener('touchstart',()=>{ pressTimer=setTimeout(()=>selectMsg(m,div),500); },{passive:true});
+  div.addEventListener('touchend',()=>clearTimeout(pressTimer));
+  div.addEventListener('touchmove',()=>clearTimeout(pressTimer));
+  div.addEventListener('contextmenu',(e)=>{ e.preventDefault(); selectMsg(m,div); });
+  div.onclick=()=>{ if(selectedId) clearSelect(); };
+if((m.text||'').includes('\u2063')) div.querySelector('.message-meta')?.prepend('modifié ');
+return div;
+}
+
+/* ---- Affichage complet (une seule fois) ---- */
+function afficherTout(data){
+  document.getElementById('emptyState')?.remove();
+  messagesEl.innerHTML='';
+  mentionIds=[];
+  let dernierJour='';
+  const frag=document.createDocumentFragment();
+  data.forEach(m=>{
+    if(deletedForMe.has(String(m.id))) return;
+    const jourMsg=libelleDate(new Date(m.created_at));
+    if(jourMsg!==dernierJour){
+      dernierJour=jourMsg;
+      const chip=document.createElement('div');
+      chip.className='date-chip'; chip.textContent=jourMsg;
+      frag.appendChild(chip);
+    }
+    frag.appendChild(creerBulle(m));
+  });
+  messagesEl.appendChild(frag);
+  majMentions();
+  allerEnBas();
+}
+
+/* ---- Ajout d'UN nouveau message, sans tout recharger ---- */
+function ajouterMessage(m){
+  if(!m || document.getElementById('msg-'+m.id)) return;
+  if(deletedForMe.has(String(m.id))) return;
+  document.getElementById('emptyState')?.remove();
+  const enBas=estEnBas() || m.user_id===myUserId;
+  const jourMsg=libelleDate(new Date(m.created_at));
+  const chips=messagesEl.querySelectorAll('.date-chip');
+  if(!chips.length || chips[chips.length-1].textContent!==jourMsg){
+    const chip=document.createElement('div');
+    chip.className='date-chip'; chip.textContent=jourMsg;
+    messagesEl.appendChild(chip);
+  }
+  messagesEl.appendChild(creerBulle(m));
+  if(!messagesCache.find(x=>x.id===m.id)) messagesCache.push(m);
+  if(!dernierTemps || m.created_at>dernierTemps) dernierTemps=m.created_at;
+  sauverMessages();
+  majMentions();
+  if(enBas) allerEnBas();
+  else if(m.user_id!==myUserId){
+    unreadPill.style.display='block';
+    unreadCount.textContent=(parseInt(unreadCount.textContent)||0)+1;
+  }
+}
+
+/* ---- Photos des expéditeurs seulement, en arrière-plan ---- */
+async function chargerAvatars(ids){
+  const manquants=[...new Set(ids)].filter(id=>id && !avatarById[id]);
+  if(!manquants.length) return;
+  const {data}=await supabase.from('profiles').select('id,username,avatar_url').in('id',manquants);
+  (data||[]).forEach(p=>{
+    if(!p.avatar_url) return;
+    avatarById[p.id]=p.avatar_url;
+    if(p.username) avatarMap[p.username]=p.avatar_url;
+    document.querySelectorAll(`.msg-avatar[data-uid="${p.id}"]`).forEach(el=>{
+      el.innerHTML=`<img src="${p.avatar_url}" loading="lazy">`;
+    });
+  });
+}
+
+/* ---- Démarrage ---- */
+async function load(){
+  // 1. BOUM : messages de la mémoire, zéro attente
+  try{
+    const moi=JSON.parse(localStorage.getItem('otaworld_profile')||'null');
+    if(moi){ myUserId=moi.id; myPseudo=moi.username||'Chasseur'; if(moi.avatar_url) avatarById[moi.id]=moi.avatar_url; }
+    const classement=JSON.parse(localStorage.getItem('otaworld_classement')||'[]');
+    classement.forEach(p=>{ if(p.avatar_url){ avatarById[p.id]=p.avatar_url; if(p.username) avatarMap[p.username]=p.avatar_url; } });
+    const cache=JSON.parse(localStorage.getItem('otaworld_messages')||'[]');
+    if(cache.length){
+      messagesCache=cache;
+      dernierTemps=cache[cache.length-1].created_at;
+      afficherTout(cache);
+    }
+  }catch(e){}
+
+  // 2. Session locale, pas d'attente réseau
+  const {data:{session}}=await supabase.auth.getSession();
+  if(!session?.user){ location.href='login.html'; return; }
+  myUserId=session.user.id;
+  localStorage.setItem('otaworld_user_id', myUserId);
+
+  // 3. Profils légers + 50 derniers messages, EN PARALLÈLE
+  const [profilsRes, messagesRes]=await Promise.all([
+    supabase.from('profiles').select('id,username,verified,badge').limit(200),
+    supabase.from('messages').select(COLS).order('created_at',{ascending:false}).limit(50)
+  ]);
+  const allProfiles=profilsRes.data;
+  if(allProfiles){
+    allPseudos=[...new Set(allProfiles.map(p=>p.username).filter(Boolean))];
+    allProfiles.forEach(p=>{ if(p.id) badgeById[p.id]=p; });
+    const moi=allProfiles.find(p=>p.id===myUserId);
+    if(moi) myPseudo=moi.username||myPseudo;
+  }
+  status.textContent='En ligne — '+myPseudo;
+
+  if(messagesRes.error){ status.textContent='Erreur : '+messagesRes.error.message; return; }
+  const data=(messagesRes.data||[]).slice().reverse();
+  data.forEach(m=>{ if(m.pseudo&&!allPseudos.includes(m.pseudo)) allPseudos.push(m.pseudo); });
+  messagesCache=data;
+  dernierTemps=data.length?data[data.length-1].created_at:null;
+  if(data.length) afficherTout(data);
+  sauverMessages();
+  chargerAvatars(data.map(m=>m.user_id));
+
+  // 4. Temps réel : les messages arrivent un par un
+  supabase.channel('otaworld-messages')
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},payload=>{
+      ajouterMessage(payload.new);
+      chargerAvatars([payload.new.user_id]);
+    })
+    .on('postgres_changes',{event:'UPDATE',schema:'public',table:'messages'},payload=>{
+      const m=payload.new;
+      const ancien=document.getElementById('msg-'+m.id);
+      if(ancien) ancien.replaceWith(creerBulle(m));
+      const i=messagesCache.findIndex(x=>x.id===m.id);
+      if(i>-1) messagesCache[i]=m;
+      sauverMessages();
+    })
+    .on('postgres_changes',{event:'DELETE',schema:'public',table:'messages'},payload=>{
+      document.getElementById('msg-'+payload.old.id)?.remove();
+      messagesCache=messagesCache.filter(x=>x.id!==payload.old.id);
+      sauverMessages();
+    })
+    .subscribe();
+
+  // 5. Filet de sécurité léger : que les NOUVEAUX messages, toutes les 15s
+  setInterval(async()=>{
+    if(!myUserId || !dernierTemps) return;
+    if(currentVoice && !currentVoice.paused) return;
+    const {data:nouveaux}=await supabase.from('messages').select(COLS)
+      .gt('created_at',dernierTemps).order('created_at',{ascending:true}).limit(50);
+    (nouveaux||[]).forEach(ajouterMessage);
+  },15000);
+}
+
+/* ---- Sélection / suppression ---- */
+function selectMsg(m,div){ const isMine2=m.user_id===myUserId||m.pseudo===myPseudo; const btnAll=document.getElementById('delForAll'); if(btnAll) btnAll.style.display=isMine2?'block':'none'; selectedId=m.id; selectedData=m; document.querySelectorAll('.message.selected').forEach(el=>el.classList.remove('selected')); div.classList.add('selected'); const bar=document.getElementById('selectBar'); if(bar) bar.style.display='flex'; const count=document.getElementById('selectCount'); if(count) count.textContent='1'; }
+function clearSelect(){ selectedId=null; selectedData=null; document.querySelectorAll('.message.selected').forEach(el=>el.classList.remove('selected')); const bar=document.getElementById('selectBar'); if(bar) bar.style.display='none'; }
+window.clearSelect=clearSelect;
+document.getElementById('selectReply')?.addEventListener('click',()=>{ if(!selectedData) return; replyTo={user:selectedData.pseudo,text:selectedData.text}; document.getElementById('replyBar').style.display='flex'; document.getElementById('replyUser').textContent='~ '+selectedData.pseudo; document.getElementById('replyText').textContent=selectedData.text; clearSelect(); input.focus(); });
+document.getElementById('selectCopy')?.addEventListener('click',()=>{ if(selectedData) navigator.clipboard.writeText(selectedData.text||''); clearSelect(); });
+document.getElementById('selectDel')?.addEventListener('click',()=>{ if(!selectedData) return; document.getElementById('delModal').style.display='flex'; });
+document.getElementById('delCancel')?.addEventListener('click',()=>{ document.getElementById('delModal').style.display='none'; });
+document.getElementById('delForAll')?.addEventListener('click',async()=>{ if(selectedData&&selectedData.user_id!==myUserId&&selectedData.pseudo!==myPseudo){ alert('Tu ne peux supprimer pour tout le monde que TES messages, My Lord.'); return; } document.getElementById('delModal').style.display='none'; const id=selectedId; const {error}=await supabase.from('messages').update({text:'__DELETED__',media_url:null,media_type:null}).eq('id',id); if(error){ alert('Erreur : '+error.message); } else { const m=messagesCache.find(x=>x.id===id); if(m){ m.text='__DELETED__'; m.media_url=null; m.media_type=null; document.getElementById('msg-'+id)?.replaceWith(creerBulle(m)); sauverMessages(); } } clearSelect(); });
+document.getElementById('delForMe')?.addEventListener('click',()=>{ document.getElementById('delModal').style.display='none'; deletedForMe.add(String(selectedId)); localStorage.setItem('otaworld_deleted_me', JSON.stringify([...deletedForMe])); document.getElementById('msg-'+selectedId)?.remove(); clearSelect(); });
+
+/* ---- Vocaux : chargés seulement quand on appuie sur ▶ ---- */
+window.playVoice=function(btn){ const row=btn.closest('.voice-row'); const audio=row.nextElementSibling; const timeEl=row.querySelector('.voice-time'); const bars=row.querySelectorAll('.voice-bars i'); if(currentVoice&&currentVoice!==audio){ currentVoice.pause(); if(currentBtn) currentBtn.textContent='▶'; } if(audio.paused){ audio.play(); btn.textContent='⏸'; currentVoice=audio; currentBtn=btn; } else { audio.pause(); btn.textContent='▶'; } audio.ontimeupdate=()=>{ timeEl.textContent=fmtTime(audio.currentTime); const pct=audio.duration&&isFinite(audio.duration)?audio.currentTime/audio.duration:0; bars.forEach((b,i)=>{ b.style.background=i/bars.length<=pct?'#53bdeb':'#aebac1'; }); }; audio.onended=()=>{ btn.textContent='▶'; timeEl.textContent=fmtTime(audio.duration); bars.forEach(b=>b.style.background='#aebac1'); currentVoice=null; }; };
+window.changeSpeed=function(btn){ const audio=btn.closest('.voice-row').nextElementSibling; const speeds=[1,1.5,2]; let cur=parseFloat(btn.textContent)||1; let next=speeds[(speeds.indexOf(cur)+1)%speeds.length]; audio.playbackRate=next; btn.textContent=next+'x'; };
+
+/* ---- Mentions / non lus ---- */
+mentionFab.onclick=()=>{ if(mentionIds.length===0) return; const id=mentionIds[currentMentionIndex%mentionIds.length]; readMentions.add(id); saveReadMentions(); currentMentionIndex++; const el=document.getElementById('msg-'+id); if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.add('msg-highlight'); setTimeout(()=>el.classList.remove('msg-highlight'),2000); } if(currentMentionIndex>=mentionIds.length){ mentionIds=[]; currentMentionIndex=0; mentionFab.style.display='none'; lastSeen=new Date().toISOString(); localStorage.setItem('otaworld_last_seen',lastSeen); } else mentionBadge.textContent=mentionIds.length-currentMentionIndex; unreadPill.style.display='none'; };
+unreadPill.onclick=()=>{ allerEnBas(); unreadPill.style.display='none'; unreadCount.textContent='0'; lastSeen=new Date().toISOString(); localStorage.setItem('otaworld_last_seen',lastSeen); };
+messagesEl.addEventListener('scroll',()=>{ if(estEnBas()){ unreadPill.style.display='none'; unreadCount.textContent='0'; lastSeen=new Date().toISOString(); localStorage.setItem('otaworld_last_seen',lastSeen); } },{passive:true});
+input.addEventListener('input',()=>{ if(!mentionBox) return; const cursor=input.selectionStart; const before=input.value.slice(0,cursor); const match=before.match(/@([A-Za-z0-9_À-ÿ]*)$/); if(!match){ mentionBox.style.display='none'; return; } const search=match[1].toLowerCase(); const list=allPseudos.filter(p=>p.toLowerCase().includes(search)&&p!==myPseudo); if(list.length===0){ mentionBox.style.display='none'; return; } mentionBox.innerHTML=''; list.slice(0,6).forEach(p=>{ const item=document.createElement('div'); item.className='mention-item'; const photo=avatarMap[p]; const avatar=photo?`<b style="overflow:hidden;padding:0"><img src="${photo}" style="width:100%;height:100%;object-fit:cover"></b>`:`<b>${p.charAt(0).toUpperCase()}</b>`; item.innerHTML=`${avatar}<span>@${p}</span><small>Chasseur</small>`; item.addEventListener('mousedown',(e)=>{ e.preventDefault(); const c=input.selectionStart; const b2=input.value.slice(0,c); input.value=b2.replace(/@([A-Za-z0-9_À-ÿ]*)$/,'@'+p+' ')+input.value.slice(c); mentionBox.style.display='none'; input.focus(); }); mentionBox.appendChild(item); }); mentionBox.style.display='block'; });
+document.getElementById('cancelReply').onclick=()=>{ replyTo=null; document.getElementById('replyBar').style.display='none'; };
+
+/* ---- Envoi : la bulle apparaît tout de suite ---- */
+async function envoyer(payload){
+  const {data,error}=await supabase.from('messages').insert(payload).select(COLS).single();
+  if(error){ alert('Erreur : '+error.message); return false; }
+  ajouterMessage(data);
+  return true;
+}
+form.addEventListener('submit',async(e)=>{ e.preventDefault(); const text=input.value.trim(); if(!text) return; const payload={user_id:myUserId,pseudo:myPseudo,text:text}; if(replyTo){ payload.reply_to_user=replyTo.user; payload.reply_to_msg=replyTo.text; } input.value=''; input.dispatchEvent(new Event('input')); if(mentionBox) mentionBox.style.display='none'; replyTo=null; document.getElementById('replyBar').style.display='none'; const ok=await envoyer(payload); if(!ok){ input.value=text; input.dispatchEvent(new Event('input')); return; } mentionIds.forEach(id=>readMentions.add(id)); saveReadMentions(); mentionIds=[]; currentMentionIndex=0; if(mentionFab) mentionFab.style.display='none'; lastSeen=new Date().toISOString(); localStorage.setItem('otaworld_last_seen',lastSeen); });
+
+/* ---- Emoji / stickers / photo / micro ---- */
+const emojiBtn=document.getElementById('emojiBtn'), emojiPicker=document.getElementById('emojiPicker'), stickerBtn=document.getElementById('stickerBtn'), stickerPicker=document.getElementById('stickerPicker'), attachBtn=document.getElementById('attachBtn'), photoInput=document.getElementById('photoInput'), micBtn=document.getElementById('micBtn'), recordingBar=document.getElementById('recordingBar'), recTime=document.getElementById('recTime');
+const EMOJIS=['😀','😂','😍','😭','😡','😱','🔥','❤️','👑','⚔️','💪','👊','😎','🤔','🙏','👏','🎉','💀','😈','✨','🐉','🗡️','🛡️'];
+const STICKERS=['😈','🔥','⚔️','👑','🐉','💀','😎','🗡️','🛡️','🌑','⚡','👊','😤','🤩','🎯','🏆','😂','😍','🙏','👏','🎉','💀'];
+if(emojiBtn) emojiBtn.onclick=()=>{ if(stickerPicker) stickerPicker.style.display='none'; if(emojiPicker.style.display==='block'){ emojiPicker.style.display='none'; return; } emojiPicker.innerHTML=''; EMOJIS.forEach(e=>{ const s=document.createElement('span'); s.textContent=e; s.onclick=()=>{ input.value+=e; input.dispatchEvent(new Event('input')); input.focus(); }; emojiPicker.appendChild(s); }); emojiPicker.style.display='block'; };
+if(stickerBtn) stickerBtn.onclick=()=>{ if(emojiPicker) emojiPicker.style.display='none'; if(stickerPicker.style.display==='block'){ stickerPicker.style.display='none'; return; } stickerPicker.innerHTML=''; STICKERS.forEach(e=>{ const s=document.createElement('span'); s.textContent=e; s.onclick=async()=>{ stickerPicker.style.display='none'; await envoyer({user_id:myUserId,pseudo:myPseudo,text:e,media_type:'sticker'}); }; stickerPicker.appendChild(s); }); stickerPicker.style.display='block'; };
+if(attachBtn) attachBtn.onclick=()=>photoInput.click();
+if(photoInput) photoInput.onchange=async()=>{ const file=photoInput.files[0]; if(!file) return; status.textContent='Envoi de la photo...'; const name=Date.now()+'-'+file.name.replace(/[^a-zA-Z0-9.]/g,''); const {error:upErr}=await supabase.storage.from('chat-media').upload(name,file); if(upErr){ alert('Erreur photo : '+upErr.message); status.textContent='En ligne — '+myPseudo; return; } const pub=supabase.storage.from('chat-media').getPublicUrl(name); await envoyer({user_id:myUserId,pseudo:myPseudo,text:'📷 Photo',media_url:pub.data.publicUrl,media_type:'image'}); status.textContent='En ligne — '+myPseudo; };
+let mediaRecorder=null, audioChunks=[], recTimer=null, recSec=0, recPaused=false;
+if(micBtn) micBtn.onclick=async()=>{ if(mediaRecorder&&mediaRecorder.state==='recording'){ stopRec(false); return; } try{ const stream=await navigator.mediaDevices.getUserMedia({audio:true}); mediaRecorder=new MediaRecorder(stream); audioChunks=[]; recSec=0; recPaused=false; mediaRecorder.ondataavailable=e=>{ if(e.data.size>0) audioChunks.push(e.data); }; mediaRecorder.onstop=async()=>{ clearInterval(recTimer); stream.getTracks().forEach(t=>t.stop()); if(audioChunks.length===0) return; const blob=new Blob(audioChunks,{type:'audio/webm'}); if(blob.size<1000){ alert('Vocal trop court, My Lord. Parle au moins 1 seconde.'); return; } const name=Date.now()+'-vocal.webm'; const {error:upErr}=await supabase.storage.from('chat-media').upload(name,blob); if(upErr){ alert('Erreur vocal : '+upErr.message); return; } const pub=supabase.storage.from('chat-media').getPublicUrl(name); await envoyer({user_id:myUserId,pseudo:myPseudo,text:'🎤 Vocal',media_url:pub.data.publicUrl,media_type:'audio'}); }; mediaRecorder.start(250); micBtn.classList.add('recording'); if(recordingBar) recordingBar.style.display='flex'; recTimer=setInterval(()=>{ if(!recPaused){ recSec++; if(recTime) recTime.textContent=fmtTime(recSec); } },1000); }catch(e){ alert('Micro refusé. Autorise le micro.'); } };
+function stopRec(cancel){ if(mediaRecorder&&(mediaRecorder.state==='recording'||mediaRecorder.state==='paused')) mediaRecorder.stop(); if(micBtn) micBtn.classList.remove('recording'); if(recordingBar) recordingBar.style.display='none'; if(cancel) audioChunks=[]; }
+document.getElementById('sendRec')?.addEventListener('click',()=>stopRec(false));
+document.getElementById('cancelRec')?.addEventListener('click',()=>{ audioChunks=[]; stopRec(true); });
+document.getElementById('pauseRec')?.addEventListener('click',(e)=>{ if(!mediaRecorder) return; if(mediaRecorder.state==='recording'){ mediaRecorder.pause(); recPaused=true; e.target.textContent='▶ Reprendre'; } else if(mediaRecorder.state==='paused'){ mediaRecorder.resume(); recPaused=false; e.target.textContent='⏸ Pause'; } });
+
+load();
+/* ===== Fonctions façon WhatsApp ===== */
+const $w = id => document.getElementById(id);
+const creer = (tag, texte, attrs = {}) => Object.assign(document.createElement(tag), { textContent: texte, ...attrs });
+const zone = $w('messages'), MARQUE = '\u2063';
+const trouver = id => messagesCache.find(m => String(m.id) === id);
+function repondreA(m) {
+  replyTo = { user: m.pseudo, text: m.text };
+  $w('replyBar').style.display = 'flex';
+  $w('replyUser').textContent = '~ ' + m.pseudo;
+  $w('replyText').textContent = m.text;
+  input.focus();
+}
+
+// Glisser vers la droite pour répondre
+let depart = null;
+zone.addEventListener('touchstart', e => { const b = e.target.closest('.message'); depart = b && { b, x: e.touches[0].clientX, y: e.touches[0].clientY }; }, { passive: true });
+zone.addEventListener('touchend', e => {
+  if (!depart) return;
+  const dx = e.changedTouches[0].clientX - depart.x, dy = Math.abs(e.changedTouches[0].clientY - depart.y);
+  const m = trouver(depart.b.id.slice(4));
+  if (dx > 70 && dy < 40 && m && !e.target.closest('.voice-row')) repondreA(m);
+}, { passive: true });
+
+// Menu ⋮ : les réglages quittent l'en-tête
+const entete = document.querySelector('header');
+const menu = creer('div', '', { id: 'menuW', hidden: true });
+for (const [id, nom] of [['themeBtn', 'Mode sombre ou clair'], ['couleurBtn', 'Couleur de mes bulles'], ['tailleBtn', 'Taille du texte'], ['wallBtn', 'Fond d’écran']]) {
+  const b = $w(id); b.textContent = nom; menu.append(b);
+}
+const loupe = creer('button', '🔍', { className: 'header-menu', ariaLabel: 'Rechercher' });
+const plus = creer('button', '⋮', { className: 'header-menu', ariaLabel: 'Menu', onclick: () => menu.hidden = !menu.hidden });
+entete.append(loupe, plus); document.body.append(menu);
+menu.addEventListener('click', () => menu.hidden = true);
+
+// Recherche dans les messages chargés
+const champ = creer('input', '', { id: 'rechercheW', type: 'search', placeholder: 'Rechercher un message', hidden: true });
+entete.after(champ);
+const filtrer = () => zone.querySelectorAll('.message').forEach(d => d.style.display = d.textContent.toLowerCase().includes(champ.value.toLowerCase()) ? '' : 'none');
+champ.oninput = filtrer;
+loupe.onclick = () => { champ.hidden = !champ.hidden; champ.value = ''; filtrer(); champ.focus(); };
+
+// Message épinglé (sur cet appareil)
+const epingle = creer('button', '', { id: 'epingleW', hidden: true });
+champ.after(epingle);
+function afficherEpingle() {
+  let p = null; try { p = JSON.parse(localStorage.getItem('otaworld_epingle')); } catch {}
+  epingle.hidden = !p;
+  if (p) { epingle.textContent = '📌 ' + p.texte; epingle.onclick = () => $w('msg-' + p.id)?.scrollIntoView({ block: 'center' }); }
+}
+afficherEpingle();
+
+// Barre de sélection : réactions, modifier, partager, épingler
+const reacts = creer('div', '', { id: 'reactW' });
+const salonW = supabase.channel('otaworld-direct', { config: { presence: { key: crypto.randomUUID() } } });
+for (const emoji of ['👍', '❤️', '😂', '😮', '😢', '🙏']) reacts.append(creer('button', emoji, { onclick: async () => {
+  const ligne = { message_id: String(selectedId), user_id: myUserId };
+  const { data } = await supabase.from('reactions').select('emoji').match(ligne).maybeSingle();
+  const r = data?.emoji === emoji ? await supabase.from('reactions').delete().match(ligne) : await supabase.from('reactions').upsert({ ...ligne, emoji });
+  if (r.error) alert('Réactions indisponibles : exécute REACTIONS.sql.');
+  clearSelect(); chargerReactions(); salonW.send({ type: 'broadcast', event: 'reaction', payload: {} });
+} }));
+$w('selectBar').after(reacts);
+const action = (icone, nom, faire) => $w('selectBar').append(creer('button', icone, { ariaLabel: nom, title: nom, onclick: () => { const m = selectedData; clearSelect(); if (m) faire(m); } }));
+action('✏️', 'Modifier', async m => {
+  if (m.user_id !== myUserId || m.media_type || m.text === '__DELETED__') return alert('Seuls tes messages écrits peuvent être modifiés.');
+  const texte = prompt('Modifier le message', m.text.replace(MARQUE, ''))?.trim();
+  if (!texte) return;
+  const { error } = await supabase.from('messages').update({ text: texte + MARQUE }).eq('id', m.id);
+  if (error) alert('Modification impossible : ' + error.message);
+});
+action('↗️', 'Partager', m => navigator.share ? navigator.share({ text: m.text }).catch(() => {}) : navigator.clipboard.writeText(m.text));
+action('📌', 'Épingler ou retirer', m => {
+  const deja = epingle.textContent === '📌 ' + m.text && !epingle.hidden;
+  if (deja) localStorage.removeItem('otaworld_epingle');
+  else localStorage.setItem('otaworld_epingle', JSON.stringify({ id: m.id, texte: m.text }));
+  afficherEpingle();
+});
+
+async function chargerReactions() {
+  const ids = [...zone.querySelectorAll('.message')].map(d => d.id.slice(4));
+  if (!ids.length) return;
+  const { data, error } = await supabase.from('reactions').select('message_id,emoji').in('message_id', ids);
+  if (error) return;
+  observateur.disconnect();
+  zone.querySelectorAll('.reactW').forEach(e => e.remove());
+  for (const id of ids) {
+    const liste = data.filter(r => r.message_id === id).map(r => r.emoji);
+    if (liste.length) $w('msg-' + id).querySelector('.bubble')?.append(creer('div', [...new Set(liste)].join('') + ' ' + liste.length, { className: 'reactW' }));
+  }
+  observateur.observe(zone, { childList: true });
+}
+let attente;
+const observateur = new MutationObserver(() => { clearTimeout(attente); attente = setTimeout(chargerReactions, 300); });
+observateur.observe(zone, { childList: true });
+chargerReactions();
+
+// En ligne et « est en train d'écrire »
+let fin, dernier = 0;
+salonW.on('broadcast', { event: 'reaction' }, chargerReactions)
+  .on('broadcast', { event: 'ecrit' }, ({ payload }) => {
+    const t = $w('typingStatus'); t.textContent = payload.pseudo + ' écrit…'; t.style.display = 'block';
+    clearTimeout(fin); fin = setTimeout(() => t.style.display = 'none', 2500);
+  })
+  .subscribe(s => { if (s === 'SUBSCRIBED') salonW.track({}); });
+input.addEventListener('input', () => {
+  if (!input.value || Date.now() - dernier < 1500) return;
+  dernier = Date.now(); salonW.send({ type: 'broadcast', event: 'ecrit', payload: { pseudo: myPseudo } });
+});
+
+</script>
 <script>
 const form = document.getElementById('messageForm');
 const input = document.getElementById('messageInput');
@@ -183,9 +638,9 @@ form.addEventListener('submit', () => setTimeout(majBouton, 50));
 /* 🌙 Mode sombre / clair */
 const themeBtn = document.getElementById('themeBtn');
 function appliquerTheme(){
-  const sombre = localStorage.getItem('otaworld_theme') === 'sombre';
+  const sombre = localStorage.getItem('otaworld_theme') !== 'clair';
   document.body.classList.toggle('sombre', sombre);
-  themeBtn.textContent = sombre ? '☀️' : '🌙';
+  
 }
 themeBtn.onclick = () => {
   const sombre = document.body.classList.contains('sombre');
@@ -255,6 +710,164 @@ document.getElementById('wallClose').onclick=()=> modal.style.display='none';
 modal.onclick=(e)=>{ if(e.target===modal) modal.style.display='none'; };
 document.getElementById('wallUpload').addEventListener('change', (e)=>{ const file=e.target.files[0]; if(!file) return; const reader=new FileReader(); reader.onload=()=>{ localStorage.setItem(wallKey(), reader.result); applyWall(reader.result); renderWalls(); }; reader.readAsDataURL(file); });
 applyWall(localStorage.getItem(wallKey()) || '');
+</script>
+<script type="module">
+import { supabase } from '../supabase.js';
+const $ = id => document.getElementById(id);
+const creer = (tag, texte = '', attrs = {}) => Object.assign(document.createElement(tag), { textContent: texte, ...attrs });
+const photo = $('photoInput');
+$('camBtn').onclick = () => { photo.setAttribute('capture', 'environment'); photo.click(); };
+$('attachBtn').addEventListener('click', () => photo.removeAttribute('capture'), true);
+const zone = $('messages');
+const bas = creer('button', '⌄', { id: 'basW', hidden: true, ariaLabel: 'Aller en bas', onclick: () => zone.scrollTop = zone.scrollHeight });
+document.body.append(bas);
+zone.addEventListener('scroll', () => bas.hidden = zone.scrollHeight - zone.scrollTop - zone.clientHeight < 200);
+
+const RANGS = [[12000, 'Légendaire'], [8000, 'Nation'], [5000, 'S'], [3000, 'A'], [1500, 'B'], [700, 'C'], [300, 'D'], [0, 'E']];
+let admins = new Set(), infos = { nom: 'OTAWORLD', description: 'Le salon de la guilde.' }, fiches = new Map();
+const admin = p => admins.has(p.id);
+const ico = d => `<svg class="w-ico" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+async function lireGroupe() {
+  const [g, a, m] = await Promise.all([supabase.from('groupe').select('*').eq('id', 1).maybeSingle(), supabase.rpc('liste_admins'), supabase.from('groupe_membres').select('*')]);
+  if (g.data) infos = g.data;
+  admins = new Set((a.data || []).map(x => x.liste_admins || x));
+  fiches = new Map((m.data || []).map(x => [x.user_id, x]));
+}
+const avatar = (p, classe = 'ava') => {
+  const a = creer('span', (p.username || '?')[0].toUpperCase(), { className: classe });
+  if (p.avatar_url) a.replaceChildren(creer('img', '', { src: p.avatar_url, alt: '' }));
+  return a;
+};
+const { data: { user } } = await supabase.auth.getUser();
+const { data: liste } = await supabase.from('profiles').select('id,username,avatar_url,badge,race,xp').order('username').limit(1000);
+await lireGroupe();
+const gens = (liste || []).sort((a, b) => (b.id === user?.id) - (a.id === user?.id) || admin(b) - admin(a));
+
+const entete = document.querySelector('header .header-info');
+entete.querySelector('strong').textContent = 'OTAWORLD';
+const sous = creer('small', gens.slice(0, 8).map(p => p.username).join(', '), { id: 'sousW' });
+entete.append(sous);
+
+const fiche = creer('div', '', { id: 'infoW', hidden: true });
+const profil = creer('div', '', { id: 'profilW', hidden: true });
+document.body.append(fiche, profil);
+function dessiner() {
+  const moi = admins.has(user?.id);
+  entete.querySelector('strong').textContent = infos.nom;
+  fiche.innerHTML = `<button class="ferme" aria-label="Retour">←</button><div class="grand">⚔</div><h2></h2><p class="gris">Groupe • ${gens.length} membres</p>
+<div class="ronds"><button id="inviterW"><i>${ico('M18 8a3 3 0 100-6 3 3 0 000 6M6 15a3 3 0 100-6 3 3 0 000 6M18 22a3 3 0 100-6 3 3 0 000 6M9 11l6-4M9 13l6 4')}</i>Partager</button>
+<button id="chercherW"><i>${ico('M10 17a7 7 0 100-14 7 7 0 000 14M15 15l6 6')}</i>Rechercher</button>
+<button id="mediasW"><i>${ico('M3 4h18v16H3zM3 17l5-5 4 4 3-3 6 6')}</i>Médias</button></div>
+<div class="desc"><p class="texte court"></p><button class="vert">Voir plus</button><p class="gris date"></p></div>
+<nav><button>Membres</button><button>Médias</button><button>Paramètres</button></nav><div id="contenuW"></div>`;
+  fiche.querySelector('h2').textContent = infos.nom;
+  if (infos.photo_url) fiche.querySelector('.grand').replaceChildren(creer('img', '', { src: infos.photo_url, alt: '' }));
+  const texte = fiche.querySelector('.texte'), plus = fiche.querySelector('.vert');
+  texte.textContent = infos.description;
+  plus.hidden = infos.description.length < 150;
+  plus.onclick = () => plus.textContent = texte.classList.toggle('court') ? 'Voir plus' : 'Voir moins';
+  if (infos.cree_le) fiche.querySelector('.date').textContent = 'Créé le ' + new Date(infos.cree_le).toLocaleDateString('fr-FR');
+  fiche.querySelector('.ferme').onclick = () => fiche.hidden = true;
+  const onglets = fiche.querySelectorAll('nav button'), contenu = fiche.querySelector('#contenuW');
+  const choisir = i => onglets.forEach((b, n) => b.classList.toggle('actif', n === i));
+  const inviter = () => {
+    const url = location.origin + '/pages/register.html';
+    navigator.share ? navigator.share({ title: infos.nom, url }).catch(() => {}) : navigator.clipboard.writeText(url).then(() => alert('Lien copié.'));
+  };
+  onglets[0].onclick = () => {
+    choisir(0);
+    const champ = creer('input', '', { type: 'search', placeholder: 'Rechercher un membre', className: 'champ' });
+    const ajout = creer('button', '', { className: 'membre', onclick: inviter });
+    ajout.append(creer('span', '+', { className: 'ava plus' }), creer('span', 'Ajouter des membres'));
+    const boite = creer('div');
+    const remplir = () => boite.replaceChildren(...gens.filter(p => (p.username || '').toLowerCase().includes(champ.value.toLowerCase())).map(ligne));
+    champ.oninput = remplir; remplir();
+    contenu.replaceChildren(champ, ajout, boite);
+  };
+  const medias = onglets[1].onclick = async () => {
+    choisir(1);
+    const { data } = await supabase.from('messages').select('media_url,media_type').not('media_url', 'is', null).order('created_at', { ascending: false }).limit(60);
+    const grille = creer('div', '', { className: 'medias' });
+    grille.append(...(data || []).filter(m => /image|photo/.test(m.media_type)).map(m => creer('img', '', { src: m.media_url, alt: 'Photo partagée', loading: 'lazy' })));
+    contenu.replaceChildren(grille);
+  };
+  onglets[2].onclick = () => {
+    choisir(2);
+    const reglage = (nom, faire) => creer('button', nom, { className: 'membre', onclick: faire });
+    const clic = id => () => { fiche.hidden = true; $(id)?.click(); };
+    const liste = [reglage('Mode sombre ou clair', clic('themeBtn')), reglage('Taille du texte', clic('tailleBtn')), reglage('Fond d’écran', clic('wallBtn'))];
+    if (moi) {
+      const saisir = (cle, question) => { const v = prompt(question, infos[cle])?.trim(); if (v) modifier({ [cle]: v }); };
+      const fichier = creer('input', '', { type: 'file', accept: 'image/*' });
+      fichier.onchange = async () => {
+        const f = fichier.files[0], chemin = 'groupe-' + Date.now();
+        const { error } = await supabase.storage.from('boutique').upload(chemin, f, { contentType: f.type });
+        if (error) return alert(error.message);
+        modifier({ photo_url: supabase.storage.from('boutique').getPublicUrl(chemin).data.publicUrl });
+      };
+      liste.push(reglage('Modifier le nom du groupe', () => saisir('nom', 'Nom du groupe')),
+        reglage('Modifier la description', () => saisir('description', 'Description')),
+        reglage('Changer la photo du groupe', () => fichier.click()),
+        reglage('Seuls les admins écrivent : ' + (infos.admins_seuls ? 'activé' : 'désactivé'), () => modifier({ admins_seuls: !infos.admins_seuls })));
+    }
+    contenu.replaceChildren(...liste);
+  };
+  fiche.querySelector('#inviterW').onclick = inviter;
+  fiche.querySelector('#mediasW').onclick = medias;
+  fiche.querySelector('#chercherW').onclick = () => { fiche.hidden = true; document.querySelector('header [aria-label=Rechercher]')?.click(); };
+  onglets[0].onclick();
+}
+async function modifier(valeurs) {
+  const { data, error } = await supabase.from('groupe').update(valeurs).eq('id', 1).select();
+  if (error || !data?.length) return alert('Modification refusée. As-tu exécuté GROUPE.sql ?');
+  await lireGroupe(); dessiner();
+}
+async function gerer(p, action, valeur = null) {
+  const { error } = await supabase.rpc('gerer_membre', { cible: p.id, action, valeur });
+  if (error) return alert(error.message);
+  await lireGroupe(); dessiner(); voirProfil(p);
+}
+
+function voirProfil(p) {
+  const xp = p.xp || 0;
+  profil.replaceChildren(
+    creer('button', '←', { className: 'ferme', onclick: () => profil.hidden = true }),
+    avatar(p, 'grand'), creer('h2', p.username || 'Chasseur'),
+    creer('p', `Rang ${RANGS.find(r => xp >= r[0])[1]} • ${p.race || 'sans race'} • ${xp} XP`, { className: 'gris' }));
+  const actions = creer('div', '', { className: 'actions' });
+  if (p.id !== user?.id) actions.append(creer('a', 'Message privé', { href: 'messages.html?id=' + p.id }));
+  actions.append(creer('a', 'Voir le profil', { href: 'profil-social.html?id=' + p.id }));
+  profil.append(actions);
+  if (admins.has(user?.id) && p.id !== user.id) {
+    const bloque = fiches.get(p.id)?.bloque;
+    profil.append(...[[admin(p) ? 'Retirer des admins' : 'Nommer admin du groupe', admin(p) ? 'retirer' : 'nommer'],
+      [bloque ? 'Autoriser à écrire' : 'Empêcher d’écrire', bloque ? 'debloquer' : 'bloquer']]
+      .map(([nom, action]) => creer('button', nom, { className: 'membre', onclick: () => confirm(nom + ' ?') && gerer(p, action) })));
+  }
+  profil.hidden = false;
+}
+function ligne(p) {
+  const l = creer('button', '', { className: 'membre', onclick: () => voirProfil(p) });
+  l.append(avatar(p), creer('span', p.id === user?.id ? 'Vous' : p.username || 'Chasseur'));
+  const etiquette = fiches.get(p.id)?.etiquette, nom = l.lastChild;
+  if (p.id === user?.id) {
+    const e = creer('em', etiquette || 'Ajouter une étiquette');
+    e.onclick = ev => { ev.stopPropagation(); const v = prompt('Ton étiquette', etiquette || ''); if (v !== null) gerer(p, 'etiquette', v.trim()).then(() => profil.hidden = true); };
+    nom.append(e);
+  } else if (etiquette) nom.append(creer('em', etiquette));
+  if (admin(p)) l.append(creer('small', 'Admin du groupe'));
+  return l;
+}
+dessiner();
+const ouvrir = async () => { fiche.hidden = false; await lireGroupe(); dessiner(); };
+entete.onclick = ouvrir;
+document.querySelector('header .header-avatar').onclick = ouvrir;
+const menu = $('menuW'), plus = document.querySelector('header [aria-label=Menu]');
+if (menu && plus) {
+  $('themeBtn').textContent = 'Mode sombre ou clair';
+  menu.prepend(creer('button', 'Infos du groupe', { onclick: ouvrir }),
+    creer('button', 'Rechercher', { onclick: () => document.querySelector('header [aria-label=Rechercher]').click() }));
+}
 </script>
 </body>
 </html>
