@@ -1,11 +1,37 @@
 {
-  "name": "OTAWORLD",
-  "short_name": "OTAWORLD",
-  "start_url": "/pages/dashboard.html",
+  "id": "/",
+  "name": "Otaworld",
+  "short_name": "Otaworld",
+  "description": "La guilde des fans d’animés : quiz, quêtes, royaumes et discussions.",
+  "lang": "fr",
+  "start_url": "/index.html",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#080611",
-  "theme_color": "#080611",
+  "orientation": "portrait",
+  "background_color": "#121214",
+  "theme_color": "#121214",
+  "categories": [
+    "entertainment",
+    "social"
+  ],
   "icons": [
-    { "src": "/assets/races/dragon.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any" }
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

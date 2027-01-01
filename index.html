@@ -16,6 +16,8 @@
     </style>
 <link rel="stylesheet" href="pro.css">
 <link rel="stylesheet" href="home.css">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon-192.png">
 </head>
 <body>
     <div class="system-grid"></div>
@@ -164,5 +166,6 @@ async function load(){
 }
 load();
 </script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');</script>
 </body>
 </html>
